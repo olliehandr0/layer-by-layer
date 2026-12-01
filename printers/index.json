@@ -1,0 +1,12 @@
+{
+ "$schema": "../schema/printers-index.schema.json",
+ "printers": [
+  {
+   "id": "bambu-p2s",
+   "name": "Bambu Lab P2S",
+   "maker": "Bambu Lab",
+   "status": "complete",
+   "path": "printers/bambu-p2s/"
+  }
+ ]
+}

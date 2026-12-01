@@ -1,0 +1,170 @@
+{
+ "$schema": "../schema/material.schema.json",
+ "id": "generic-pet-cf",
+ "kind": "generic",
+ "type": "PET-CF",
+ "brand": "generic",
+ "name": "Generic PET-CF",
+ "diameter_mm": 1.75,
+ "summary": "PET filled with carbon fibre: very stiff and heat resistant, low moisture pickup once dry. Abrasive.",
+ "nozzle_temp": {
+  "min": 260,
+  "max": 300,
+  "src": [
+   "bambu-table"
+  ]
+ },
+ "bed_temp": {
+  "min": 80,
+  "max": 120,
+  "src": [
+   "bambu-table"
+  ]
+ },
+ "plates": [
+  {
+   "plate": "cool-plate",
+   "fit": "not-recommended",
+   "src": [
+    "bambu-table"
+   ]
+  },
+  {
+   "plate": "engineering-plate",
+   "fit": "ok",
+   "glue": "required",
+   "bed_temp": {
+    "min": 80,
+    "max": 120,
+    "src": [
+     "bambu-table"
+    ]
+   },
+   "note": "Bambu says to use a glue stick; liquid glue is not compatible.",
+   "src": [
+    "bambu-table"
+   ]
+  },
+  {
+   "plate": "smooth-pei",
+   "fit": "ok",
+   "glue": "required",
+   "bed_temp": {
+    "min": 100,
+    "max": 120,
+    "src": [
+     "bambu-table"
+    ]
+   },
+   "note": "Bambu says to use a glue stick.",
+   "src": [
+    "bambu-table"
+   ]
+  },
+  {
+   "plate": "textured-pei",
+   "fit": "ok",
+   "glue": "required",
+   "bed_temp": {
+    "min": 100,
+    "max": 120,
+    "src": [
+     "bambu-table"
+    ]
+   },
+   "note": "Bambu says to use a glue stick.",
+   "src": [
+    "bambu-table"
+   ]
+  }
+ ],
+ "chamber": {
+  "enclosure": "closed",
+  "note": "Needs an enclosed printer to limit warping and layer splits. Keep the door and top glass closed.",
+  "src": [
+   "bambu-table"
+  ]
+ },
+ "drying": {
+  "temp": 80,
+  "hours": 8,
+  "note": "Bambu says drying is required; dry for 8-12 hours. An AMS 2 Pro dries at up to 65 C, which Bambu says may not fully dry this type; an AMS HT goes up to 85 C.",
+  "src": [
+   "bambu-drying"
+  ]
+ },
+ "storage": {
+  "text": "Keep it sealed with fresh desiccant while printing and in storage. Dry it first if you are not sure it is dry.",
+  "src": [
+   "bambu-table",
+   "bambu-drying"
+  ]
+ },
+ "nozzle": {
+  "hardened_required": true,
+  "min_diameter_mm": 0.4,
+  "note": "Do not use a 0.2 mm nozzle. Bambu recommends a 0.6 mm hardened nozzle.",
+  "src": [
+   "bambu-table"
+  ]
+ },
+ "ams": {
+  "status": "no",
+  "units": [
+   "AMS",
+   "AMS lite",
+   "AMS 2 Pro"
+  ],
+  "note": "Bambu lists PET-CF as not compatible with the AMS and AMS lite, and the AMS 2 Pro does not support it. The AMS HT feeds Bambu PET-CF through its bypass outlet.",
+  "src": [
+   "bambu-table",
+   "ams-2-pro",
+   "ams-ht"
+  ]
+ },
+ "notes": [
+  {
+   "text": "Bambu recommends glue stick or liquid glue on the plate in general. It helps the print stick, makes removal easier and protects the plate.",
+   "src": [
+    "bambu-table"
+   ]
+  }
+ ],
+ "src": [
+  "bambu-table"
+ ],
+ "sources": [
+  {
+   "id": "bambu-table",
+   "label": "official",
+   "url": "https://wiki.bambulab.com/en/general/filament-guide-material-table",
+   "title": "Bambu Lab Wiki: Filament guide - printer, nozzle, AMS, build plate, glue compatibility and required parameters",
+   "note": "Nozzle ranges are given as plus or minus 10 C. Covers nozzles, AMS and AMS lite, build plates and chamber advice.",
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "bambu-drying",
+   "label": "official",
+   "url": "https://wiki.bambulab.com/en/filament-acc/filament/dry-filament",
+   "title": "Bambu Lab Wiki: Filament Drying Recommendations",
+   "note": "We quote the convection oven column. Bambu says the table is based on Bambu Lab filaments, so other brands may differ.",
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "ams-2-pro",
+   "label": "official",
+   "url": "https://eu.store.bambulab.com/en/products/ams-2-pro",
+   "title": "Bambu Lab store: AMS 2 Pro specifications",
+   "note": "The spec table lists supported and not supported filaments.",
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "ams-ht",
+   "label": "official",
+   "url": "https://eu.store.bambulab.com/en/products/ams-ht",
+   "title": "Bambu Lab store: AMS HT specifications",
+   "note": "The spec table lists supported filaments and which ones must use the bypass outlet.",
+   "checked": "2026-11-30"
+  }
+ ]
+}

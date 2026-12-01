@@ -1,0 +1,215 @@
+{
+ "$schema": "../schema/material.schema.json",
+ "id": "generic-pva",
+ "kind": "generic",
+ "type": "PVA",
+ "brand": "generic",
+ "name": "Generic PVA (water-soluble support)",
+ "diameter_mm": 1.75,
+ "summary": "Support material that dissolves in water. Pairs with PLA. Must be kept very dry.",
+ "nozzle_temp": {
+  "min": 190,
+  "max": 240,
+  "recommended": 220,
+  "src": [
+   "bambu-table",
+   "bs-preset"
+  ]
+ },
+ "bed_temp": {
+  "min": 35,
+  "max": 65,
+  "recommended": 55,
+  "src": [
+   "bambu-table",
+   "bs-preset"
+  ]
+ },
+ "plates": [
+  {
+   "plate": "cool-plate",
+   "fit": "ok",
+   "bed_temp": {
+    "min": 35,
+    "max": 45,
+    "src": [
+     "bambu-table"
+    ]
+   },
+   "src": [
+    "bambu-table"
+   ]
+  },
+  {
+   "plate": "engineering-plate",
+   "fit": "ok",
+   "glue": "required",
+   "bed_temp": {
+    "min": 45,
+    "max": 65,
+    "src": [
+     "bambu-table"
+    ]
+   },
+   "note": "Bambu says glue is required on the Engineering Plate for this type.",
+   "src": [
+    "bambu-table"
+   ]
+  },
+  {
+   "plate": "smooth-pei",
+   "fit": "ok",
+   "bed_temp": {
+    "min": 45,
+    "max": 65,
+    "src": [
+     "bambu-table"
+    ]
+   },
+   "src": [
+    "bambu-table"
+   ]
+  },
+  {
+   "plate": "textured-pei",
+   "fit": "ok",
+   "bed_temp": {
+    "min": 45,
+    "max": 65,
+    "src": [
+     "bambu-table"
+    ]
+   },
+   "src": [
+    "bambu-table"
+   ]
+  }
+ ],
+ "chamber": {
+  "enclosure": "open",
+  "note": "With the bed above 45 C, open the front door or lift off the top glass so the chamber does not soften the filament.",
+  "src": [
+   "bambu-table"
+  ]
+ },
+ "cooling": {
+  "fan_min_pct": 100,
+  "fan_max_pct": 100,
+  "note": "Part cooling fan range from Bambu's generic slicer preset.",
+  "src": [
+   "bs-preset"
+  ]
+ },
+ "drying": {
+  "temp": 75,
+  "temp_max": 85,
+  "hours": 8,
+  "note": "Bambu says drying is required; dry for 8-12 hours. An AMS 2 Pro dries at up to 65 C, which Bambu says may not fully dry this type; an AMS HT goes up to 85 C.",
+  "src": [
+   "bambu-drying"
+  ]
+ },
+ "storage": {
+  "text": "Keep it sealed with fresh desiccant while printing and in storage. Dry it first if you are not sure it is dry.",
+  "src": [
+   "bambu-table",
+   "bambu-drying"
+  ]
+ },
+ "nozzle": {
+  "hardened_required": false,
+  "min_diameter_mm": 0.4,
+  "note": "Bambu lists PVA as not compatible with a 0.2 mm nozzle.",
+  "src": [
+   "bambu-table"
+  ]
+ },
+ "ams": {
+  "status": "limited",
+  "units": [
+   "AMS",
+   "AMS lite",
+   "AMS 2 Pro",
+   "AMS HT"
+  ],
+  "note": "Works in the AMS only when dry. Damp PVA is too soft and is listed as not supported.",
+  "src": [
+   "bambu-table",
+   "ams-2-pro",
+   "ams-ht"
+  ]
+ },
+ "notes": [
+  {
+   "text": "Bambu recommends glue stick or liquid glue on the plate in general. It helps the print stick, makes removal easier and protects the plate.",
+   "src": [
+    "bambu-table"
+   ]
+  }
+ ],
+ "slicer": {
+  "inherits": {
+   "orcaslicer": "Generic PVA @System"
+  },
+  "settings": {
+   "filament_type": "PVA"
+  },
+  "src": [
+   "orca-preset",
+   "bs-preset"
+  ]
+ },
+ "src": [
+  "bambu-table"
+ ],
+ "sources": [
+  {
+   "id": "bambu-table",
+   "label": "official",
+   "url": "https://wiki.bambulab.com/en/general/filament-guide-material-table",
+   "title": "Bambu Lab Wiki: Filament guide - printer, nozzle, AMS, build plate, glue compatibility and required parameters",
+   "note": "Nozzle ranges are given as plus or minus 10 C. Covers nozzles, AMS and AMS lite, build plates and chamber advice.",
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "bambu-drying",
+   "label": "official",
+   "url": "https://wiki.bambulab.com/en/filament-acc/filament/dry-filament",
+   "title": "Bambu Lab Wiki: Filament Drying Recommendations",
+   "note": "We quote the convection oven column. Bambu says the table is based on Bambu Lab filaments, so other brands may differ.",
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "ams-2-pro",
+   "label": "official",
+   "url": "https://eu.store.bambulab.com/en/products/ams-2-pro",
+   "title": "Bambu Lab store: AMS 2 Pro specifications",
+   "note": "The spec table lists supported and not supported filaments.",
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "ams-ht",
+   "label": "official",
+   "url": "https://eu.store.bambulab.com/en/products/ams-ht",
+   "title": "Bambu Lab store: AMS HT specifications",
+   "note": "The spec table lists supported filaments and which ones must use the bypass outlet.",
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "bs-preset",
+   "label": "community",
+   "url": "https://github.com/bambulab/BambuStudio/blob/cf1945fdbcd4b12545b6c32d6d1bc220a032834e/resources/profiles/BBL/filament/Generic%20PVA%20%40base.json",
+   "title": "Bambu Studio preset \"Generic PVA @base\"",
+   "note": "Bambu Lab's own slicer preset, published in the Bambu Studio repository on GitHub (commit cf1945f). Marked Community only because GitHub is not on this project's list of official hosts. We use its numbers as facts and do not copy the file (AGPL-3.0). Values not set in this file come from the fdm_filament_* parent presets in the same folder.",
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "orca-preset",
+   "label": "community",
+   "url": "https://github.com/OrcaSlicer/OrcaSlicer/blob/8ce5eb7b12c202400c16200154f881222c053c0f/resources/profiles/OrcaFilamentLibrary/filament/Generic%20PVA%20%40System.json",
+   "title": "OrcaSlicer preset \"Generic PVA @System\"",
+   "note": "OrcaSlicer system preset at commit 8ce5eb7. We use the preset name and numbers only; we do not copy the file (AGPL-3.0).",
+   "checked": "2026-11-30"
+  }
+ ]
+}

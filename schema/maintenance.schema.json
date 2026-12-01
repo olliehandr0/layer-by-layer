@@ -1,0 +1,98 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "maintenance.schema.json",
+ "title": "printers/<id>/content/maintenance.json: maintenance tasks for one printer",
+ "description": "Tasks with intervals (whichever comes first) and triggers. Shared tasks (accessories several printers use) come in through include. See docs/CONTRACT.md section 9.",
+ "type": "object",
+ "required": ["areas", "include", "tasks"],
+ "additionalProperties": false,
+ "properties": {
+  "$schema": {"type": "string"},
+  "areas": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/area"}, "description": "Groups for the Maintain page (toolhead, motion, ams...). Tasks name one in area."},
+  "include": {"type": "array", "items": {"$ref": "#/$defs/include"}},
+  "tasks": {"type": "array", "items": {"$ref": "#/$defs/task"}}
+ },
+ "$defs": {
+  "include": {
+   "type": "object",
+   "required": ["shared"],
+   "additionalProperties": false,
+   "properties": {
+    "shared": {"$ref": "common.schema.json#/$defs/id", "description": "File shared/maintenance/<shared>.json."},
+    "skip": {"$ref": "common.schema.json#/$defs/ids", "description": "Shared task ids this printer leaves out."},
+    "procedures": {
+     "type": "object",
+     "propertyNames": {"$ref": "common.schema.json#/$defs/id"},
+     "additionalProperties": {"$ref": "common.schema.json#/$defs/id"},
+     "description": "Shared task id -> this printer's walkthrough procedure id."
+    },
+    "place": {"$ref": "common.schema.json#/$defs/id", "description": "A place in printer.json model.places for every shared task without its own entry in places."},
+    "places": {
+     "type": "object",
+     "propertyNames": {"$ref": "common.schema.json#/$defs/id"},
+     "additionalProperties": {"$ref": "common.schema.json#/$defs/id"},
+     "description": "Shared task id -> a place in printer.json model.places for that task's 3D figure."
+    }
+   }
+  },
+  "interval": {
+   "type": "object",
+   "required": ["src"],
+   "additionalProperties": false,
+   "description": "Due when ANY limit is reached first (whichever first). At least one limit.",
+   "properties": {
+    "print_hours": {"type": "number", "minimum": 1, "maximum": 20000},
+    "filament_kg": {"type": "number", "minimum": 0.1, "maximum": 1000},
+    "days": {"type": "integer", "minimum": 1, "maximum": 3650},
+    "months": {"type": "integer", "minimum": 1, "maximum": 120},
+    "note": {"type": "string"},
+    "src": {"$ref": "common.schema.json#/$defs/src"}
+   }
+  },
+  "trigger": {
+   "type": "object",
+   "required": ["event", "text", "src"],
+   "additionalProperties": false,
+   "properties": {
+    "event": {"enum": ["nozzle-change", "material-change", "abrasive-material", "after-clog", "after-crash", "after-move", "firmware-update", "error-code", "symptom", "first-use", "other"]},
+    "text": {"$ref": "common.schema.json#/$defs/text", "description": "When, in plain words: 'After printing carbon-fibre filament'."},
+    "src": {"$ref": "common.schema.json#/$defs/src"}
+   }
+  },
+  "consumable": {
+   "type": "object",
+   "required": ["name", "origin"],
+   "additionalProperties": false,
+   "properties": {
+    "name": {"$ref": "common.schema.json#/$defs/text"},
+    "origin": {"enum": ["official", "third-party", "generic"]},
+    "url": {"$ref": "common.schema.json#/$defs/https"},
+    "note": {"type": "string"}
+   }
+  },
+  "task": {
+   "type": "object",
+   "required": ["id", "title", "summary", "area", "difficulty", "minutes", "safety", "src", "sources"],
+   "additionalProperties": false,
+   "properties": {
+    "id": {"$ref": "common.schema.json#/$defs/id"},
+    "title": {"$ref": "common.schema.json#/$defs/text"},
+    "summary": {"$ref": "common.schema.json#/$defs/text"},
+    "area": {"$ref": "common.schema.json#/$defs/id"},
+    "place": {"$ref": "common.schema.json#/$defs/id", "description": "Printer maintenance.json only (a shared task gets its place from the include): a place in printer.json model.places for this task's 3D figure. Without it, the area's place."},
+    "interval": {"$ref": "#/$defs/interval"},
+    "triggers": {"type": "array", "items": {"$ref": "#/$defs/trigger"}},
+    "difficulty": {"$ref": "common.schema.json#/$defs/difficulty"},
+    "minutes": {"$ref": "common.schema.json#/$defs/minutes"},
+    "tools": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/text"}},
+    "consumables": {"type": "array", "items": {"$ref": "#/$defs/consumable"}},
+    "safety": {"$ref": "common.schema.json#/$defs/safety"},
+    "procedure": {"$ref": "common.schema.json#/$defs/id", "description": "Walkthrough procedure (kind maintenance or fix) in this printer. Not allowed in shared files: use include.procedures."},
+    "how": {"$ref": "common.schema.json#/$defs/claim", "description": "Short how-to (1-3 sentences) when there is no walkthrough."},
+    "notes": {"$ref": "common.schema.json#/$defs/claims"},
+    "src": {"$ref": "common.schema.json#/$defs/src", "description": "Backs that the task exists and its title/summary."},
+    "sources": {"$ref": "common.schema.json#/$defs/sources"}
+   }
+  }
+ }
+}

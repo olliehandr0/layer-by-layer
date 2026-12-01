@@ -1,0 +1,798 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "printer.schema.json",
+ "title": "printers/<id>/printer.json: one printer's manifest",
+ "description": "Everything the shared engine needs to know about one printer. Paths are relative to the printer folder.",
+ "type": "object",
+ "required": [
+  "id",
+  "name",
+  "short_name",
+  "maker",
+  "status",
+  "maintainers",
+  "content"
+ ],
+ "additionalProperties": false,
+ "$defs": {
+  "status": {
+   "enum": [
+    "complete",
+    "text-only",
+    "in-progress"
+   ],
+   "description": "complete: procedures and a 3D model; text-only: procedures without a model; in-progress: not ready for readers yet."
+  },
+  "path": {
+   "type": "string",
+   "pattern": "^(?!/)(?![a-z]+:)[^\\s]+$",
+   "description": "A path relative to the printer folder (no leading slash, no URL)."
+  },
+  "range": {
+   "type": "array",
+   "prefixItems": [
+    {
+     "type": "number"
+    },
+    {
+     "type": "number"
+    }
+   ],
+   "minItems": 2,
+   "maxItems": 2
+  },
+  "vec3": {
+   "type": "array",
+   "prefixItems": [
+    {
+     "type": "number"
+    },
+    {
+     "type": "number"
+    },
+    {
+     "type": "number"
+    }
+   ],
+   "minItems": 3,
+   "maxItems": 3
+  },
+  "preset": {
+   "type": "object",
+   "required": [
+    "t"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "t": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "$ref": "#/$defs/vec3"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Target: an anchor/part spec, [x, y, z] mm in the printer's rest frame, or a name the printer's camera hooks know."
+    },
+    "off": {
+     "$ref": "#/$defs/vec3"
+    },
+    "d": {
+     "$ref": "#/$defs/vec3"
+    },
+    "r": {
+     "type": "number",
+     "minimum": 1
+    },
+    "fov": {
+     "type": "number",
+     "minimum": 5,
+     "maximum": 120
+    }
+   }
+  },
+  "state": {
+   "oneOf": [
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "values"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "type": {
+       "const": "enum"
+      },
+      "values": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "type": {
+       "const": "position"
+      },
+      "names": {
+       "anyOf": [
+        {
+         "const": "model"
+        },
+        {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       ]
+      },
+      "range": {
+       "$ref": "#/$defs/range"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "type": {
+       "const": "height"
+      },
+      "names": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "range": {
+       "$ref": "#/$defs/range"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "type": {
+       "const": "screen"
+      },
+      "names": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+  },
+  "name": {
+   "type": "string",
+   "minLength": 1,
+   "description": "Full name, e.g. \"Bambu Lab P2S\"."
+  },
+  "short_name": {
+   "type": "string",
+   "minLength": 1,
+   "description": "What readers call it, e.g. \"P2S\". Used in sentences."
+  },
+  "maker": {
+   "type": "string",
+   "minLength": 1,
+   "description": "The manufacturer, e.g. \"Bambu Lab\"."
+  },
+  "maker_short": {
+   "type": "string",
+   "description": "Short maker name for possessives and link tags, e.g. \"Bambu\"."
+  },
+  "status": {
+   "$ref": "#/$defs/status"
+  },
+  "covers": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "Units and accessories the guide covers."
+  },
+  "maintainers": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "github": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "content": {
+   "type": "object",
+   "required": [
+    "procedures",
+    "families"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "procedures": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/path"
+      },
+      {
+       "type": "array",
+       "minItems": 1,
+       "uniqueItems": true,
+       "items": {
+        "$ref": "#/$defs/path"
+       }
+      }
+     ],
+     "description": "Fix procedure files: one path, or a list merged in order (one id space). Maintenance and upgrade walkthroughs are listed in their section block instead."
+    },
+    "families": {
+     "$ref": "#/$defs/path"
+    },
+    "photos": {
+     "$ref": "#/$defs/path"
+    },
+    "maintenance": {
+     "type": "object",
+     "required": [
+      "file",
+      "procedures"
+     ],
+     "additionalProperties": false,
+     "description": "Maintain section: maintenance.json (schema/maintenance.schema.json) and its walkthroughs (kind maintenance).",
+     "properties": {
+      "file": {
+       "$ref": "#/$defs/path"
+      },
+      "procedures": {
+       "$ref": "#/$defs/path",
+       "description": "Walkthrough procedures for this section (procedures.schema.json, kind fixed by the section)."
+      }
+     }
+    },
+    "upgrades": {
+     "type": "object",
+     "required": [
+      "file",
+      "procedures"
+     ],
+     "additionalProperties": false,
+     "description": "Upgrade section: upgrades.json (schema/upgrades.schema.json) and its walkthroughs (kind upgrade).",
+     "properties": {
+      "file": {
+       "$ref": "#/$defs/path"
+      },
+      "procedures": {
+       "$ref": "#/$defs/path",
+       "description": "Walkthrough procedures for this section (procedures.schema.json, kind fixed by the section)."
+      }
+     }
+    },
+    "materials": {
+     "type": "object",
+     "required": [
+      "file"
+     ],
+     "additionalProperties": false,
+     "description": "Materials section: the printer's list and adjustments of the shared materials/ (schema/printer-materials.schema.json).",
+     "properties": {
+      "file": {
+       "$ref": "#/$defs/path"
+      },
+      "places": {
+       "type": "object",
+       "additionalProperties": false,
+       "description": "Material pages: a place in model.places for each AMS status (where that filament loads).",
+       "properties": {
+        "yes": {
+         "type": "string",
+         "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "limited": {
+         "type": "string",
+         "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "no": {
+         "type": "string",
+         "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "home": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "eyebrow": {
+     "type": "string"
+    },
+    "headline": {
+     "type": "string"
+    },
+    "lede": {
+     "type": "string"
+    },
+    "search_placeholder": {
+     "type": "string"
+    },
+    "search_examples": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "search_stopwords": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "common": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+     },
+     "description": "Procedure ids for \"Most common problems\"."
+    },
+    "feature": {
+     "type": "object",
+     "required": [
+      "procedure"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "procedure": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "kicker": {
+       "type": "string"
+      },
+      "title": {
+       "type": "string"
+      },
+      "text": {
+       "type": "string"
+      },
+      "button": {
+       "type": "string"
+      },
+      "photo": {
+       "type": "string",
+       "description": "The src of one of the procedure's photos to show beside it. Without it, its first photo."
+      }
+     }
+    },
+    "subsystems": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "title"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+       },
+       "title": {
+        "type": "string"
+       },
+       "blurb": {
+        "type": "string"
+       },
+       "place": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "description": "A place in printer.json model.places for this subsystem's button on the home explorer and for the figure on its families' pages (unless a family names its own). Without it, a place with the subsystem id."
+       }
+      }
+     }
+    }
+   }
+  },
+  "model": {
+   "type": "object",
+   "required": [
+    "scripts"
+   ],
+   "additionalProperties": false,
+   "description": "The 3D model. Leave it out for a text-only printer.",
+   "properties": {
+    "scripts": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/path"
+     },
+     "description": "Loaded in this order. Own files in model/, shared parts as ../../parts/<name>.js. The last ones register assemble() (and optional camera hooks)."
+    },
+    "modules": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Module names of the assembled world (the first part of a \"module.part\" spec)."
+    },
+    "show_check_modules": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "module_visibility": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "required": [
+       "key",
+       "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "key": {
+        "type": "string"
+       },
+       "value": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "triangle_budget": {
+     "type": "integer",
+     "minimum": 1000
+    },
+    "note": {
+     "type": "string"
+    },
+    "forbidden_text": {
+     "type": "string",
+     "description": "A regex: drawn text on the model must not match it (wordmarks, certification marks)."
+    },
+    "camera": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "default": {
+       "type": "string"
+      },
+      "presets": {
+       "type": "object",
+       "additionalProperties": {
+        "$ref": "#/$defs/preset"
+       }
+      },
+      "ring_parts": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "at": {
+          "type": "string"
+         },
+         "d": {
+          "type": "number"
+         },
+         "skipWith": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    },
+    "places": {
+     "type": "object",
+     "description": "Named views for the 3D figures outside the step player: the explorers on the home, Maintain and Upgrade pages and the 'where it is' figure on family, code, task, upgrade and material pages. Pages find a place by an explicit place field, else by the id of their subsystem, area or category. A place named printer frames the explorers while nothing is picked. See docs/CONTRACT.md.",
+     "propertyNames": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+     },
+     "additionalProperties": {
+      "type": "object",
+      "required": [
+       "title",
+       "view"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "title": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Short name shown on 'where it is' captions and in the screen-reader text for a highlight. Explorer buttons use the subsystem, area or category title."
+       },
+       "view": {
+        "$ref": "procedures.schema.json#/$defs/view",
+        "description": "A step view without note or where: cam, info / touch / hot, show, hide, state, labels."
+       }
+      }
+     }
+    },
+    "state": {
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/state"
+     },
+     "description": "The view.state vocabulary content may use."
+    }
+   }
+  },
+  "codes": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "format": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "lengths": {
+       "type": "array",
+       "items": {
+        "type": "integer",
+        "minimum": 1
+       }
+      },
+      "group": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "strip_prefixes": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "kinds": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "string"
+       }
+      },
+      "example": {
+       "type": "string"
+      }
+     }
+    },
+    "index": {
+     "$ref": "#/$defs/path"
+    },
+    "messages": {
+     "type": "object",
+     "required": [
+      "file",
+      "parser",
+      "licence",
+      "licence_file",
+      "source_file",
+      "source"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "file": {
+       "$ref": "#/$defs/path"
+      },
+      "parser": {
+       "type": "object",
+       "required": [
+        "type"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "type": {
+         "enum": [
+          "lists",
+          "map"
+         ]
+        },
+        "lists": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "code": {
+         "type": "string"
+        },
+        "text": {
+         "type": "string"
+        }
+       }
+      },
+      "label": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "as_of": {
+       "type": "string"
+      },
+      "licence": {
+       "type": "string",
+       "minLength": 1
+      },
+      "licence_file": {
+       "$ref": "#/$defs/path"
+      },
+      "source_file": {
+       "$ref": "#/$defs/path"
+      },
+      "source": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    },
+    "lookup": {
+     "type": "object",
+     "properties": {
+      "label": {
+       "type": "string"
+      }
+     },
+     "patternProperties": {
+      "^[0-9]+$": {
+       "type": "object",
+       "required": [
+        "url"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "url": {
+         "type": "string",
+         "pattern": "^https://"
+        },
+        "hint": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "additionalProperties": false
+    },
+    "links": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "device_pattern": {
+       "type": "string"
+      },
+      "own_device": {
+       "type": "string"
+      },
+      "code_page_pattern": {
+       "type": "string"
+      },
+      "devices": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  },
+  "sources": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "official_hosts": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Hosts (and their subdomains) whose pages count as Official."
+    },
+    "community_hosts": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Hosts checked first: the maker's forum is Community, not Official."
+    },
+    "official_page_hosts": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "uppercase_words": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "forbidden_hosts": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Regexes for vendor image/CDN URLs that must not appear anywhere in the repository."
+    },
+    "case_study_family": {
+     "type": "string"
+    }
+   }
+  },
+  "disclaimer": {
+   "type": "string",
+   "description": "This printer's trademark notice, shown under the site disclaimer."
+  },
+  "build": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "codes": {
+     "type": "object",
+     "required": [
+      "taxonomy",
+      "overrides",
+      "links"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "taxonomy": {
+       "$ref": "#/$defs/path"
+      },
+      "overrides": {
+       "$ref": "#/$defs/path"
+      },
+      "links": {
+       "$ref": "#/$defs/path"
+      }
+     }
+    }
+   }
+  }
+ }
+}

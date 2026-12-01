@@ -1,0 +1,1664 @@
+[
+ {
+  "id": "maint-x-rod-ends-check",
+  "kind": "maintenance",
+  "title": "Check the X rod ends for residue (ABS/ASA weeks)",
+  "summary": "Fumes from ABS and ASA leave sticky residue at the ends of the X rods. Look at both ends, wipe off what you find and put back a little oil.",
+  "difficulty": "easy",
+  "minutes": 10,
+  "tools": [
+   "Non-woven cloth",
+   "Isopropyl alcohol",
+   "Lubricant oil"
+  ],
+  "safety": [
+   {
+    "level": "power",
+    "text": "Switch off before you start, so you can push the toolhead by hand."
+   },
+   {
+    "level": "hot",
+    "text": "Let the nozzle cool. Push the toolhead by its body, away from the nozzle."
+   },
+   {
+    "level": "care",
+    "text": "Oil only. Bambu says not to put grease on these rods."
+   }
+  ],
+  "steps": [
+   {
+    "text": "Do this weekly while you print ABS or ASA, and before the first print after the printer has stood unused for more than two weeks.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/lubricate-x-y-z-axis",
+    "view": {
+     "cam": "toolheadWide",
+     "info": [
+      "chassis.xGantry"
+     ],
+     "state": {
+      "power": "on",
+      "door": "closed",
+      "head": "front"
+     },
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Let the nozzle cool, then <strong>switch the printer off</strong>.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/lubricate-x-y-z-axis",
+    "view": {
+     "cam": "rear",
+     "touch": [
+      "chassis.powerSwitch"
+     ],
+     "state": {
+      "power": "off",
+      "screen": "off"
+     },
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Open the door and push the toolhead <strong>slowly</strong> to the far right. Look at the left ends of the upper and lower X rods for a sticky or crusty ring of residue.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/lubricate-x-y-z-axis",
+    "view": {
+     "cam": "toolheadWide",
+     "touch": [
+      "toolhead.carriage"
+     ],
+     "info": [
+      "chassis.xGantry"
+     ],
+     "labels": [
+      {
+       "at": "chassis.xIdlerL",
+       "text": "left rod ends",
+       "cls": "focus"
+      }
+     ],
+     "state": {
+      "door": "open",
+      "head": [
+       256,
+       15
+      ]
+     },
+     "note": "power off, toolhead far right",
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Push the toolhead slowly to the far left and look at the right ends the same way.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/lubricate-x-y-z-axis",
+    "view": {
+     "cam": "toolheadWide",
+     "touch": [
+      "toolhead.carriage"
+     ],
+     "info": [
+      "chassis.xGantry"
+     ],
+     "labels": [
+      {
+       "at": "chassis.xIdlerR",
+       "text": "right rod ends",
+       "cls": "focus"
+      }
+     ],
+     "state": {
+      "head": [
+       0,
+       15
+      ]
+     },
+     "note": "power off, toolhead far left",
+     "where": "printer"
+    }
+   },
+   {
+    "text": "If you find residue, put alcohol on a non-woven cloth (not on the rods) and wipe it off. Then add <strong>1-2 drops of oil every 5 cm</strong> on the part you cleaned. No grease.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/lubricate-x-y-z-axis",
+    "view": {
+     "cam": "toolheadWide",
+     "touch": [
+      "chassis.xGantry"
+     ],
+     "labels": [
+      {
+       "at": "chassis.xRodUpper",
+       "text": "wipe, then 1-2 drops every 5 cm",
+       "cls": "touch"
+      }
+     ],
+     "state": {},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Push the toolhead slowly from end to end 3-5 times so the oil spreads into a thin film. Wipe any extra oil off the rod ends so dust does not stick.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/lubricate-x-y-z-axis",
+    "view": {
+     "cam": "toolheadWide",
+     "touch": [
+      "toolhead.carriage"
+     ],
+     "info": [
+      "chassis.xGantry"
+     ],
+     "state": {
+      "head": "front"
+     },
+     "where": "printer"
+    }
+   },
+   {
+    "text": "If the residue was heavy, or the rods are due anyway, do the full X and Y clean (see xy-rods-clean-lube). It ends with a full calibration.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/lubricate-x-y-z-axis",
+    "view": {
+     "cam": "toolheadWide",
+     "info": [
+      "chassis.xGantry",
+      "chassis.yRails"
+     ],
+     "state": {},
+     "where": "printer"
+    }
+   }
+  ],
+  "verify": [
+   "Both ends of both X rods are clean and lightly oiled.",
+   "The toolhead slides smoothly by hand."
+  ],
+  "sources": [
+   {
+    "title": "P2S/X2D XYZ-axis Cleaning and Lubrication",
+    "url": "https://wiki.bambulab.com/en/p2s/maintenance/lubricate-x-y-z-axis",
+    "official": true
+   }
+  ]
+ },
+ {
+  "id": "maint-nozzle-heater-wipe",
+  "kind": "maintenance",
+  "title": "Wipe the hot nozzle and heater block",
+  "summary": "Heat the nozzle to about 250 °C so old plastic goes soft, take the hot hotend out and wipe it, then wipe the heater block surface it sits in. Refit the hotend once everything is cold.",
+  "difficulty": "moderate",
+  "minutes": 25,
+  "tools": [
+   "Heat-resistant gloves",
+   "Clean paper towel",
+   "Tweezers"
+  ],
+  "safety": [
+   {
+    "level": "hot",
+    "text": "The nozzle, the hotend you take out and the heater block are at about 250 °C. The heater stays at 250 °C while the hotend is out. Wear heat-resistant gloves and never touch them with bare skin."
+   },
+   {
+    "level": "care",
+    "text": "The printer stays on to keep the heater hot. Do not start any movement while your hands are in the chamber, and keep clear of wires."
+   }
+  ],
+  "steps": [
+   {
+    "text": "With the printer on and the door closed, move the toolhead to the front, then set the nozzle to about <strong>250 °C</strong> on the screen and wait until it gets there.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/period-maintenance",
+    "view": {
+     "cam": "screen",
+     "touch": [
+      "chassis.screen"
+     ],
+     "state": {
+      "power": "on",
+      "door": "closed",
+      "head": "front",
+      "screen": {
+       "path": [
+        "Controls"
+       ],
+       "tap": "Nozzle temperature",
+       "note": "set about 250 °C"
+      }
+     },
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Put on heat-resistant gloves and open the door.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/period-maintenance",
+    "view": {
+     "cam": "nozzle",
+     "hot": [
+      "toolhead.nozzle",
+      "toolhead.sock"
+     ],
+     "state": {
+      "door": "open"
+     },
+     "note": "nozzle at about 250 °C",
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Take off the front cover (pinch both lower sides and pull) and hang it on the toolhead with its cable still plugged in. Bambu's page says to heat the nozzle, \"carefully remove it\" and wipe it. We read \"it\" as the quick-swap hotend, because the heater block surface Bambu says to clean is only reachable with the hotend out.",
+    "source": "inferred",
+    "view": {
+     "cam": "toolheadWide",
+     "touch": [
+      "toolhead.frontCover"
+     ],
+     "hot": [
+      "toolhead.nozzle"
+     ],
+     "labels": [
+      {
+       "at": "chassis.xRodUpper",
+       "text": "hang the cover here",
+       "cls": "touch"
+      }
+     ],
+     "state": {
+      "frontCover": "hanging"
+     },
+     "where": "printer"
+    }
+   },
+   {
+    "text": "With gloves on, grip the hot silicone sock on both sides and pull it off diagonally downward. Keep it.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/replace-hotend-and-silicone-sock",
+    "view": {
+     "cam": "toolheadClose",
+     "touch": [
+      "toolhead.sock"
+     ],
+     "hot": [
+      "toolhead.nozzle"
+     ],
+     "state": {},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Open the latch: release the <strong>right-side</strong> wire clip first, then swing the <strong>left metal plate</strong> open. With gloves on, hold the hot hotend by the ends of its heatsink and pull it straight down.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/replace-hotend-and-silicone-sock",
+    "view": {
+     "cam": "toolheadClose",
+     "touch": [
+      "toolhead.hotend"
+     ],
+     "hot": [
+      "toolhead.nozzle"
+     ],
+     "info": [
+      "toolhead.hotendClip"
+     ],
+     "state": {
+      "sock": "off",
+      "hotend": "unlatched"
+     },
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Wipe the nozzle with a clean, folded paper towel, then lay the hotend on a heat-proof surface.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/period-maintenance",
+    "view": {
+     "cam": "toolheadClose",
+     "info": [
+      "toolhead.extruderBlock"
+     ],
+     "state": {
+      "hotend": "out"
+     },
+     "note": "hotend out, still hot",
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Check on the screen that the heater is still at 250 °C, then wipe the surface of the heater block (the heating assembly the hotend slides into) clean.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/period-maintenance",
+    "view": {
+     "cam": "toolheadClose",
+     "hot": [
+      "toolhead.heatingBase"
+     ],
+     "state": {},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Look at the nozzle tip. If it is bent, chewed or has burnt plastic that will not come off, plan to replace the hotend.",
+    "source": "community: https://printwithwiggy.substack.com/p/bambu-lab-p2s-maintenance-schedule",
+    "view": {
+     "cam": "toolheadClose",
+     "info": [
+      "toolhead.extruderBlock"
+     ],
+     "state": {},
+     "note": "check the tip of the hotend you took out",
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Turn the nozzle heater off on the screen. Wait until the hotend and the heater read room temperature.",
+    "source": "inferred",
+    "view": {
+     "cam": "screen",
+     "touch": [
+      "chassis.screen"
+     ],
+     "state": {
+      "screen": {
+       "path": [
+        "Controls"
+       ],
+       "tap": "Nozzle temperature",
+       "note": "set 0 °C and wait"
+      }
+     },
+     "where": "printer"
+    }
+   },
+   {
+    "text": "With the latch fully open, push the hotend straight up until it sits flush. Close the <strong>left metal plate first</strong>, then press the <strong>right wire clip</strong> into place. Wiggle the hotend: it must not move.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/replace-hotend-and-silicone-sock",
+    "view": {
+     "cam": "toolheadClose",
+     "touch": [
+      "toolhead.hotend"
+     ],
+     "info": [
+      "toolhead.hotendClip"
+     ],
+     "state": {
+      "hotend": "in"
+     },
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Slide the silicone sock on from the bottom up so it sits straight, put the front cover back and close the door.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/replace-hotend-and-silicone-sock",
+    "view": {
+     "cam": "toolheadWide",
+     "touch": [
+      "toolhead.sock"
+     ],
+     "state": {
+      "sock": "on",
+      "frontCover": "on",
+      "door": "closed",
+      "screen": "home"
+     },
+     "where": "printer"
+    }
+   }
+  ],
+  "verify": [
+   "The nozzle and the heater block surface are free of old plastic.",
+   "The hotend doesn't move when you wiggle it.",
+   "The sock sits straight and covers the heater."
+  ],
+  "sources": [
+   {
+    "title": "P2S Regular Cleaning and Maintenance Recommendations",
+    "url": "https://wiki.bambulab.com/en/p2s/maintenance/period-maintenance",
+    "official": true
+   },
+   {
+    "title": "P2S: Replace the hotend and silicone sock",
+    "url": "https://wiki.bambulab.com/en/p2s/maintenance/replace-hotend-and-silicone-sock",
+    "official": true
+   },
+   {
+    "title": "Bambu Lab P2S Maintenance Schedule (owner blog)",
+    "url": "https://printwithwiggy.substack.com/p/bambu-lab-p2s-maintenance-schedule",
+    "official": false
+   }
+  ]
+ },
+ {
+  "id": "maint-cutter-blade-check",
+  "kind": "maintenance",
+  "title": "Check the filament cutter blade",
+  "summary": "Look at how cleanly the cutter cuts, check that the lever moves freely and springs back, and replace the blade if it is dull.",
+  "difficulty": "easy",
+  "minutes": 10,
+  "tools": [
+   "Torch (flashlight)"
+  ],
+  "safety": [
+   {
+    "level": "power",
+    "text": "Switch off and unplug the printer before you open the toolhead cover."
+   },
+   {
+    "level": "hot",
+    "text": "Let the nozzle cool first. It sits just below the cutter."
+   },
+   {
+    "level": "sharp",
+    "text": "The cutter blade is very sharp. Do not touch its edge."
+   }
+  ],
+  "steps": [
+   {
+    "text": "Bambu's interval: check every <strong>8-12 spools</strong> of PLA, PETG, ABS or PC, and every <strong>4-10 spools</strong> of abrasive filaments such as PA-CF, PA-GF and PPA-CF.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/period-maintenance",
+    "view": {
+     "cam": "toolheadClose",
+     "info": [
+      "toolhead.cutterLever"
+     ],
+     "state": {
+      "power": "on",
+      "door": "closed",
+      "head": "front"
+     },
+     "where": "printer"
+    }
+   },
+   {
+    "text": "After the next unload, look at the end of the filament the printer cut. A sharp blade leaves a clean, flat cut. A squashed, torn or stringy end points to a dull blade.",
+    "source": "inferred",
+    "view": {
+     "cam": "ams",
+     "info": [
+      "ams.feeder1",
+      "ams.spool1"
+     ],
+     "state": {},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Let the nozzle cool, then switch off and unplug the printer.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/replace-filament-cutter-lever",
+    "view": {
+     "cam": "rear",
+     "touch": [
+      "chassis.powerSocket"
+     ],
+     "state": {
+      "power": "off",
+      "screen": "off"
+     },
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Open the door. Open the toolhead front cover by pinching its sides near the bottom and pulling. Rest it on top of the toolhead without pulling its cable.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/replace-filament-cutter-lever",
+    "view": {
+     "cam": "toolheadWide",
+     "touch": [
+      "toolhead.frontCover"
+     ],
+     "state": {
+      "door": "open",
+      "frontCover": "hanging"
+     },
+     "note": "power off",
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Press the cutter lever gently all the way in, then let go. It should go fully toward the filament path and spring back fully by itself.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/replace-filament-cutter-lever",
+    "view": {
+     "cam": "toolheadClose",
+     "touch": [
+      "toolhead.cutterLever"
+     ],
+     "state": {
+      "cutter": "pressed"
+     },
+     "where": "printer"
+    }
+   },
+   {
+    "text": "With a torch, look at the blade in the lever without touching it. Chips, nicks or plastic stuck to the edge mean it is time for a new blade.",
+    "source": "inferred",
+    "view": {
+     "cam": "toolheadClose",
+     "info": [
+      "toolhead.cutterBlade"
+     ],
+     "labels": [
+      {
+       "at": "toolhead.cutterBladeTip",
+       "text": "look, do not touch",
+       "cls": "warn"
+      }
+     ],
+     "state": {
+      "cutter": "rest"
+     },
+     "where": "printer"
+    }
+   },
+   {
+    "text": "If the blade is dull or the lever sticks, replace the blade or the lever (see cutter-blade-lever-replace).",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/period-maintenance",
+    "view": {
+     "cam": "toolheadClose",
+     "info": [
+      "toolhead.cutterLever"
+     ],
+     "state": {},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Put the front cover back. Its magnets pull it into place.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/replace-filament-cutter-lever",
+    "view": {
+     "cam": "toolheadWide",
+     "touch": [
+      "toolhead.frontCover"
+     ],
+     "state": {
+      "frontCover": "on",
+      "door": "closed"
+     },
+     "where": "printer"
+    }
+   }
+  ],
+  "verify": [
+   "The lever presses fully and springs back on its own.",
+   "The next cut ends are clean and flat."
+  ],
+  "sources": [
+   {
+    "title": "P2S Regular Cleaning and Maintenance Recommendations",
+    "url": "https://wiki.bambulab.com/en/p2s/maintenance/period-maintenance",
+    "official": true
+   },
+   {
+    "title": "Filament Cutter Lever Replacement Guide for the P2S",
+    "url": "https://wiki.bambulab.com/en/p2s/maintenance/replace-filament-cutter-lever",
+    "official": true
+   }
+  ]
+ },
+ {
+  "id": "maint-ptfe-tube-inspect",
+  "kind": "maintenance",
+  "title": "Inspect the PTFE tubes and couplers",
+  "summary": "Walk the filament path from the AMS to the toolhead. Look for kinks, scratches and loose couplers, feel each tube for drag, and replace worn ones.",
+  "difficulty": "easy",
+  "minutes": 15,
+  "tools": [
+   "A short length of filament",
+   "Torch (flashlight)"
+  ],
+  "safety": [
+   {
+    "level": "power",
+    "text": "Unload the filament, then switch the printer off before you pull tubes out."
+   },
+   {
+    "level": "hot",
+    "text": "Let the nozzle cool before you touch the tube on top of the toolhead."
+   },
+   {
+    "level": "care",
+    "text": "Do not bend the tubes sharply while you handle them."
+   }
+  ],
+  "steps": [
+   {
+    "text": "Unload the filament from the screen so no filament runs through the tubes. Then switch off.",
+    "source": "inferred",
+    "view": {
+     "cam": "screen",
+     "touch": [
+      "chassis.screen"
+     ],
+     "state": {
+      "power": "on",
+      "door": "closed",
+      "screen": {
+       "path": [
+        "Filament"
+       ],
+       "tap": "Unload"
+      }
+     },
+     "where": "printer"
+    }
+   },
+   {
+    "text": "At the back, follow the tube from the AMS to the buffer and from the buffer to the orange bracket. Look for kinks, flattened parts, scratches and sharp bends.",
+    "source": "https://wiki.bambulab.com/en/ams-2-pro/maintenance/basic-maintenance",
+    "view": {
+     "cam": "buffer",
+     "info": [
+      "tubes.tubeAmsBuffer",
+      "tubes.tubeBufferBracket"
+     ],
+     "state": {
+      "power": "off",
+      "screen": "off"
+     },
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Check each coupler. The tube should sit fully in it and not slide out or wobble, and the coupler should have no cracks.",
+    "source": "https://wiki.bambulab.com/en/ams-2-pro/maintenance/basic-maintenance",
+    "view": {
+     "cam": "buffer",
+     "touch": [
+      "chassis.bufferCouplers"
+     ],
+     "info": [
+      "chassis.rearBuffer"
+     ],
+     "state": {},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Take one tube out of its coupler and look at the end: it should be cut square and not frayed. Push a short piece of filament through it; it should slide with almost no drag.",
+    "source": "inferred",
+    "view": {
+     "cam": "buffer",
+     "touch": [
+      "tubes.tubeBufferBracket"
+     ],
+     "state": {},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Push each tube back in as far as it goes.",
+    "source": "https://wiki.bambulab.com/en/ams-2-pro/maintenance/basic-maintenance",
+    "view": {
+     "cam": "buffer",
+     "touch": [
+      "chassis.bufferCouplers"
+     ],
+     "state": {},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Inside the top of the printer, check that the tube to the toolhead does not rub on the glass lid. One owner traced a squeak to exactly that.",
+    "source": "community: https://forum.bambulab.com/t/squeaking-sound-on-100h-p2s/204876",
+    "view": {
+     "cam": "chamber",
+     "info": [
+      "tubes.tubeInternal"
+     ],
+     "state": {},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Replace any tube that is kinked, scratched inside or drags (see rear-ptfe-tube-replace). Bambu says tubes wear with repeated loading and need replacing now and then.",
+    "source": "https://wiki.bambulab.com/en/filament-acc/acc/ptfe-tube",
+    "view": {
+     "cam": "rear",
+     "info": [
+      "tubes.tubeAmsBuffer",
+      "tubes.tubeBufferBracket"
+     ],
+     "state": {},
+     "where": "printer"
+    }
+   }
+  ],
+  "verify": [
+   "Every tube is fully seated and free of kinks.",
+   "Filament loads from the AMS without stiffness."
+  ],
+  "sources": [
+   {
+    "title": "Bambu Lab AMS 2 Pro Maintenance Recommendation",
+    "url": "https://wiki.bambulab.com/en/ams-2-pro/maintenance/basic-maintenance",
+    "official": true
+   },
+   {
+    "title": "Introduction to Bambu Lab PTFE Tube",
+    "url": "https://wiki.bambulab.com/en/filament-acc/acc/ptfe-tube",
+    "official": true
+   },
+   {
+    "title": "Squeaking sound on 100h P2S (Bambu Lab forum thread)",
+    "url": "https://forum.bambulab.com/t/squeaking-sound-on-100h-p2s/204876",
+    "official": false
+   }
+  ]
+ },
+ {
+  "id": "maint-wiper-purge-check",
+  "kind": "maintenance",
+  "title": "Empty the purge bin and check the nozzle wiper",
+  "summary": "Empty the purged filament from behind the printer, keep the chute outlet clear, and check that the silicone wiping pad is whole and in place.",
+  "difficulty": "easy",
+  "minutes": 5,
+  "tools": [
+   "A box or bin for purged filament",
+   "Tweezers"
+  ],
+  "safety": [
+   {
+    "level": "hot",
+    "text": "Fresh purge and the nozzle can be hot. Wait for the printer to cool after a print."
+   },
+   {
+    "level": "power",
+    "text": "Switch the printer off before you reach in at the purge wiper."
+   },
+   {
+    "level": "care",
+    "text": "Do not force the purge wiper or push on the cutter stopper on the left of the chamber."
+   }
+  ],
+  "steps": [
+   {
+    "text": "At the back, empty the bin under the purge chute outlet and pull out any pile of purged filament at the outlet.",
+    "source": "https://wiki.bambulab.com/en/p2s/manual/p2s-intro",
+    "view": {
+     "cam": "rear",
+     "touch": [
+      "chassis.purgeChute"
+     ],
+     "labels": [
+      {
+       "at": "chassis.purgeChute",
+       "text": "purge chute outlet",
+       "cls": "touch"
+      }
+     ],
+     "state": {
+      "power": "on",
+      "door": "closed"
+     },
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Keep at least 10 cm of space behind the printer, and make sure nothing covers the chute.",
+    "source": "https://wiki.bambulab.com/en/p2s/manual/p2s-faq",
+    "view": {
+     "cam": "rear",
+     "info": [
+      "chassis.purgeChute"
+     ],
+     "state": {},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Let the printer cool, then switch it off.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/replace-nozzle-wiping-pad",
+    "view": {
+     "cam": "rear",
+     "touch": [
+      "chassis.powerSwitch"
+     ],
+     "state": {
+      "power": "off",
+      "screen": "off"
+     },
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Open the door. At the rear left of the chamber, look at the silicone nozzle wiping pad on the purge wiper. It should be in place, not torn, flattened or out of shape.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/replace-nozzle-wiping-pad",
+    "view": {
+     "cam": "chassis.wiper",
+     "info": [
+      "chassis.wiperPad",
+      "chassis.wiper"
+     ],
+     "state": {
+      "door": "open"
+     },
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Lift loose bits of filament off the wiper and pad with tweezers. Do not force the wiper's moving plate.",
+    "source": "inferred",
+    "view": {
+     "cam": "chassis.wiper",
+     "touch": [
+      "chassis.wiper"
+     ],
+     "state": {},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "If the pad is damaged or has come off, refit or replace it (see nozzle-wiping-pad-replace).",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/replace-nozzle-wiping-pad",
+    "view": {
+     "cam": "chassis.wiper",
+     "info": [
+      "chassis.wiperPad"
+     ],
+     "state": {},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Pick any loose filament bits off the bed edges and the chamber floor so they cannot reach moving parts.",
+    "source": "community: https://printwithwiggy.substack.com/p/bambu-lab-p2s-maintenance-schedule",
+    "view": {
+     "cam": "chamber",
+     "info": [
+      "chassis.bed"
+     ],
+     "state": {},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Close the door.",
+    "source": "inferred",
+    "view": {
+     "cam": "front",
+     "info": [
+      "chassis.door"
+     ],
+     "state": {
+      "door": "closed"
+     },
+     "where": "printer"
+    }
+   }
+  ],
+  "verify": [
+   "The bin is empty and the outlet is clear.",
+   "The wiping pad is whole and clipped in."
+  ],
+  "sources": [
+   {
+    "title": "P2S Introduction",
+    "url": "https://wiki.bambulab.com/en/p2s/manual/p2s-intro",
+    "official": true
+   },
+   {
+    "title": "P2S FAQ",
+    "url": "https://wiki.bambulab.com/en/p2s/manual/p2s-faq",
+    "official": true
+   },
+   {
+    "title": "Nozzle Wiping Pad Replacement Guide for the P2S",
+    "url": "https://wiki.bambulab.com/en/p2s/maintenance/replace-nozzle-wiping-pad",
+    "official": true
+   },
+   {
+    "title": "Bambu Lab P2S Maintenance Schedule (owner blog)",
+    "url": "https://printwithwiggy.substack.com/p/bambu-lab-p2s-maintenance-schedule",
+    "official": false
+   }
+  ]
+ },
+ {
+  "id": "maint-toolhead-fans-dust",
+  "kind": "maintenance",
+  "title": "Dust the toolhead fans",
+  "summary": "Take off the toolhead front cover, brush dust and filament out of the part cooling fan, and look at the hotend fan.",
+  "difficulty": "moderate",
+  "minutes": 20,
+  "tools": [
+   "Tweezers",
+   "Soft brush",
+   "Lint-free cloth",
+   "Small screwdriver for the fan screws"
+  ],
+  "safety": [
+   {
+    "level": "power",
+    "text": "Switch off and unplug the printer first. A powered fan can start suddenly."
+   },
+   {
+    "level": "hot",
+    "text": "Let the nozzle cool. The lower edge of the cover sits next to it."
+   },
+   {
+    "level": "care",
+    "text": "Do not push hard on the blower wheel or bend its blades."
+   }
+  ],
+  "steps": [
+   {
+    "text": "Let the nozzle cool, then <strong>switch off and unplug</strong> the printer.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/period-maintenance",
+    "view": {
+     "cam": "rear",
+     "touch": [
+      "chassis.powerSocket"
+     ],
+     "state": {
+      "power": "off",
+      "screen": "off",
+      "door": "closed",
+      "head": "front"
+     },
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Open the door. Take off the toolhead front cover: pinch its sides near the bottom and pull. Press the latch on its cable plug and unplug it.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/replace-filament-cutter-lever",
+    "view": {
+     "cam": "toolheadWide",
+     "touch": [
+      "toolhead.frontCover",
+      "toolhead.coverConnector"
+     ],
+     "state": {
+      "door": "open"
+     },
+     "note": "power off",
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Look into the part cooling fan inside the cover. Pick out filament hairs with tweezers and brush away dust. Turn the wheel gently: it should spin freely.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/period-maintenance",
+    "view": {
+     "cam": "toolheadWide",
+     "touch": [
+      "toolhead.fan"
+     ],
+     "labels": [
+      {
+       "at": "toolhead.fan",
+       "text": "part cooling fan",
+       "cls": "touch"
+      }
+     ],
+     "state": {},
+     "note": "front cover in hand (shown in place)",
+     "where": "printer"
+    }
+   },
+   {
+    "text": "For a deeper clean, remove the four screws on the back of the fan and press gently on the blades to push the fan out. Clean it, then fit it back.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/period-maintenance",
+    "view": {
+     "cam": "toolheadWide",
+     "touch": [
+      "toolhead.fan"
+     ],
+     "info": [
+      "toolhead.partFanBack"
+     ],
+     "state": {},
+     "note": "front cover turned over in hand",
+     "where": "printer"
+    }
+   },
+   {
+    "text": "With the cover off, look at the hotend fan on the toolhead for dust or debris. A quick brush is fine. If it is dirty inside, it has to come out (see hotend-fan-clean-reseat).",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/period-maintenance",
+    "view": {
+     "cam": "toolheadWide",
+     "info": [
+      "toolhead.hotendFan"
+     ],
+     "state": {
+      "frontCover": "off"
+     },
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Plug the cover cable back in firmly with the latch facing up, then put the cover back. Its magnets pull it into place.",
+    "source": "inferred",
+    "view": {
+     "cam": "toolheadClose",
+     "touch": [
+      "toolhead.coverConnector"
+     ],
+     "state": {},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Close the door, plug in and switch on. Turn the part cooling fan on from Controls, Air Management, check it spins, then turn it off.",
+    "source": "inferred",
+    "view": {
+     "cam": "screen",
+     "touch": [
+      "chassis.screen"
+     ],
+     "state": {
+      "frontCover": "on",
+      "door": "closed",
+      "power": "on",
+      "screen": {
+       "path": [
+        "Controls",
+        "Air Management"
+       ],
+       "tap": "Part cooling fan"
+      }
+     },
+     "where": "printer"
+    }
+   }
+  ],
+  "verify": [
+   "Both fans spin freely with no rubbing.",
+   "No fan warnings at the next print."
+  ],
+  "sources": [
+   {
+    "title": "P2S Regular Cleaning and Maintenance Recommendations",
+    "url": "https://wiki.bambulab.com/en/p2s/maintenance/period-maintenance",
+    "official": true
+   },
+   {
+    "title": "Filament Cutter Lever Replacement Guide for the P2S",
+    "url": "https://wiki.bambulab.com/en/p2s/maintenance/replace-filament-cutter-lever",
+    "official": true
+   }
+  ]
+ },
+ {
+  "id": "maint-monthly-look-over",
+  "kind": "maintenance",
+  "title": "Monthly look-over",
+  "summary": "A short check of the plate, bed, belts, cable chain and the back of the printer. Fix anything you find with the linked guides.",
+  "difficulty": "easy",
+  "minutes": 15,
+  "tools": [
+   "Torch (flashlight)",
+   "Non-woven cloth"
+  ],
+  "safety": [
+   {
+    "level": "power",
+    "text": "Switch the printer off before you push the toolhead by hand."
+   },
+   {
+    "level": "hot",
+    "text": "Let the nozzle and bed cool first."
+   }
+  ],
+  "steps": [
+   {
+    "text": "Let the printer cool, then switch it off.",
+    "source": "inferred",
+    "view": {
+     "cam": "rear",
+     "touch": [
+      "chassis.powerSwitch"
+     ],
+     "state": {
+      "power": "off",
+      "screen": "off",
+      "door": "closed",
+      "head": "front"
+     },
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Open the door and lift the plate off by its edges. If water beads on it instead of spreading thinly, it needs washing (see build-plate-clean).",
+    "source": "https://wiki.bambulab.com/en/filament-acc/acc/pei-plate-clean-guide",
+    "view": {
+     "cam": "bed",
+     "touch": [
+      "chassis.plate"
+     ],
+     "state": {
+      "door": "open"
+     },
+     "where": "printer"
+    }
+   },
+   {
+    "text": "With the plate off, look at the bed. Clear any filament bits. Keep the calibration markers clean and do not scratch the soft magnetic sticker with anything sharp.",
+    "source": "https://wiki.bambulab.com/en/p2s/manual/p2s-intro",
+    "view": {
+     "cam": "bed",
+     "info": [
+      "chassis.bedMarkers",
+      "chassis.plateLocators"
+     ],
+     "state": {
+      "plate": "off"
+     },
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Look along the XY belts for dirt, fraying or damaged teeth. Wipe dirt off with a non-woven cloth. A frayed belt needs replacing (see xy-belt-replace).",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/lubricate-x-y-z-axis",
+    "view": {
+     "cam": "top",
+     "info": [
+      "chassis.xGantry",
+      "chassis.yRails"
+     ],
+     "state": {
+      "topLid": "off"
+     },
+     "note": "glass lid lifted off for a clear view",
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Push the toolhead slowly around the bed and watch the cable chain. Its links should stay closed and the cable should not rub. Bambu has no guide for this; it is our own check.",
+    "source": "inferred",
+    "view": {
+     "cam": "top",
+     "touch": [
+      "toolhead.carriage"
+     ],
+     "info": [
+      "chassis.cableChain"
+     ],
+     "state": {},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Refit the plate and the lid. At the back, check that nothing blocks the vents, the tubes or the purge chute, with at least 10 cm of space.",
+    "source": "https://wiki.bambulab.com/en/p2s/manual/p2s-faq",
+    "view": {
+     "cam": "rear",
+     "info": [
+      "chassis.purgeChute",
+      "chassis.rearBuffer"
+     ],
+     "state": {
+      "plate": "on",
+      "topLid": "on",
+      "door": "closed"
+     },
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Switch on and open Settings, Toolbox. Check the \"Linear Rod Cleaning\" and \"Lead Screw Lubricating\" reminders; a red bar means that job is due.",
+    "source": "https://wiki.bambulab.com/en/p2s/manual/screen-operation",
+    "view": {
+     "cam": "screen",
+     "touch": [
+      "chassis.screen"
+     ],
+     "state": {
+      "power": "on",
+      "screen": {
+       "path": [
+        "Settings",
+        "Toolbox"
+       ],
+       "tap": "Linear Rod Cleaning"
+      }
+     },
+     "where": "printer"
+    }
+   }
+  ],
+  "verify": [
+   "Plate clean, belts whole, cable chain closed, back of the printer clear."
+  ],
+  "sources": [
+   {
+    "title": "Bambu Lab Textured PEI Plate Cleaning Guide",
+    "url": "https://wiki.bambulab.com/en/filament-acc/acc/pei-plate-clean-guide",
+    "official": true
+   },
+   {
+    "title": "P2S Introduction",
+    "url": "https://wiki.bambulab.com/en/p2s/manual/p2s-intro",
+    "official": true
+   },
+   {
+    "title": "P2S/X2D XYZ-axis Cleaning and Lubrication",
+    "url": "https://wiki.bambulab.com/en/p2s/maintenance/lubricate-x-y-z-axis",
+    "official": true
+   },
+   {
+    "title": "P2S FAQ",
+    "url": "https://wiki.bambulab.com/en/p2s/manual/p2s-faq",
+    "official": true
+   },
+   {
+    "title": "P2S Screen Operation",
+    "url": "https://wiki.bambulab.com/en/p2s/manual/screen-operation",
+    "official": true
+   }
+  ]
+ },
+ {
+  "id": "maint-ams2-desiccant-swap",
+  "kind": "maintenance",
+  "title": "Check and replace the AMS 2 Pro desiccant",
+  "summary": "Check the desiccant colour, swap in a fresh pack if the beads have turned purple, and close the lid tightly.",
+  "difficulty": "easy",
+  "minutes": 5,
+  "tools": [
+   "New desiccant pack"
+  ],
+  "safety": [
+   {
+    "level": "hot",
+    "text": "If the AMS has been drying, stop drying and let it cool first. Its heaters reach up to 65 °C."
+   },
+   {
+    "level": "care",
+    "text": "Do this while the AMS is idle, not while it loads or prints."
+   }
+  ],
+  "steps": [
+   {
+    "text": "Check the AMS humidity on the printer's \"Drying & Humidity\" page. A reading that stays high suggests the desiccant is full.",
+    "source": "https://wiki.bambulab.com/en/ams-2-pro/manual/intro-and-connection-guide",
+    "view": {
+     "cam": "screen",
+     "touch": [
+      "chassis.screen"
+     ],
+     "state": {
+      "power": "on",
+      "ams": "ams2pro",
+      "screen": {
+       "path": [
+        "Filament"
+       ],
+       "tap": "Drying & Humidity"
+      }
+     },
+     "where": "printer"
+    }
+   },
+   {
+    "text": "If the AMS is drying, stop drying and give it time to cool.",
+    "source": "https://wiki.bambulab.com/en/ams-2-pro/manual/drying-function",
+    "view": {
+     "cam": "ams",
+     "info": [
+      "ams.heater1",
+      "ams.heater2"
+     ],
+     "state": {},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Open the AMS lid.",
+    "source": "inferred",
+    "view": {
+     "cam": "ams",
+     "touch": [
+      "ams.lid"
+     ],
+     "state": {
+      "amsLid": "open"
+     },
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Look at the desiccant. Yellow beads are fine. <strong>Purple</strong> beads mean it is full and must be replaced. Bambu also suggests a new pack after about 4-6 weeks of continuous use.",
+    "source": "https://wiki.bambulab.com/en/ams-2-pro/manual/intro-and-connection-guide",
+    "view": {
+     "cam": "ams",
+     "info": [
+      "ams.desiccant"
+     ],
+     "state": {},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Lift out the old pack. Take the new one <strong>out of its sealed clear bag</strong> and put it in the same holder.",
+    "source": "https://wiki.bambulab.com/en/ams-2-pro/manual/intro-and-connection-guide",
+    "view": {
+     "cam": "ams",
+     "touch": [
+      "ams.desiccant"
+     ],
+     "state": {},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Check that the pack sits snugly and does not touch the spools or block the airflow.",
+    "source": "https://wiki.bambulab.com/en/ams-2-pro/maintenance/basic-maintenance",
+    "view": {
+     "cam": "ams",
+     "info": [
+      "ams.desiccant",
+      "ams.spool1"
+     ],
+     "state": {},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Close the lid firmly so its rubber seal keeps damp air out. The humidity reading should fall over the next few hours.",
+    "source": "https://wiki.bambulab.com/en/ams-2-pro/manual/intro-and-connection-guide",
+    "view": {
+     "cam": "ams",
+     "touch": [
+      "ams.lid"
+     ],
+     "state": {
+      "amsLid": "closed"
+     },
+     "where": "printer"
+    }
+   }
+  ],
+  "verify": [
+   "The new desiccant is yellow.",
+   "The lid is fully closed and the humidity reading falls."
+  ],
+  "sources": [
+   {
+    "title": "AMS 2 Pro Introduction and Connection Guide",
+    "url": "https://wiki.bambulab.com/en/ams-2-pro/manual/intro-and-connection-guide",
+    "official": true
+   },
+   {
+    "title": "Bambu Lab AMS 2 Pro Maintenance Recommendation",
+    "url": "https://wiki.bambulab.com/en/ams-2-pro/maintenance/basic-maintenance",
+    "official": true
+   },
+   {
+    "title": "Filament drying guide for AMS 2 Pro and AMS HT",
+    "url": "https://wiki.bambulab.com/en/ams-2-pro/manual/drying-function",
+    "official": true
+   }
+  ]
+ },
+ {
+  "id": "maint-amsht-desiccant-swap",
+  "kind": "maintenance",
+  "title": "Check and replace the AMS HT desiccant",
+  "summary": "The AMS HT keeps its desiccant under the rear driven shaft. Swap it when the yellow beads turn dark green.",
+  "difficulty": "easy",
+  "minutes": 5,
+  "tools": [
+   "New desiccant pack"
+  ],
+  "safety": [
+   {
+    "level": "hot",
+    "text": "The AMS HT dries at up to 85 °C. Stop drying and let it cool before you reach in."
+   },
+   {
+    "level": "care",
+    "text": "Do this while the AMS HT is idle, not while it loads or prints."
+   }
+  ],
+  "steps": [
+   {
+    "text": "If the AMS HT is drying, stop drying from the printer's \"Drying & Humidity\" page and let it cool.",
+    "source": "https://wiki.bambulab.com/en/ams-2-pro/manual/drying-function",
+    "view": {
+     "cam": "screen",
+     "touch": [
+      "chassis.screen"
+     ],
+     "state": {
+      "power": "on",
+      "ams": "amsht",
+      "screen": {
+       "path": [
+        "Filament"
+       ],
+       "tap": "Drying & Humidity"
+      }
+     },
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Open the AMS HT lid.",
+    "source": "inferred",
+    "view": {
+     "cam": "amsht.lid",
+     "touch": [
+      "amsht.lid"
+     ],
+     "state": {
+      "amsLid": "open"
+     },
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Find the desiccant below the rear driven shaft. Lift the spool out first if it is in the way.",
+    "source": "https://wiki.bambulab.com/en/ams-ht/manual/intro-and-connection-guide",
+    "view": {
+     "cam": "amsht.desiccant",
+     "info": [
+      "amsht.desiccant",
+      "amsht.drivenShaft"
+     ],
+     "state": {},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Yellow beads are fine. <strong>Dark green</strong> beads mean it is full: replace it, or dry it for reuse.",
+    "source": "https://wiki.bambulab.com/en/ams-ht/manual/intro-and-connection-guide",
+    "view": {
+     "cam": "amsht.desiccant",
+     "info": [
+      "amsht.desiccant"
+     ],
+     "state": {},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Take the new pack out of its sealed clear bag, but keep its inner bag on: moisture passes through it. Put it in place of the old one.",
+    "source": "https://wiki.bambulab.com/en/ams-ht/manual/intro-and-connection-guide",
+    "view": {
+     "cam": "amsht.desiccant",
+     "touch": [
+      "amsht.desiccant"
+     ],
+     "state": {},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Put the spool back and close the lid. The rubber gasket keeps damp air out, so make sure nothing is caught in it.",
+    "source": "https://wiki.bambulab.com/en/ams-ht/manual/intro-and-connection-guide",
+    "view": {
+     "cam": "amsht.lid",
+     "touch": [
+      "amsht.lid"
+     ],
+     "state": {
+      "amsLid": "closed"
+     },
+     "where": "printer"
+    }
+   }
+  ],
+  "verify": [
+   "The new desiccant is yellow.",
+   "The lid closes fully on its gasket."
+  ],
+  "sources": [
+   {
+    "title": "AMS HT Introduction and Connection Guide",
+    "url": "https://wiki.bambulab.com/en/ams-ht/manual/intro-and-connection-guide",
+    "official": true
+   },
+   {
+    "title": "Filament drying guide for AMS 2 Pro and AMS HT",
+    "url": "https://wiki.bambulab.com/en/ams-2-pro/manual/drying-function",
+    "official": true
+   }
+  ]
+ },
+ {
+  "id": "maint-ams2-feed-check",
+  "kind": "maintenance",
+  "title": "Check the AMS 2 Pro inlets, couplers and support shafts",
+  "summary": "With the spools out, clear debris from each feed inlet, check the tube couplers, and brush dust off the support shafts. Then test each slot.",
+  "difficulty": "easy",
+  "minutes": 15,
+  "tools": [
+   "Soft brush or air duster",
+   "A short length of filament"
+  ],
+  "safety": [
+   {
+    "level": "power",
+    "text": "Unload the filament, then switch the printer off so the feeders cannot start while your fingers are in the AMS."
+   },
+   {
+    "level": "care",
+    "text": "Brush gently; do not pry at the feeder units."
+   }
+  ],
+  "steps": [
+   {
+    "text": "Unload the filament from the screen, then switch the printer off.",
+    "source": "inferred",
+    "view": {
+     "cam": "screen",
+     "touch": [
+      "chassis.screen"
+     ],
+     "state": {
+      "power": "on",
+      "ams": "ams2pro",
+      "screen": {
+       "path": [
+        "Filament"
+       ],
+       "tap": "Unload"
+      }
+     },
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Open the AMS lid and lift the spools out.",
+    "source": "inferred",
+    "view": {
+     "cam": "ams",
+     "touch": [
+      "ams.lid"
+     ],
+     "state": {
+      "power": "off",
+      "screen": "off",
+      "amsLid": "open"
+     },
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Look at each feed inlet for grooves, wear and filament shavings. Brush or blow out any debris.",
+    "source": "https://wiki.bambulab.com/en/ams-2-pro/maintenance/basic-maintenance",
+    "view": {
+     "cam": "ams",
+     "touch": [
+      "ams.funnel1"
+     ],
+     "info": [
+      "ams.funnel2",
+      "ams.funnel3",
+      "ams.funnel4"
+     ],
+     "state": {},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Push a short piece of filament into each inlet and pull it out again, a few times, to clear the sensor channel.",
+    "source": "https://wiki.bambulab.com/en/ams-2-pro/maintenance/filament-funnel-cleaning",
+    "view": {
+     "cam": "ams",
+     "touch": [
+      "ams.funnel1"
+     ],
+     "state": {},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Brush dust and debris off the support shafts that turn the spools. They should turn without noise or stiffness.",
+    "source": "https://wiki.bambulab.com/en/ams-2-pro/maintenance/basic-maintenance",
+    "view": {
+     "cam": "ams",
+     "touch": [
+      "ams.activeShaft1"
+     ],
+     "info": [
+      "ams.activeShaft2",
+      "ams.activeShaft3",
+      "ams.activeShaft4"
+     ],
+     "state": {},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "At the back of the AMS, check the tube coupler at the outlet for looseness or cracks.",
+    "source": "https://wiki.bambulab.com/en/ams-2-pro/maintenance/basic-maintenance",
+    "view": {
+     "cam": "amsRear",
+     "touch": [
+      "ams.outlet"
+     ],
+     "state": {},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Put the spools back, close the lid and switch on. Load each slot from the screen, then unload it, to check it feeds smoothly.",
+    "source": "https://wiki.bambulab.com/en/ams-2-pro/maintenance/disassembly-and-cleaning-of-ams-2-pro-feeder-unit",
+    "view": {
+     "cam": "screen",
+     "touch": [
+      "chassis.screen"
+     ],
+     "state": {
+      "amsLid": "closed",
+      "power": "on",
+      "screen": {
+       "path": [
+        "Filament"
+       ],
+       "tap": "Load"
+      }
+     },
+     "where": "printer"
+    }
+   }
+  ],
+  "verify": [
+   "Every slot loads and unloads without errors.",
+   "Inserting filament starts the feeder; removing it stops."
+  ],
+  "sources": [
+   {
+    "title": "Bambu Lab AMS 2 Pro Maintenance Recommendation",
+    "url": "https://wiki.bambulab.com/en/ams-2-pro/maintenance/basic-maintenance",
+    "official": true
+   },
+   {
+    "title": "AMS 2 Pro Feeder Unit (Filament Funnel) Cleaning",
+    "url": "https://wiki.bambulab.com/en/ams-2-pro/maintenance/filament-funnel-cleaning",
+    "official": true
+   },
+   {
+    "title": "How to Clean the AMS 2 Pro Feeder Unit",
+    "url": "https://wiki.bambulab.com/en/ams-2-pro/maintenance/disassembly-and-cleaning-of-ams-2-pro-feeder-unit",
+    "official": true
+   }
+  ]
+ }
+]

@@ -1,0 +1,11 @@
+{
+ "$schema": "schema/site.schema.json",
+ "name": "Layer × Layer",
+ "tagline": "Get a new angle on your printer",
+ "description": "Unofficial community troubleshooting guides for 3D printers, with error-code lookup and step-by-step fixes on an interactive 3D model.",
+ "default_printer": "bambu-p2s",
+ "legacy_routes_printer": "bambu-p2s",
+ "repository": "https://github.com/olliehandr0/layer-by-layer",
+ "disclaimer": "This guide is an independent, unofficial community project. No printer maker has made, endorsed, sponsored or approved it, and the project has no connection to any of them. Product names are trademarks of their owners and appear here only to name the products a guide covers.",
+ "safety": "You use this guide at your own risk. It comes as is, without any warranty (see LICENSE). Printer repairs involve mains electricity, parts hot enough to burn you (nozzle, hotend, heatbed), moving parts and sharp tools. Unless a step says the printer must stay on, switch it off and unplug it first, and let the hotend and heatbed cool to room temperature. Never force a part or a tool. If something won't move, stop and check the linked official page. Steps marked Community or Inferred don't come from the printer's maker, and the maker hasn't checked them. If this guide and the maker's official page disagree, follow the maker's. If your printer is under warranty, contact the maker's support before you open it or replace parts."
+}

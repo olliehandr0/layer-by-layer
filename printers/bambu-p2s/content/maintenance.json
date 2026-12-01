@@ -1,0 +1,1377 @@
+{
+ "$schema": "../../../schema/maintenance.schema.json",
+ "areas": [
+  {
+   "id": "toolhead",
+   "title": "Toolhead and nozzle",
+   "blurb": "Nozzle, cutter, fans, wiper and camera."
+  },
+  {
+   "id": "motion",
+   "title": "Motion: rods, screws and belts",
+   "blurb": "Oil, grease and belt tension."
+  },
+  {
+   "id": "bed-plate",
+   "title": "Heatbed and build plate",
+   "blurb": "Keep the first layer sticking."
+  },
+  {
+   "id": "chamber-airflow",
+   "title": "Chamber and air filter",
+   "blurb": "The carbon filter."
+  },
+  {
+   "id": "feed-path",
+   "title": "Tubes and filament buffer",
+   "blurb": "The path from spool to toolhead."
+  },
+  {
+   "id": "system",
+   "title": "Firmware",
+   "blurb": "Updates for the printer and the AMS.",
+   "place": "system-firmware"
+  }
+ ],
+ "include": [
+  {
+   "shared": "ams-2-pro",
+   "procedures": {
+    "ams2-desiccant-replace": "maint-ams2-desiccant-swap",
+    "ams2-inlets-shafts-check": "maint-ams2-feed-check",
+    "ams2-feeder-clean": "ams-feeder-clean",
+    "ams2-hub-clean": "ams-hub-clean",
+    "ams2-ptfe-replace": "ams-ptfe-reseat-replace",
+    "ams2-dry-filament": "filament-dry-ams"
+   },
+   "places": {
+    "ams2-desiccant-replace": "ams-desiccant",
+    "ams2-inlets-shafts-check": "ams-feeders",
+    "ams2-feeder-clean": "ams-feeders",
+    "ams2-hub-clean": "ams-hub",
+    "ams2-ptfe-replace": "feed-path",
+    "ams2-dry-filament": "ams"
+   }
+  },
+  {
+   "shared": "ams-ht",
+   "procedures": {
+    "amsht-desiccant-replace": "maint-amsht-desiccant-swap",
+    "amsht-dry-filament": "filament-dry-ams"
+   },
+   "places": {
+    "amsht-desiccant-replace": "amsht-desiccant",
+    "amsht-dry-filament": "ams-ht"
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "id": "nozzle-heater-block-wipe",
+   "title": "Wipe the nozzle and heater block",
+   "summary": "Heat the nozzle, then wipe old plastic off the nozzle and the heater block so it cannot drip onto prints or confuse the sensors.",
+   "area": "toolhead",
+   "place": "nozzle",
+   "interval": {
+    "months": 1,
+    "note": "Bambu gives no interval. A monthly look follows an owner schedule; wipe only when you see build-up.",
+    "src": [
+     "wiggy",
+     "our-estimate"
+    ]
+   },
+   "triggers": [
+    {
+     "event": "symptom",
+     "text": "When you see burnt plastic on the nozzle or blobs of old filament on prints.",
+     "src": [
+      "wiggy"
+     ]
+    },
+    {
+     "event": "after-clog",
+     "text": "After you clear a clog or a blob around the hotend.",
+     "src": [
+      "our-estimate"
+     ]
+    }
+   ],
+   "difficulty": "moderate",
+   "minutes": 25,
+   "tools": [
+    "Heat-resistant gloves",
+    "Clean paper towel",
+    "Tweezers"
+   ],
+   "safety": [
+    {
+     "level": "hot",
+     "text": "The nozzle, the hotend you take out and the heater block are at about 250 °C for this job. Wear heat-resistant gloves and never touch them with bare skin."
+    },
+    {
+     "level": "care",
+     "text": "The printer must stay on to keep the nozzle hot. Keep your hands out of the chamber while anything moves, and do not touch exposed wires."
+    }
+   ],
+   "procedure": "maint-nozzle-heater-wipe",
+   "notes": [
+    {
+     "text": "Bambu says the P2S heater block is cleaned the same way as the H2S one.",
+     "src": [
+      "wiki-period"
+     ]
+    },
+    {
+     "text": "A bent or chewed nozzle tip is a sign to replace the hotend rather than keep cleaning it.",
+     "src": [
+      "wiggy"
+     ]
+    }
+   ],
+   "src": [
+    "wiki-period"
+   ],
+   "sources": [
+    {
+     "id": "wiki-period",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/p2s/maintenance/period-maintenance",
+     "title": "P2S Regular Cleaning and Maintenance Recommendations",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "wiggy",
+     "label": "community",
+     "url": "https://printwithwiggy.substack.com/p/bambu-lab-p2s-maintenance-schedule",
+     "title": "Bambu Lab P2S Maintenance Schedule (owner blog)",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "our-estimate",
+     "label": "inferred",
+     "note": "Bambu lists nozzle cleaning on its regular maintenance page without an interval. The monthly check and the after-clog trigger are our suggestion."
+    }
+   ]
+  },
+  {
+   "id": "nozzle-cold-pull-before-tpu",
+   "title": "Cold pull the nozzle before TPU, or when the extruder keeps overloading",
+   "summary": "A cold pull drags old plastic out of the nozzle. Bambu suggests it before printing TPU and when the extruder motor overloads at normal flow.",
+   "area": "toolhead",
+   "place": "hotend",
+   "triggers": [
+    {
+     "event": "material-change",
+     "text": "Before you print TPU in a nozzle that has printed other filaments.",
+     "src": [
+      "wiki-screen"
+     ]
+    },
+    {
+     "event": "symptom",
+     "text": "When the extruder motor often reports an overload at normal print speeds.",
+     "src": [
+      "wiki-screen"
+     ]
+    }
+   ],
+   "difficulty": "moderate",
+   "minutes": 20,
+   "tools": [
+    "A short length of filament"
+   ],
+   "safety": [
+    {
+     "level": "hot",
+     "text": "The nozzle heats during the wizard. Keep your fingers away from it and follow the on-screen prompts."
+    }
+   ],
+   "procedure": "nozzle-cold-pull-wizard",
+   "notes": [
+    {
+     "text": "The wizard is under Settings, Toolbox, \"Nozzle Cold Pull Maintenance\" on the printer screen.",
+     "src": [
+      "wiki-screen"
+     ]
+    }
+   ],
+   "src": [
+    "wiki-screen"
+   ],
+   "sources": [
+    {
+     "id": "wiki-screen",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/p2s/manual/screen-operation",
+     "title": "P2S Screen Operation",
+     "checked": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "id": "extruder-gears-clean-grease",
+   "title": "Clean and grease the extruder gears",
+   "summary": "Filament dust on the extruder gears makes them slip. Take the extruder off, brush the gears clean and add a little grease.",
+   "area": "toolhead",
+   "place": "extruder",
+   "interval": {
+    "months": 6,
+    "print_hours": 600,
+    "note": "Bambu gives no interval. Twice a year is our cautious starting point.",
+    "src": [
+     "our-estimate"
+    ]
+   },
+   "triggers": [
+    {
+     "event": "symptom",
+     "text": "When the extruder slips, clicks or leaves filament dust around the toolhead.",
+     "src": [
+      "wiki-period"
+     ]
+    },
+    {
+     "event": "abrasive-material",
+     "text": "After a lot of carbon- or glass-filled filament.",
+     "src": [
+      "our-estimate"
+     ]
+    }
+   ],
+   "difficulty": "advanced",
+   "minutes": 40,
+   "tools": [
+    "H2.0 hex key",
+    "H1.5 hex key",
+    "Flat and pointed tweezers",
+    "Small brush",
+    "Lubricant grease"
+   ],
+   "safety": [
+    {
+     "level": "power",
+     "text": "Switch off and unplug the printer before you reach in."
+    },
+    {
+     "level": "hot",
+     "text": "Let the nozzle and heatbed cool to room temperature first."
+    },
+    {
+     "level": "sharp",
+     "text": "The cutter lever carries a very sharp blade. Hold the lever by its grip."
+    }
+   ],
+   "procedure": "extruder-gear-clean-lube",
+   "notes": [
+    {
+     "text": "Use only a little grease. Bambu warns that grease thrown onto the filament can stop prints sticking.",
+     "src": [
+      "wiki-period"
+     ]
+    }
+   ],
+   "src": [
+    "wiki-period"
+   ],
+   "sources": [
+    {
+     "id": "wiki-period",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/p2s/maintenance/period-maintenance",
+     "title": "P2S Regular Cleaning and Maintenance Recommendations",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "our-estimate",
+     "label": "inferred",
+     "note": "Bambu lists extruder cleaning on its regular maintenance page but gives no interval. Six months or 600 print hours is our cautious estimate."
+    }
+   ]
+  },
+  {
+   "id": "cutter-blade-check",
+   "title": "Check the filament cutter blade",
+   "summary": "The cutter trims the filament at every filament change. A dull blade squashes the filament instead of cutting it, which leads to failed unloads.",
+   "area": "toolhead",
+   "place": "cutter",
+   "interval": {
+    "filament_kg": 8,
+    "note": "Bambu: every 8-12 spools of PLA, PETG, ABS or PC. We count a spool as 1 kg and use the low end.",
+    "src": [
+     "wiki-period",
+     "our-estimate"
+    ]
+   },
+   "triggers": [
+    {
+     "event": "abrasive-material",
+     "text": "With abrasive filaments (PA-CF, PA-GF, PPA-CF), check every 4-10 spools instead.",
+     "src": [
+      "wiki-period"
+     ]
+    },
+    {
+     "event": "symptom",
+     "text": "When unloads fail or cut ends look squashed or ragged.",
+     "src": [
+      "wiggy"
+     ]
+    }
+   ],
+   "difficulty": "easy",
+   "minutes": 10,
+   "tools": [
+    "Torch (flashlight)"
+   ],
+   "consumables": [
+    {
+     "name": "Filament cutter blade or cutter lever",
+     "origin": "official",
+     "note": "only if the blade is dull or chipped"
+    }
+   ],
+   "safety": [
+    {
+     "level": "power",
+     "text": "Switch off and unplug the printer before you reach in."
+    },
+    {
+     "level": "hot",
+     "text": "Let the nozzle and heatbed cool to room temperature first."
+    },
+    {
+     "level": "sharp",
+     "text": "The cutter blade is very sharp. Look at it, but do not touch the edge."
+    }
+   ],
+   "procedure": "maint-cutter-blade-check",
+   "src": [
+    "wiki-period"
+   ],
+   "sources": [
+    {
+     "id": "wiki-period",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/p2s/maintenance/period-maintenance",
+     "title": "P2S Regular Cleaning and Maintenance Recommendations",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "wiggy",
+     "label": "community",
+     "url": "https://printwithwiggy.substack.com/p/bambu-lab-p2s-maintenance-schedule",
+     "title": "Bambu Lab P2S Maintenance Schedule (owner blog)",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "our-estimate",
+     "label": "inferred",
+     "note": "Bambu counts the interval in spools. Converting to kilograms assumes 1 kg spools; with smaller spools, check sooner."
+    }
+   ]
+  },
+  {
+   "id": "toolhead-fans-clean",
+   "title": "Dust the toolhead fans",
+   "summary": "Dust and filament hairs build up in the part cooling fan and the hotend fan and slow them down. Brush them out.",
+   "area": "toolhead",
+   "place": "toolhead-fans",
+   "interval": {
+    "months": 3,
+    "print_hours": 300,
+    "note": "Bambu gives no interval, only \"after prolonged use\". This is our estimate; an owner schedule suggests a quick look monthly.",
+    "src": [
+     "our-estimate",
+     "wiggy"
+    ]
+   },
+   "triggers": [
+    {
+     "event": "symptom",
+     "text": "When a toolhead fan sounds slow or noisy, or you see dust on it.",
+     "src": [
+      "wiki-period"
+     ]
+    }
+   ],
+   "difficulty": "moderate",
+   "minutes": 20,
+   "tools": [
+    "Tweezers",
+    "Soft brush",
+    "Lint-free cloth",
+    "Small screwdriver for the fan screws"
+   ],
+   "safety": [
+    {
+     "level": "power",
+     "text": "Switch off and unplug the printer before you reach in."
+    },
+    {
+     "level": "hot",
+     "text": "Let the nozzle and heatbed cool to room temperature first."
+    },
+    {
+     "level": "care",
+     "text": "Do not bend the fan blades or push hard on the blower wheel."
+    }
+   ],
+   "procedure": "maint-toolhead-fans-dust",
+   "src": [
+    "wiki-period"
+   ],
+   "sources": [
+    {
+     "id": "wiki-period",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/p2s/maintenance/period-maintenance",
+     "title": "P2S Regular Cleaning and Maintenance Recommendations",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "wiggy",
+     "label": "community",
+     "url": "https://printwithwiggy.substack.com/p/bambu-lab-p2s-maintenance-schedule",
+     "title": "Bambu Lab P2S Maintenance Schedule (owner blog)",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "our-estimate",
+     "label": "inferred",
+     "note": "Bambu says dust builds up \"after prolonged use\" but names no interval. Three months or 300 print hours is our estimate."
+    }
+   ]
+  },
+  {
+   "id": "wiper-purge-chute-check",
+   "title": "Check the nozzle wiper and empty the purge bin",
+   "summary": "Purged filament leaves through a chute at the back. Empty the bin, keep the outlet clear, and check that the silicone wiping pad is in place.",
+   "area": "toolhead",
+   "place": "wiper",
+   "interval": {
+    "days": 7,
+    "note": "Weekly, from an owner schedule. Empty the bin more often if you print many colour changes.",
+    "src": [
+     "wiggy"
+    ]
+   },
+   "triggers": [
+    {
+     "event": "error-code",
+     "text": "When the printer warns that purged filament has piled up.",
+     "src": [
+      "wiki-screen"
+     ]
+    }
+   ],
+   "difficulty": "easy",
+   "minutes": 5,
+   "tools": [
+    "A box or bin for purged filament",
+    "Tweezers"
+   ],
+   "consumables": [
+    {
+     "name": "Nozzle wiping pad",
+     "origin": "official",
+     "note": "only if torn, deformed or lost"
+    }
+   ],
+   "safety": [
+    {
+     "level": "hot",
+     "text": "Let the nozzle and heatbed cool to room temperature first."
+    },
+    {
+     "level": "care",
+     "text": "Switch off before you reach in at the purge wiper. Do not force the purge wiper or push on the cutter stopper on the left of the chamber."
+    }
+   ],
+   "procedure": "maint-wiper-purge-check",
+   "src": [
+    "wiki-intro",
+    "wiki-pad"
+   ],
+   "sources": [
+    {
+     "id": "wiki-intro",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/p2s/manual/p2s-intro",
+     "title": "P2S Introduction",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "wiki-pad",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/p2s/maintenance/replace-nozzle-wiping-pad",
+     "title": "Nozzle Wiping Pad Replacement Guide for the P2S",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "wiki-screen",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/p2s/manual/screen-operation",
+     "title": "P2S Screen Operation",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "wiggy",
+     "label": "community",
+     "url": "https://printwithwiggy.substack.com/p/bambu-lab-p2s-maintenance-schedule",
+     "title": "Bambu Lab P2S Maintenance Schedule (owner blog)",
+     "checked": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "id": "camera-lens-clean",
+   "title": "Clean the Live View camera lens",
+   "summary": "Fumes from printing slowly fog the camera lens, which blurs remote views and AI detection. Wipe it gently.",
+   "area": "toolhead",
+   "place": "camera",
+   "interval": {
+    "months": 6,
+    "src": [
+     "wiki-period"
+    ]
+   },
+   "triggers": [
+    {
+     "event": "symptom",
+     "text": "Sooner if the picture looks blurry, or if you print a lot of ABS or ASA.",
+     "src": [
+      "wiggy"
+     ]
+    }
+   ],
+   "difficulty": "easy",
+   "minutes": 5,
+   "tools": [
+    "Cotton swab",
+    "A little isopropyl alcohol"
+   ],
+   "safety": [
+    {
+     "level": "hot",
+     "text": "Let the nozzle and heatbed cool to room temperature first."
+    }
+   ],
+   "procedure": "liveview-clean-lens",
+   "notes": [
+    {
+     "text": "Bambu says particles from printing (VOCs) build up on the lens over time.",
+     "src": [
+      "wiki-period"
+     ]
+    }
+   ],
+   "src": [
+    "wiki-period"
+   ],
+   "sources": [
+    {
+     "id": "wiki-period",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/p2s/maintenance/period-maintenance",
+     "title": "P2S Regular Cleaning and Maintenance Recommendations",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "wiggy",
+     "label": "community",
+     "url": "https://printwithwiggy.substack.com/p/bambu-lab-p2s-maintenance-schedule",
+     "title": "Bambu Lab P2S Maintenance Schedule (owner blog)",
+     "checked": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "id": "xy-rods-clean-oil",
+   "title": "Clean and oil the X and Y rods",
+   "summary": "Wipe old oil and dust off the X and Y rods, then add fresh oil. Oil only: no grease on these rods.",
+   "area": "motion",
+   "place": "xy-rods",
+   "interval": {
+    "months": 2,
+    "print_hours": 150,
+    "note": "Bambu: monthly if you print 5 hours a day or more, every 2 months at 1-5 hours, every 3 months under 1 hour.",
+    "src": [
+     "wiki-lube",
+     "our-estimate"
+    ]
+   },
+   "triggers": [
+    {
+     "event": "symptom",
+     "text": "When Settings, Toolbox, \"Linear Rod Cleaning\" on the screen turns red.",
+     "src": [
+      "wiki-screen"
+     ]
+    }
+   ],
+   "difficulty": "easy",
+   "minutes": 20,
+   "tools": [
+    "Non-woven cloth",
+    "Isopropyl alcohol",
+    "Lubricant oil (the oil from the printer kit)",
+    "Gloves"
+   ],
+   "consumables": [
+    {
+     "name": "Lubricant oil",
+     "origin": "official",
+     "note": "the oil that comes with the printer"
+    }
+   ],
+   "safety": [
+    {
+     "level": "power",
+     "text": "Switch off and unplug the printer before you reach in."
+    },
+    {
+     "level": "hot",
+     "text": "Let the nozzle and heatbed cool to room temperature first."
+    }
+   ],
+   "procedure": "xy-rods-clean-lube",
+   "notes": [
+    {
+     "text": "The P2S X axis uses smooth hollow steel rods, not the carbon rods of the P1 and X1. Do not follow P1 advice that says never oil them.",
+     "src": [
+      "wiki-faq"
+     ]
+    },
+    {
+     "text": "The rods at the back of the printer normally need no oil.",
+     "src": [
+      "wiki-lube"
+     ]
+    },
+    {
+     "text": "Finish with a full calibration from the screen.",
+     "src": [
+      "wiki-lube"
+     ]
+    }
+   ],
+   "src": [
+    "wiki-lube"
+   ],
+   "sources": [
+    {
+     "id": "wiki-lube",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/p2s/maintenance/lubricate-x-y-z-axis",
+     "title": "P2S/X2D XYZ-axis Cleaning and Lubrication",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "wiki-screen",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/p2s/manual/screen-operation",
+     "title": "P2S Screen Operation",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "wiki-faq",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/p2s/manual/p2s-faq",
+     "title": "P2S FAQ",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "our-estimate",
+     "label": "inferred",
+     "note": "150 print hours is 5 hours a day for a month, the point where Bambu moves to monthly service. With months it gives \"whichever comes first\" for heavy and regular users."
+    }
+   ]
+  },
+  {
+   "id": "x-rod-ends-check",
+   "title": "Check the ends of the X rods for residue",
+   "summary": "ABS and ASA give off fumes that leave sticky residue at the ends of the X rods. Look weekly while you print them, and wipe and re-oil if you find any.",
+   "area": "motion",
+   "place": "xy-rods",
+   "triggers": [
+    {
+     "event": "material-change",
+     "text": "Weekly while you print ABS, ASA or other filaments that give off fumes.",
+     "src": [
+      "wiki-lube"
+     ]
+    },
+    {
+     "event": "other",
+     "text": "Before the first print after the printer has stood unused for more than two weeks.",
+     "src": [
+      "wiki-lube"
+     ]
+    }
+   ],
+   "difficulty": "easy",
+   "minutes": 10,
+   "tools": [
+    "Non-woven cloth",
+    "Isopropyl alcohol",
+    "Lubricant oil"
+   ],
+   "safety": [
+    {
+     "level": "power",
+     "text": "Switch off and unplug the printer before you reach in."
+    },
+    {
+     "level": "hot",
+     "text": "Let the nozzle and heatbed cool to room temperature first."
+    }
+   ],
+   "procedure": "maint-x-rod-ends-check",
+   "src": [
+    "wiki-lube"
+   ],
+   "sources": [
+    {
+     "id": "wiki-lube",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/p2s/maintenance/lubricate-x-y-z-axis",
+     "title": "P2S/X2D XYZ-axis Cleaning and Lubrication",
+     "checked": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "id": "z-screws-grease",
+   "title": "Clean and grease the Z lead screws",
+   "summary": "Clean the three lead screws and two guide rods under the bed. Grease the screws, oil the rods and the bearings at the bottom.",
+   "area": "motion",
+   "place": "z-axis",
+   "interval": {
+    "months": 4,
+    "print_hours": 450,
+    "note": "Bambu: every 3 months at 5 hours a day or more, every 4 months at 1-5 hours, every 5 months under 1 hour.",
+    "src": [
+     "wiki-lube",
+     "our-estimate"
+    ]
+   },
+   "triggers": [
+    {
+     "event": "symptom",
+     "text": "When Settings, Toolbox, \"Lead Screw Lubricating\" on the screen asks for it.",
+     "src": [
+      "wiki-screen"
+     ]
+    }
+   ],
+   "difficulty": "moderate",
+   "minutes": 30,
+   "tools": [
+    "Non-woven cloth",
+    "Isopropyl alcohol",
+    "Lubricant grease",
+    "Lubricant oil",
+    "Tweezers"
+   ],
+   "consumables": [
+    {
+     "name": "Lubricant grease",
+     "origin": "official",
+     "note": "for the lead screws"
+    },
+    {
+     "name": "Lubricant oil",
+     "origin": "official",
+     "note": "for the guide rods and bottom bearings"
+    }
+   ],
+   "safety": [
+    {
+     "level": "hot",
+     "text": "Let the nozzle and heatbed cool to room temperature first."
+    },
+    {
+     "level": "care",
+     "text": "The printer stays on so you can move the bed from the screen. Keep your hands out while the bed moves; wipe only when it has stopped."
+    }
+   ],
+   "procedure": "z-clean-grease",
+   "notes": [
+    {
+     "text": "A squeak from underneath can come from the Z belt. Bambu suggests one very small drop of oil where the belt meets the Z belt tensioner idler. Too much oil can upset the Z axis.",
+     "src": [
+      "wiki-belt"
+     ]
+    }
+   ],
+   "src": [
+    "wiki-lube"
+   ],
+   "sources": [
+    {
+     "id": "wiki-lube",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/p2s/maintenance/lubricate-x-y-z-axis",
+     "title": "P2S/X2D XYZ-axis Cleaning and Lubrication",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "wiki-screen",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/p2s/manual/screen-operation",
+     "title": "P2S Screen Operation",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "wiki-belt",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/p2s/maintenance/belt-tension",
+     "title": "P2S Belt Tensioning",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "our-estimate",
+     "label": "inferred",
+     "note": "450 print hours is 5 hours a day for three months, the point where Bambu moves to the 3-month Z schedule."
+    }
+   ]
+  },
+  {
+   "id": "xy-idlers-oil",
+   "title": "Oil the XY idler pulleys",
+   "summary": "A drop of oil on the belt where it meets each idler pulley keeps them quiet and smooth.",
+   "area": "motion",
+   "place": "xy-idlers",
+   "interval": {
+    "months": 3,
+    "note": "Bambu says every 3-6 months; we use the shorter end.",
+    "src": [
+     "wiki-idler"
+    ]
+   },
+   "triggers": [
+    {
+     "event": "symptom",
+     "text": "When the XY axes squeak or feel rough. Owners report squeaks from about 15-120 print hours that this fixed.",
+     "src": [
+      "wiki-idler",
+      "forum-squeak"
+     ]
+    }
+   ],
+   "difficulty": "moderate",
+   "minutes": 30,
+   "tools": [
+    "Lubricant oil with a fine tip or a dropper",
+    "H2.0 hex key (for the deeper shaft oiling)"
+   ],
+   "safety": [
+    {
+     "level": "power",
+     "text": "Switch off and unplug the printer before you reach in."
+    },
+    {
+     "level": "hot",
+     "text": "Let the nozzle and heatbed cool to room temperature first."
+    }
+   ],
+   "procedure": "xy-idler-lube",
+   "notes": [
+    {
+     "text": "Bambu says oil on the belt at the idlers does not harm the belt.",
+     "src": [
+      "wiki-idler"
+     ]
+    }
+   ],
+   "src": [
+    "wiki-idler"
+   ],
+   "sources": [
+    {
+     "id": "wiki-idler",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/p2s/maintenance/idler-pulley-lubrication",
+     "title": "P2S XY-Axis Idler Pulley Lubrication Maintenance",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "forum-squeak",
+     "label": "community",
+     "url": "https://forum.bambulab.com/t/squeaking-sound-on-100h-p2s/204876",
+     "title": "Squeaking sound on 100h P2S (Bambu Lab forum thread)",
+     "checked": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "id": "xy-belt-tension",
+   "title": "Re-tension the XY belts",
+   "summary": "Loosen the four tensioning screws, move the toolhead so the springs settle, tighten them again, then run vibration compensation.",
+   "area": "motion",
+   "place": "xy-belts",
+   "interval": {
+    "months": 6,
+    "note": "Bambu gives no fixed interval; this is our estimate. An owner schedule suggests a monthly look at the belts.",
+    "src": [
+     "our-estimate",
+     "wiggy"
+    ]
+   },
+   "triggers": [
+    {
+     "event": "symptom",
+     "text": "When circles print as ovals.",
+     "src": [
+      "wiki-belt"
+     ]
+    },
+    {
+     "event": "other",
+     "text": "After you loosen the tensioning screws to oil the idler shafts.",
+     "src": [
+      "wiki-idler"
+     ]
+    }
+   ],
+   "difficulty": "easy",
+   "minutes": 15,
+   "tools": [
+    "H2.0 hex key"
+   ],
+   "safety": [
+    {
+     "level": "power",
+     "text": "Switch off and unplug the printer before you reach in."
+    },
+    {
+     "level": "hot",
+     "text": "Let the nozzle and heatbed cool to room temperature first."
+    },
+    {
+     "level": "care",
+     "text": "Loosen the screws only 1-2 turns and do not overtighten them: the threads strip."
+    }
+   ],
+   "procedure": "xy-belt-tension",
+   "src": [
+    "wiki-belt"
+   ],
+   "sources": [
+    {
+     "id": "wiki-belt",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/p2s/maintenance/belt-tension",
+     "title": "P2S Belt Tensioning",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "wiki-idler",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/p2s/maintenance/idler-pulley-lubrication",
+     "title": "P2S XY-Axis Idler Pulley Lubrication Maintenance",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "wiggy",
+     "label": "community",
+     "url": "https://printwithwiggy.substack.com/p/bambu-lab-p2s-maintenance-schedule",
+     "title": "Bambu Lab P2S Maintenance Schedule (owner blog)",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "our-estimate",
+     "label": "inferred",
+     "note": "Bambu only says to tension the belts when the natural frequency changes. Twice a year is our cautious estimate."
+    }
+   ]
+  },
+  {
+   "id": "monthly-look-over",
+   "title": "Monthly look-over",
+   "summary": "A quick check of the plate, bed, belts, cable chain and the back of the printer, so small problems are found early.",
+   "area": "motion",
+   "place": "printer",
+   "interval": {
+    "months": 1,
+    "src": [
+     "wiggy"
+    ]
+   },
+   "difficulty": "easy",
+   "minutes": 15,
+   "tools": [
+    "Torch (flashlight)",
+    "Non-woven cloth"
+   ],
+   "safety": [
+    {
+     "level": "power",
+     "text": "Switch off and unplug the printer before you reach in."
+    },
+    {
+     "level": "hot",
+     "text": "Let the nozzle and heatbed cool to room temperature first."
+    }
+   ],
+   "procedure": "maint-monthly-look-over",
+   "src": [
+    "wiggy"
+   ],
+   "sources": [
+    {
+     "id": "wiggy",
+     "label": "community",
+     "url": "https://printwithwiggy.substack.com/p/bambu-lab-p2s-maintenance-schedule",
+     "title": "Bambu Lab P2S Maintenance Schedule (owner blog)",
+     "checked": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "id": "build-plate-wash",
+   "title": "Wash the build plate",
+   "summary": "Fingerprints and dust stop the first layer sticking. Wash the textured PEI plate with warm water and dish soap.",
+   "area": "bed-plate",
+   "interval": {
+    "days": 14,
+    "print_hours": 50,
+    "note": "Bambu says \"periodically\". An owner schedule says every few prints; this is a middle ground.",
+    "src": [
+     "wiki-pei",
+     "wiggy",
+     "our-estimate"
+    ]
+   },
+   "triggers": [
+    {
+     "event": "symptom",
+     "text": "When the first layer lifts, or water beads on the plate instead of spreading in a thin film.",
+     "src": [
+      "wiki-pei"
+     ]
+    }
+   ],
+   "difficulty": "easy",
+   "minutes": 10,
+   "tools": [
+    "Dish soap without oils or moisturisers",
+    "Sponge, scouring pad or plastic brush",
+    "Paper towel"
+   ],
+   "safety": [
+    {
+     "level": "hot",
+     "text": "Let the nozzle and heatbed cool to room temperature first."
+    },
+    {
+     "level": "care",
+     "text": "Never use acetone on the textured PEI plate: Bambu says it damages the surface."
+    }
+   ],
+   "procedure": "build-plate-clean",
+   "notes": [
+    {
+     "text": "Hold the plate by its edges. Alcohol can spread grease around the texture instead of removing it.",
+     "src": [
+      "wiki-pei"
+     ]
+    }
+   ],
+   "src": [
+    "wiki-pei"
+   ],
+   "sources": [
+    {
+     "id": "wiki-pei",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/filament-acc/acc/pei-plate-clean-guide",
+     "title": "Bambu Lab Textured PEI Plate Cleaning Guide",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "wiggy",
+     "label": "community",
+     "url": "https://printwithwiggy.substack.com/p/bambu-lab-p2s-maintenance-schedule",
+     "title": "Bambu Lab P2S Maintenance Schedule (owner blog)",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "our-estimate",
+     "label": "inferred",
+     "note": "Bambu gives no number. Two weeks or 50 print hours sits between its \"periodically\" and an owner's \"every few prints\"."
+    }
+   ]
+  },
+  {
+   "id": "carbon-filter-replace",
+   "title": "Replace the activated carbon air filter",
+   "summary": "The carbon filter inside the right chamber wall soaks up fumes. It wears out, so swap it for a new one.",
+   "area": "chamber-airflow",
+   "place": "carbon-filter",
+   "interval": {
+    "print_hours": 1440,
+    "src": [
+     "wiki-filter"
+    ]
+   },
+   "triggers": [
+    {
+     "event": "symptom",
+     "text": "Sooner if the filter looks badly dirty.",
+     "src": [
+      "wiki-period"
+     ]
+    }
+   ],
+   "difficulty": "easy",
+   "minutes": 10,
+   "tools": [
+    "Tweezers (if the cover is tight)"
+   ],
+   "consumables": [
+    {
+     "name": "Activated carbon air filter for the P2S",
+     "origin": "official"
+    }
+   ],
+   "safety": [
+    {
+     "level": "power",
+     "text": "Switch off and unplug the printer before you reach in."
+    },
+    {
+     "level": "hot",
+     "text": "Let the nozzle and heatbed cool to room temperature first."
+    }
+   ],
+   "procedure": "p2s-carbon-filter-replace",
+   "notes": [
+    {
+     "text": "If the filter cover itself is dirty, rinse it under running water and let it dry completely before you refit it.",
+     "src": [
+      "wiki-period"
+     ]
+    }
+   ],
+   "src": [
+    "wiki-filter"
+   ],
+   "sources": [
+    {
+     "id": "wiki-filter",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/p2s/maintenance/replace-air-filter",
+     "title": "Air Filter Cover and Air Filter Replacement Guide for the P2S/X2D",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "wiki-period",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/p2s/maintenance/period-maintenance",
+     "title": "P2S Regular Cleaning and Maintenance Recommendations",
+     "checked": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "id": "ptfe-tubes-inspect",
+   "title": "Inspect the PTFE tubes and couplers",
+   "summary": "Filament wears the inside of the PTFE tubes over time. Look for kinks, scratches and loose couplers, and replace worn tubes.",
+   "area": "feed-path",
+   "interval": {
+    "months": 3,
+    "note": "Bambu says to inspect \"routinely\" without a number. Every 3 months is our estimate.",
+    "src": [
+     "our-estimate"
+    ]
+   },
+   "triggers": [
+    {
+     "event": "symptom",
+     "text": "When loading feels stiff or the AMS reports feed errors.",
+     "src": [
+      "ams2-basic"
+     ]
+    },
+    {
+     "event": "abrasive-material",
+     "text": "After heavy use with abrasive or composite filaments.",
+     "src": [
+      "ams2-basic"
+     ]
+    }
+   ],
+   "difficulty": "easy",
+   "minutes": 15,
+   "tools": [
+    "A short length of filament",
+    "Sharp tube cutter (only if you shorten a tube)"
+   ],
+   "consumables": [
+    {
+     "name": "PTFE tube, 4 mm outside, 2.5 mm inside",
+     "origin": "official",
+     "note": "only for worn tubes"
+    }
+   ],
+   "safety": [
+    {
+     "level": "power",
+     "text": "Switch off and unplug the printer before you reach in."
+    },
+    {
+     "level": "hot",
+     "text": "Let the nozzle and heatbed cool to room temperature first."
+    }
+   ],
+   "procedure": "maint-ptfe-tube-inspect",
+   "src": [
+    "wiki-ptfe",
+    "ams2-basic"
+   ],
+   "sources": [
+    {
+     "id": "wiki-ptfe",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/filament-acc/acc/ptfe-tube",
+     "title": "Introduction to Bambu Lab PTFE Tube",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "ams2-basic",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/ams-2-pro/maintenance/basic-maintenance",
+     "title": "Bambu Lab AMS 2 Pro Maintenance Recommendation",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "our-estimate",
+     "label": "inferred",
+     "note": "Bambu asks for routine inspection but gives no number. Three months is our estimate."
+    }
+   ]
+  },
+  {
+   "id": "filament-buffer-clean",
+   "title": "Clean the rear filament buffer",
+   "summary": "Bits of melted filament can collect inside the buffer at the back. Clean it when buffer errors keep coming back.",
+   "area": "feed-path",
+   "place": "buffer",
+   "triggers": [
+    {
+     "event": "error-code",
+     "text": "When buffer errors keep appearing during prints.",
+     "src": [
+      "wiki-buffer"
+     ]
+    },
+    {
+     "event": "symptom",
+     "text": "When filament will not pass the buffer when loading, or pulls back just after passing it, and a clog and the AMS hub are ruled out.",
+     "src": [
+      "wiki-buffer"
+     ]
+    }
+   ],
+   "difficulty": "moderate",
+   "minutes": 30,
+   "tools": [
+    "H2.0 hex key",
+    "H1.5 hex key",
+    "Bar magnet",
+    "Cotton swabs",
+    "Air blower"
+   ],
+   "safety": [
+    {
+     "level": "power",
+     "text": "Switch off and unplug the printer before you reach in."
+    }
+   ],
+   "procedure": "buffer-clean",
+   "src": [
+    "wiki-buffer"
+   ],
+   "sources": [
+    {
+     "id": "wiki-buffer",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/p2s/maintenance/p2s-buffer-cleaning",
+     "title": "P2S Filament Buffer Cleaning Guide",
+     "checked": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "id": "firmware-check",
+   "title": "Check for firmware updates",
+   "summary": "Keep the printer and the AMS on current firmware. Updates bring fixes, and Bambu says AMS updates improve drying and feeding.",
+   "area": "system",
+   "interval": {
+    "months": 1,
+    "note": "Our suggestion. A printer that is online also tells you when an update is ready.",
+    "src": [
+     "our-estimate",
+     "wiki-fw"
+    ]
+   },
+   "triggers": [
+    {
+     "event": "other",
+     "text": "When the screen shows that a new firmware version is available.",
+     "src": [
+      "wiki-fw"
+     ]
+    }
+   ],
+   "difficulty": "easy",
+   "minutes": 15,
+   "safety": [
+    {
+     "level": "power",
+     "text": "Do not switch off or unplug the printer while the update runs."
+    }
+   ],
+   "procedure": "firmware-update-online",
+   "notes": [
+    {
+     "text": "Read the release notes first so you know what changes.",
+     "src": [
+      "wiki-fw"
+     ]
+    },
+    {
+     "text": "Update the AMS as well as the printer.",
+     "src": [
+      "ams2-basic"
+     ]
+    }
+   ],
+   "src": [
+    "wiki-fw"
+   ],
+   "sources": [
+    {
+     "id": "wiki-fw",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/p2s/firmware-update",
+     "title": "How to update the firmware on the P2S",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "ams2-basic",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/ams-2-pro/maintenance/basic-maintenance",
+     "title": "Bambu Lab AMS 2 Pro Maintenance Recommendation",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "our-estimate",
+     "label": "inferred",
+     "note": "Bambu gives no checking interval. A monthly look is our suggestion for printers kept offline or in LAN mode."
+    }
+   ]
+  }
+ ]
+}

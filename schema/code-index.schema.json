@@ -1,0 +1,35 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "code-index.schema.json",
+ "title": "printers/<id>/data/code-index.json: code -> fix family -> official page",
+ "description": "Codes, family ids and links only. Never put the vendor's message text here.",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "required": [
+   "c",
+   "f",
+   "u"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "c": {
+    "type": "string",
+    "pattern": "^[0-9A-F]+$",
+    "description": "The code, hex digits only, uppercase."
+   },
+   "f": {
+    "type": [
+     "string",
+     "null"
+    ],
+    "description": "Family id (or empty)."
+   },
+   "u": {
+    "type": "string",
+    "pattern": "^(https://\\S+)?$",
+    "description": "A reviewed official page, or empty."
+   }
+  }
+ }
+}

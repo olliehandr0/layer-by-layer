@@ -1,0 +1,12 @@
+# Who reviews what.
+# Each printer folder has its own maintainers (also listed in its printer.json "maintainers").
+
+*                      @olliehandr0
+/engine/               @olliehandr0
+/parts/                @olliehandr0
+/schema/               @olliehandr0
+/tools/                @olliehandr0
+/printers/index.json   @olliehandr0
+/materials/            @olliehandr0
+/shared/               @olliehandr0
+/printers/bambu-p2s/   @olliehandr0

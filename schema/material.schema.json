@@ -1,0 +1,173 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "material.schema.json",
+ "title": "materials/<id>.json: one filament (a generic type or a branded product), shared by every printer",
+ "description": "Temperatures in degrees C, times in hours, speeds in mm3/s. Every block carries src. Per-printer changes go in printers/<id>/content/materials.json. See docs/CONTRACT.md section 11.",
+ "type": "object",
+ "required": ["id", "kind", "type", "brand", "name", "summary", "nozzle_temp", "bed_temp", "src", "sources"],
+ "additionalProperties": false,
+ "properties": {
+  "$schema": {"type": "string"},
+  "id": {"$ref": "common.schema.json#/$defs/id", "description": "Same as the file name: generic-<type> or <brand>-<product>."},
+  "kind": {"enum": ["generic", "product"]},
+  "type": {"type": "string", "pattern": "^[A-Z][A-Z0-9]{1,5}(-[A-Z0-9]{2,4})*$", "description": "A type id from materials/index.json types (PLA, PETG, PLA-CF...)."},
+  "brand": {"$ref": "common.schema.json#/$defs/id", "description": "A brand id from materials/index.json; 'generic' for kind generic."},
+  "name": {"$ref": "common.schema.json#/$defs/text", "description": "Product name as sold, without the brand ('PLA Basic'); 'Generic PLA' for generic."},
+  "product_url": {"$ref": "common.schema.json#/$defs/https"},
+  "diameter_mm": {"enum": [1.75, 2.85]},
+  "shore": {"type": "string", "pattern": "^[0-9]{2}[AD]$", "description": "Flexible materials only, e.g. 95A."},
+  "summary": {"$ref": "common.schema.json#/$defs/text"},
+  "colour_notes": {"$ref": "common.schema.json#/$defs/claims"},
+  "nozzle_temp": {"$ref": "#/$defs/range"},
+  "bed_temp": {"$ref": "#/$defs/range"},
+  "plates": {"type": "array", "items": {"$ref": "#/$defs/plate"}},
+  "chamber": {"$ref": "#/$defs/chamber"},
+  "cooling": {"$ref": "#/$defs/cooling"},
+  "max_volumetric_speed": {"$ref": "#/$defs/mvs"},
+  "drying": {"$ref": "#/$defs/drying"},
+  "storage": {"$ref": "#/$defs/storage"},
+  "nozzle": {"$ref": "#/$defs/nozzle"},
+  "ams": {"$ref": "#/$defs/ams"},
+  "density": {
+   "type": "object", "required": ["value", "src"], "additionalProperties": false,
+   "properties": {"value": {"type": "number", "minimum": 0.5, "maximum": 3}, "src": {"$ref": "common.schema.json#/$defs/src"}}
+  },
+  "notes": {"$ref": "common.schema.json#/$defs/claims"},
+  "slicer": {"$ref": "#/$defs/slicer"},
+  "src": {"$ref": "common.schema.json#/$defs/src", "description": "Backs name, type and summary."},
+  "sources": {"$ref": "common.schema.json#/$defs/sources"}
+ },
+ "$defs": {
+  "range": {
+   "type": "object",
+   "required": ["min", "max", "src"],
+   "additionalProperties": false,
+   "properties": {
+    "min": {"type": "number", "minimum": 0, "maximum": 500},
+    "max": {"type": "number", "minimum": 0, "maximum": 500},
+    "recommended": {"type": "number", "minimum": 0, "maximum": 500},
+    "note": {"type": "string"},
+    "src": {"$ref": "common.schema.json#/$defs/src"}
+   }
+  },
+  "plate": {
+   "type": "object",
+   "required": ["plate", "fit", "src"],
+   "additionalProperties": false,
+   "properties": {
+    "plate": {"enum": ["textured-pei", "smooth-pei", "cool-plate", "cool-plate-supertack", "engineering-plate", "glass", "other"]},
+    "fit": {"enum": ["recommended", "ok", "not-recommended"]},
+    "glue": {"enum": ["none", "optional", "recommended", "required"]},
+    "bed_temp": {"$ref": "#/$defs/range"},
+    "note": {"type": "string"},
+    "src": {"$ref": "common.schema.json#/$defs/src"}
+   }
+  },
+  "chamber": {
+   "type": "object",
+   "required": ["enclosure", "src"],
+   "additionalProperties": false,
+   "properties": {
+    "enclosure": {"enum": ["open", "either", "closed", "heated"], "description": "open: door/lid open helps; either; closed: enclosure needed; heated: heated chamber needed."},
+    "temp_min": {"type": "number", "minimum": 0, "maximum": 120},
+    "temp_max": {"type": "number", "minimum": 0, "maximum": 120},
+    "note": {"type": "string"},
+    "src": {"$ref": "common.schema.json#/$defs/src"}
+   }
+  },
+  "cooling": {
+   "type": "object",
+   "required": ["src"],
+   "additionalProperties": false,
+   "properties": {
+    "fan_min_pct": {"type": "number", "minimum": 0, "maximum": 100},
+    "fan_max_pct": {"type": "number", "minimum": 0, "maximum": 100},
+    "note": {"type": "string"},
+    "src": {"$ref": "common.schema.json#/$defs/src"}
+   }
+  },
+  "mvs": {
+   "type": "object",
+   "required": ["value", "src"],
+   "additionalProperties": false,
+   "properties": {
+    "value": {"type": "number", "minimum": 0.5, "maximum": 100},
+    "nozzle_mm": {"type": "number", "minimum": 0.1, "maximum": 2},
+    "note": {"type": "string"},
+    "src": {"$ref": "common.schema.json#/$defs/src"}
+   }
+  },
+  "drying": {
+   "type": "object",
+   "required": ["temp", "hours", "src"],
+   "additionalProperties": false,
+   "properties": {
+    "temp": {"type": "number", "minimum": 30, "maximum": 150},
+    "temp_max": {"type": "number", "minimum": 30, "maximum": 150},
+    "hours": {"type": "number", "minimum": 0.5, "maximum": 72},
+    "note": {"type": "string"},
+    "src": {"$ref": "common.schema.json#/$defs/src"}
+   }
+  },
+  "storage": {
+   "type": "object",
+   "required": ["text", "src"],
+   "additionalProperties": false,
+   "properties": {
+    "text": {"$ref": "common.schema.json#/$defs/text"},
+    "humidity_max_pct": {"type": "number", "minimum": 0, "maximum": 100},
+    "src": {"$ref": "common.schema.json#/$defs/src"}
+   }
+  },
+  "nozzle": {
+   "type": "object",
+   "required": ["hardened_required", "src"],
+   "additionalProperties": false,
+   "properties": {
+    "hardened_required": {"type": "boolean"},
+    "min_diameter_mm": {"type": "number", "minimum": 0.1, "maximum": 2},
+    "note": {"type": "string"},
+    "src": {"$ref": "common.schema.json#/$defs/src"}
+   }
+  },
+  "ams": {
+   "type": "object",
+   "required": ["status", "src"],
+   "additionalProperties": false,
+   "description": "Whether the filament works in an automatic material system (AMS and similar feeders).",
+   "properties": {
+    "status": {"enum": ["yes", "limited", "no", "unknown"]},
+    "units": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/text"}, "description": "Which feeders the statement covers, e.g. 'AMS 2 Pro', 'AMS HT'."},
+    "note": {"type": "string"},
+    "src": {"$ref": "common.schema.json#/$defs/src"}
+   }
+  },
+  "slicer": {
+   "type": "object",
+   "required": ["src"],
+   "additionalProperties": false,
+   "description": "Values for an exported OrcaSlicer / Bambu Studio filament preset (a user preset that inherits a system preset).",
+   "properties": {
+    "inherits": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {"bambu-studio": {"type": "string", "minLength": 1}, "orcaslicer": {"type": "string", "minLength": 1}},
+     "description": "Exact system preset name per slicer, e.g. 'Generic PLA @System' (copy it from the slicer, cite it)."
+    },
+    "compatible_printers": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {"bambu-studio": {"type": "array", "items": {"type": "string"}}, "orcaslicer": {"type": "array", "items": {"type": "string"}}},
+     "description": "Printer preset names per slicer (per-printer overrides only)."
+    },
+    "settings": {
+     "type": "object",
+     "propertyNames": {"type": "string", "pattern": "^(filament_type|filament_vendor|nozzle_temperature(_initial_layer|_range_low|_range_high)?|(cool|eng|hot|textured|textured_cool|supertack)_plate_temp(_initial_layer)?|chamber_temperatures?|fan_(min|max)_speed|overhang_fan_speed|additional_cooling_fan_speed|close_fan_the_first_x_layers|fan_cooling_layer_time|slow_down_layer_time|slow_down_min_speed|filament_max_volumetric_speed|filament_flow_ratio|filament_density|filament_diameter|filament_cost|temperature_vitrification|filament_soluble|filament_is_support)$", "not": {"pattern": "gcode"}},
+     "additionalProperties": {"anyOf": [{"type": ["string", "number", "boolean"]}, {"type": "array", "maxItems": 4, "items": {"type": ["string", "number", "boolean"]}}]},
+     "description": "Slicer keys -> values, from an allow-list only (no G-code or other free-text settings; tools/validate.py SLICER_KEYS holds each key's range and engine/app.js applies the same list on export). Scalars are written as one-item string lists on export."
+    },
+    "src": {"$ref": "common.schema.json#/$defs/src"}
+   }
+  }
+ }
+}

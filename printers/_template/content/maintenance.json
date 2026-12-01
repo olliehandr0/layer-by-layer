@@ -1,0 +1,28 @@
+{
+ "$schema": "../../../schema/maintenance.schema.json",
+ "areas": [
+  {"id": "general", "title": "General", "blurb": "Care for the whole printer."}
+ ],
+ "include": [],
+ "tasks": [
+  {
+   "id": "clear-scraps",
+   "title": "Clear filament scraps and dust",
+   "summary": "Loose bits of filament can fall into moving parts. Clear them out now and then.",
+   "area": "general",
+   "interval": {"months": 1, "print_hours": 100, "src": ["guide-estimate"]},
+   "triggers": [{"event": "after-clog", "text": "After you clear a jam or a failed print.", "src": ["guide-estimate"]}],
+   "difficulty": "easy",
+   "minutes": 10,
+   "tools": ["Soft brush"],
+   "consumables": [],
+   "safety": [{"level": "power", "text": "Switch off and unplug the printer, and let the hot parts cool first."}],
+   "procedure": "clear-scraps-walkthrough",
+   "notes": [{"text": "Replace this example with your printer's real tasks and link the maker's page.", "src": ["guide-estimate"]}],
+   "src": ["guide-estimate"],
+   "sources": [
+    {"id": "guide-estimate", "label": "inferred", "note": "An example interval for the template, not taken from any maker's page."}
+   ]
+  }
+ ]
+}

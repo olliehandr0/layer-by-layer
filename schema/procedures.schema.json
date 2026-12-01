@@ -1,0 +1,349 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "procedures.schema.json",
+ "title": "printers/<id>/content/procedures*.json: procedures (fixes, maintenance and upgrade walkthroughs)",
+ "type": "array",
+ "items": {
+  "$ref": "#/$defs/procedure"
+ },
+ "$defs": {
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+  },
+  "procedure": {
+   "type": "object",
+   "required": [
+    "id",
+    "title",
+    "summary",
+    "difficulty",
+    "steps",
+    "sources"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/id"
+    },
+    "kind": {
+     "enum": [
+      "fix",
+      "maintenance",
+      "upgrade"
+     ],
+     "default": "fix",
+     "description": "fix (default; listed under Fix and in families), maintenance or upgrade (walkthroughs for a Maintain task or an Upgrade; no family, no typical_codes). See docs/CONTRACT.md section 6."
+    },
+    "family": {
+     "$ref": "#/$defs/id",
+     "description": "Required for kind fix; must be absent for maintenance and upgrade walkthroughs."
+    },
+    "title": {
+     "type": "string",
+     "minLength": 1
+    },
+    "summary": {
+     "type": "string"
+    },
+    "symptoms": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "typical_codes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "difficulty": {
+     "enum": [
+      "easy",
+      "moderate",
+      "advanced"
+     ]
+    },
+    "minutes": {
+     "type": "number",
+     "minimum": 0
+    },
+    "tools": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "safety": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "level",
+       "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "level": {
+        "enum": [
+         "hot",
+         "power",
+         "sharp",
+         "care"
+        ]
+       },
+       "text": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     }
+    },
+    "steps": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/step"
+     }
+    },
+    "verify": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "if_still_failing": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "sources": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "url"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "title": {
+        "type": "string"
+       },
+       "url": {
+        "type": "string",
+        "pattern": "^https://"
+       },
+       "official": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "photos": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "src",
+       "alt"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "src": {
+        "type": "string",
+        "pattern": "^photos/[A-Za-z0-9._/-]+\\.(jpe?g|png|webp)$"
+       },
+       "alt": {
+        "type": "string",
+        "minLength": 1
+       },
+       "caption": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "model_requests": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "step": {
+   "type": "object",
+   "required": [
+    "text",
+    "source"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "text": {
+     "type": "string",
+     "minLength": 1,
+     "description": "HTML subset: strong, em, code, br."
+    },
+    "source": {
+     "type": "string",
+     "pattern": "^(https://\\S+|community: .+|inferred)$",
+     "description": "An official https URL, \"community: https://...\" or \"inferred\"."
+    },
+    "view": {
+     "$ref": "#/$defs/view"
+    }
+   }
+  },
+  "partList": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9]+\\.[A-Za-z0-9_]+$"
+   }
+  },
+  "view": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "cam": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "object",
+       "required": [
+        "t"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "t": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 3,
+           "maxItems": 3
+          }
+         ]
+        },
+        "d": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 3,
+         "maxItems": 3
+        },
+        "off": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 3,
+         "maxItems": 3
+        },
+        "r": {
+         "type": "number"
+        },
+        "fov": {
+         "type": "number"
+        }
+       }
+      }
+     ]
+    },
+    "touch": {
+     "$ref": "#/$defs/partList"
+    },
+    "hot": {
+     "$ref": "#/$defs/partList"
+    },
+    "info": {
+     "$ref": "#/$defs/partList"
+    },
+    "hide": {
+     "$ref": "#/$defs/partList"
+    },
+    "show": {
+     "$ref": "#/$defs/partList"
+    },
+    "labels": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "at",
+       "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "at": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string",
+        "minLength": 1
+       },
+       "short": {
+        "type": "string"
+       },
+       "cls": {
+        "type": "string"
+       },
+       "side": {
+        "enum": [
+         "left",
+         "right",
+         ""
+        ]
+       },
+       "below": {
+        "type": "boolean"
+       },
+       "up": {
+        "type": "number"
+       },
+       "lead": {
+        "type": "number"
+       },
+       "follow": {
+        "type": "string"
+       },
+       "minW": {
+        "type": "number"
+       },
+       "ifVisible": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "state": {
+     "type": "object",
+     "description": "Printer state for this and later steps; keys from printer.json model.state."
+    },
+    "note": {
+     "type": "string"
+    },
+    "where": {
+     "enum": [
+      "printer",
+      "computer",
+      "phone"
+     ]
+    },
+    "anim": {
+     "type": "string"
+    }
+   }
+  }
+ }
+}

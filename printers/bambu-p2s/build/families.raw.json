@@ -1,0 +1,1437 @@
+{
+ "families": [
+  {
+   "id": "np-laser-cutting-birdseye",
+   "title": "Laser / cutting module, BirdsEye camera and platforms (H2-series only)",
+   "subsystem": "not-p2s",
+   "priority": 1,
+   "description": "Codes for the H2D/H2S/H2C laser module, cutting module, cutting/laser platforms, Print Then Cut paper, quick-release lever and BirdsEye camera. The P2S has none of this hardware (P2S intro lists only a Live View camera and no toolhead modules). Show as 'not applicable to P2S'.",
+   "patterns": [
+    "laser",
+    "cutting (module|platform|mat|protection base|mode)",
+    "cutter module",
+    "print then cut",
+    "lightgrip|stronggrip",
+    "material thickness|thickness measurement",
+    "mounting calibration",
+    "quick-release lever",
+    "birds ?eye",
+    "remove the mat",
+    "\\bmat\\b",
+    "80g white|white print(ing|er) paper|re-paste the paper|place the paper",
+    "opaque glossy acrylic|protective film",
+    "(platform|material) detection time ?out",
+    "no material detected|material not detected|material is not allowed",
+    "2d production mode",
+    "plug in the module connector",
+    "current module on toolhead",
+    "tool ?head does not support initialization",
+    "type of platform is not supported",
+    "visual marker was not detected"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/manual/p2s-intro",
+    "https://wiki.bambulab.com/en/p2s/manual/intelligent-detection"
+   ],
+   "planned_procedures": [
+    "Not applicable to P2S: explain the code belongs to H2-series laser/cutting/BirdsEye hardware"
+   ]
+  },
+  {
+   "id": "np-toolhead-camera-encoder",
+   "title": "Toolhead camera, vision encoder and motion-accuracy calibration (not on P2S)",
+   "subsystem": "not-p2s",
+   "priority": 2,
+   "description": "Toolhead/nozzle camera and vision-encoder plate codes, and the Motion Accuracy calibration that depends on them (an H2-series feature per the H2 motion-accuracy page). The P2S uses only the Live View camera. Inferred: 0300-4067 'calibration result over threshold' sits in the motion-precision code block.",
+   "patterns": [
+    "toolhead camera",
+    "nozzle camera",
+    "vision encoder",
+    "encoder pattern",
+    "motion accuracy",
+    "motion precision",
+    "calibration result is over the threshold"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/manual/intelligent-detection",
+    "https://wiki.bambulab.com/en/h2/manual/motion-accuracy"
+   ],
+   "planned_procedures": [
+    "Not applicable to P2S: explain the code needs a toolhead camera / vision encoder"
+   ]
+  },
+  {
+   "id": "np-other-hardware",
+   "title": "Active chamber heater, multi-hotend and A1 heatbed accelerometer (not on P2S)",
+   "subsystem": "not-p2s",
+   "priority": 3,
+   "description": "Active chamber heater, heater sensors, heat-circulation fan, chamber temperature controller and set-point messages (the P2S has no active chamber heating, per the P2S cooling-fan-system page and FAQ). Left/right hotend, hotend-rack and nozzle-offset messages (H2D/H2C). Heatbed acceleration sensor (A1-series bed slinger; the P2S levels with the extruder eddy sensor; inferred).",
+   "patterns": [
+    "chamber heat(ing|er)",
+    "heat circulation fan",
+    "chamber temperature controller",
+    "chamber failed to reach",
+    "chamber temperature setting",
+    "cannot set chamber temperature",
+    "temperature sensor at (the )?power supply",
+    "chamber drying",
+    "(left|right) hotend",
+    "left and right hotend",
+    "nozzle offset calibration",
+    "hotends under temperature control",
+    "heatbed acc[a-z]* sensor"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/manual/cooling-fan-system",
+    "https://wiki.bambulab.com/en/p2s/manual/p2s-faq",
+    "https://wiki.bambulab.com/en/p2s/manual/p2s-intro"
+   ],
+   "planned_procedures": [
+    "Not applicable to P2S: explain which model the hardware belongs to"
+   ]
+  },
+  {
+   "id": "usb-storage",
+   "title": "USB drive and internal storage",
+   "subsystem": "system-firmware",
+   "priority": 5,
+   "description": "USB drive missing, full, read-only, unformatted or damaged. Internal storage for timelapses or jobs running low. Print file gone because the media was removed. The P2S needs a FAT32/exFAT USB 2.0+ drive for recording and timelapse; no drive is included.",
+   "patterns": [
+    "usb",
+    "flash drive",
+    "storage space",
+    "internal storage",
+    "storage media"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/manual/p2s-faq",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-usb-port-assembly",
+    "https://wiki.bambulab.com/en/h2/manual/usb-pecifications-and-usage-recommendations",
+    "https://wiki.bambulab.com/en/knowledge-sharing/timelapse-internal-storage-and-video-management"
+   ],
+   "planned_procedures": [
+    "Check, reformat (FAT32/exFAT) or replace the USB drive",
+    "Free internal storage / factory reset as last resort"
+   ]
+  },
+  {
+   "id": "liveview-camera",
+   "title": "Live View camera and foreign-object detection",
+   "subsystem": "sensors-camera",
+   "place": "camera",
+   "priority": 6,
+   "description": "Live View camera not connected, not in place, failing to start, dirty or blocked, or showing a data-link error. Live View calibration failures. Foreign-object detection not working, less accurate or timed out. Media pipeline fault.",
+   "patterns": [
+    "live ?view camera",
+    "liveview camera",
+    "foreign object detection (is not working|accuracy|function)",
+    "foreign object detection is not",
+    "foreign object detect timeout",
+    "media pipeline",
+    "camera serial number"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/manual/intelligent-detection",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-live-view-camera",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0500_0600_0002_0004",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0500_0600_0002_0034",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0500_0100_0002_0001",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0C00_0100_0001_0011",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0C00_0100_0002_0008",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0C00_0300_0002_0012",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0C00_0300_0002_0013",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0C00_0300_0002_0014",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0C00_0300_0002_0015",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0C00_0300_0002_0018",
+    "https://wiki.bambulab.com/en/software/bambu-studio/faq/live-view"
+   ],
+   "planned_procedures": [
+    "Clean / unblock the Live View camera and recalibrate it (Settings > Calibration)",
+    "Reseat or replace the Live View camera and its cable"
+   ]
+  },
+  {
+   "id": "ai-monitoring-alerts",
+   "title": "Spaghetti and purge-chute pile-up alerts",
+   "subsystem": "sensors-camera",
+   "priority": 7,
+   "description": "AI print-monitoring alerts from the Live View camera: spaghetti detected, or purged filament piled up in the waste chute.",
+   "patterns": [
+    "spaghetti",
+    "pile-?up",
+    "piled up"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/manual/intelligent-detection",
+    "https://wiki.bambulab.com/en/knowledge-sharing/Spaghetti_detection",
+    "https://wiki.bambulab.com/en/filament-acc/filament/print-quality/spaghetti",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-purge-wiper",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/first-layer-printing-optimization-guide"
+   ],
+   "planned_procedures": [
+    "Check the print; clean the build plate and dry the filament before resuming",
+    "Clear the purge chute behind the purge wiper"
+   ]
+  },
+  {
+   "id": "firmware-update",
+   "title": "Firmware mismatch, update and repair",
+   "subsystem": "system-firmware",
+   "priority": 8,
+   "description": "Firmware on the printer, AMS, buffer, purifier or an accessory does not match or needs a repair upgrade. Upgrade blocked because the printer or AMS is busy. Jobs blocked during an update or log upload.",
+   "patterns": [
+    "firmware",
+    "upgrad(e|ed|ing)",
+    "updating logs"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/firmware-update",
+    "https://wiki.bambulab.com/en/p2s/manual/offline-firmware-update",
+    "https://wiki.bambulab.com/en/p2s/manual/p2s-firmware-release-history"
+   ],
+   "planned_procedures": [
+    "Update printer and accessory firmware (online or offline package)",
+    "Wait for the busy state to end, restart, then retry the upgrade"
+   ]
+  },
+  {
+   "id": "accessories-exhaust-purifier",
+   "title": "External exhaust fan kit, E1 purifier and time-lapse kit",
+   "subsystem": "chamber-airflow",
+   "priority": 9,
+   "description": "Optional P2S accessories on the buffer's spare 6-pin port. External Exhaust Fan Kit: detection, certification and fan speed (the P2S index calls it the 'Chamber Exhaust Fan'). E1 Air Purifier: certification, filter life, PM2.5 and auto purification (supports the P2S from firmware 01.03.00.00, per the E1 FAQ). Also the time-lapse kit. Firmware-version variants go to firmware-update.",
+   "patterns": [
+    "exhaust fan",
+    "purifier",
+    "air purification",
+    "filter life",
+    "pm2\\.5",
+    "time-?lapse kit"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/manual/external-exhaust-fan-kit",
+    "https://wiki.bambulab.com/en/e1/manual/faq",
+    "https://wiki.bambulab.com/en/e1/troubleshooting/purifier-troubleshooting-guide",
+    "https://wiki.bambulab.com/en/e1/maintenance/replace-purifier-air-filter",
+    "https://wiki.bambulab.com/en/ams/manual/multi-model-AMS-compatibility-guide",
+    "https://wiki.bambulab.com/en/h2/manual/time-lapse-function"
+   ],
+   "planned_procedures": [
+    "Reseat the accessory 6-pin cable and restart",
+    "Clean the exhaust fan / replace the purifier filter"
+   ]
+  },
+  {
+   "id": "eddy-sensor",
+   "title": "Extruder eddy-current sensor",
+   "subsystem": "toolhead",
+   "priority": 10,
+   "description": "The eddy-current sensor (used for nozzle presence, leveling and flow calibration) is not responding, gives an abnormal or jumping signal, or reads a frequency that is too high or too low (heat sink too close or too far, or nozzle missing). Power off before touching the toolhead.",
+   "patterns": [
+    "eddy current"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/maintenance/adjust-the-eddy-sensor",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-eddy-sensor",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_1800_0001_0001",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_1800_0001_0003",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_1800_0001_0004",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_1800_0001_0007",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_1800_0001_000C",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-th-boards-and-fpc-cable",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-toolhead-cable"
+   ],
+   "planned_procedures": [
+    "Reseat the hotend and adjust the eddy sensor gap",
+    "Check TH board / toolhead cable, replace the eddy sensor"
+   ]
+  },
+  {
+   "id": "nozzle-clumping",
+   "title": "Nozzle clumping / blob on hotend",
+   "subsystem": "hotend",
+   "place": "nozzle",
+   "priority": 11,
+   "description": "A filament blob or clump on the nozzle (found by AI or by probing), or the nozzle covered with filament. Also failures of the nozzle-clumping probing calibration, which uses the steel-plate hole at the rear right of the heatbed. Hot part: the nozzle must be hot to remove a blob safely.",
+   "patterns": [
+    "clumping",
+    "nozzle (is|seems to be) covered",
+    "covered with (jammed|filament)"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hotend_blob",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/nozzle-clumping-detection",
+    "https://wiki.bambulab.com/en/software/bambu-studio/nozzle-clumping-detection-by-probing",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_1800_0001_000D",
+    "https://wiki.bambulab.com/en/p2s/manual/intelligent-detection"
+   ],
+   "planned_procedures": [
+    "Remove a blob from a hot nozzle and refit the silicone sock",
+    "Clean the nozzle and the probing hole, then rerun clumping-detection calibration"
+   ]
+  },
+  {
+   "id": "hotend-seating-sock",
+   "title": "Hotend / nozzle not installed, seating and silicone sock",
+   "subsystem": "hotend",
+   "priority": 12,
+   "description": "Hotend or nozzle missing or not latched: presence detection failed, the printer cannot home, or it suggests Maintenance Mode. Also the silicone sock missing or badly fitted (the camera checks its yellow markers). The P2S hotend is the H2-series/P2S quick-swap type.",
+   "patterns": [
+    "(nozzle|hotend|hot end) (may not be|is not|has not been) installed",
+    "not installed or (not )?(properly|improperly) installed",
+    "nozzle presence",
+    "silicone (sock|sleeve)",
+    "error detected on the hot end"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-hotend-and-silicone-sock",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hotend-not-installed",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_1800_0001_000B",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_0200_0001_0009",
+    "https://wiki.bambulab.com/en/filament-acc/acc/nozzles#h2-seriesp2s-nozzle"
+   ],
+   "planned_procedures": [
+    "Reseat the hotend and close the quick-release latch",
+    "Fit the silicone sock correctly"
+   ]
+  },
+  {
+   "id": "hotend-heating",
+   "title": "Hotend heater / thermistor fault (hot, power off)",
+   "subsystem": "hotend",
+   "priority": 13,
+   "description": "Nozzle heater shorted, open or over temperature; thermistor shorted or open; heating module damaged; smoke detected; nozzle not cooling before homing. Safety: power off and unplug first, and let the hotend cool.",
+   "patterns": [
+    "nozzle temperature",
+    "smoke detected",
+    "nozzle to cool down"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_0200_0001_0001",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_0200_0001_0002",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_0200_0001_0003",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_0200_0001_0006",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_0200_0001_0007",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-hotend-heating-assembly-and-cooling-fan",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-th-boards-and-fpc-cable",
+    "https://wiki.bambulab.com/en/knowledge-sharing/multimeter"
+   ],
+   "planned_procedures": [
+    "Power off, let it cool, reseat the heating-assembly connector at the TH board",
+    "Replace the hotend heating assembly (heater + thermistor)"
+   ]
+  },
+  {
+   "id": "heatbed-heating",
+   "title": "Heatbed heater / sensor fault (hot, power off)",
+   "subsystem": "bed-plate",
+   "priority": 14,
+   "description": "Heatbed heater shorted, open or over temperature; thermal switch open; bed sensor shorted or open; heating module damaged; abnormal temperature rise; long full-load running; bed control fault involving the AC board; bed temperature limit notice. Safety: power off immediately when the message says so, and let the bed cool.",
+   "patterns": [
+    "heatbed temperature",
+    "heated bed temperature",
+    "temperature of the heated bed",
+    "heating (process )?of the heatbed",
+    "heating modules? of (the )?heatbed",
+    "temperature rise detected on the heatbed",
+    "heatbed has worked at full load"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_0100_0001_0007",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_0100_0001_0008",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-heatbed",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-mc-and-ac-boards",
+    "https://wiki.bambulab.com/en/p2s/maintenance/heatbed_cable_noise"
+   ],
+   "planned_procedures": [
+    "Power off, check the heatbed cable and connector",
+    "Replace the heatbed or the AC board"
+   ]
+  },
+  {
+   "id": "mains-power",
+   "title": "Mains power, AC board, voltage and power-loss recovery",
+   "subsystem": "electronics",
+   "priority": 15,
+   "description": "AC board overheating, failing or heating up abnormally. Supply voltage does not match the printer (heatbed disabled). Unstable voltage triggering power-failure protection. Resuming after a power cut. Safety: unplug before opening any panel; stop using the printer when the message says so.",
+   "patterns": [
+    "ac board",
+    "power supply voltage",
+    "voltage does not match",
+    "power loss",
+    "lost power",
+    "power failure",
+    "resume previous print|failed to resume",
+    "system voltage"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/knowledge-sharing/power-loss-recovery",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-mc-and-ac-boards",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-power-supply",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-power-switch-assembly",
+    "https://wiki.bambulab.com/en/p2s/p2s-circuit-fault-template"
+   ],
+   "planned_procedures": [
+    "Resume or restart a job after power loss",
+    "Unplug, check supply and AC board (replace if failed)"
+   ]
+  },
+  {
+   "id": "ams-ht-drying-hw",
+   "title": "AMS HT heater, valves, sensors and lid",
+   "subsystem": "ams-ht",
+   "priority": 16,
+   "description": "AMS HT drying hardware: heater shorted, open or heating abnormally; heater temperature sensor; heater fan; exhaust valves; humidity sensor; thermal runaway; temperature-control error; adapter voltage; front cover or door Hall sensor. Safety: on thermal runaway, switch off and unplug the AMS HT.",
+   "patterns": [
+    "ams-ht x.*(heater|exhaust valve|thermal runaway|temperature control error|humidity sensor|door detection|front cover is open|power adapter voltage)",
+    "ams-ht x exhaust valve",
+    "ams-ht mainboard"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/ams-ht/maintenance/heating-unit",
+    "https://wiki.bambulab.com/en/ams-ht/maintenance/replace-air-inlet-unit",
+    "https://wiki.bambulab.com/en/ams-ht/maintenance/replace-lid-status-hall-sensor",
+    "https://wiki.bambulab.com/en/ams-ht/maintenance/replace-power-board",
+    "https://wiki.bambulab.com/en/ams-ht/maintenance/disassembly-and-assembly-of-the-motherboard",
+    "https://wiki.bambulab.com/en/ams-ht/troubleshooting/hmscode/1800-9000-0001-0004",
+    "https://wiki.bambulab.com/en/ams-2-pro/manual/drying-function"
+   ],
+   "planned_procedures": [
+    "Close the AMS HT lid, check adapter and reseat heater/valve connectors",
+    "Replace the AMS HT heating unit / air-inlet unit / lid Hall sensor"
+   ]
+  },
+  {
+   "id": "ams-drying-hw",
+   "title": "AMS 2 Pro heaters, valves, fans and humidity sensor",
+   "subsystem": "ams",
+   "priority": 17,
+   "description": "AMS 2 Pro drying hardware: heater 1/2 shorted, open or heating abnormally; heater temperature sensors; heater cooling fans; exhaust valves 1/2; temperature and humidity sensor; thermal runaway; adapter voltage. Safety: thermal runaway means switch off and unplug the AMS.",
+   "patterns": [
+    "ams.*heater",
+    "exhaust valve",
+    "thermal runaway",
+    "humidity sensor",
+    "ams.*power adapter voltage",
+    "ams.*temperature control error"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/ams-2-pro/maintenance/replace-heating-unit",
+    "https://wiki.bambulab.com/en/ams-2-pro/maintenance/replace-air-inlet-unit",
+    "https://wiki.bambulab.com/en/ams-2-pro/troubleshooting/hmscode/0700-9000-0001-0004",
+    "https://wiki.bambulab.com/en/ams/troubleshooting/hmscode/0700_9200_0001_0001",
+    "https://wiki.bambulab.com/en/ams-2-pro/maintenance/replace-mainboard",
+    "https://wiki.bambulab.com/en/ams-2-pro/maintenance/replace-power-board",
+    "https://wiki.bambulab.com/en/ams/manual/humidity-detection-function",
+    "https://wiki.bambulab.com/en/ams-2-pro/manual/drying-function"
+   ],
+   "planned_procedures": [
+    "Unplug AMS on thermal runaway; reseat heater/fan/valve connectors",
+    "Replace the AMS 2 Pro heating unit / air intake-vent assembly"
+   ]
+  },
+  {
+   "id": "chamber-overheat",
+   "title": "Chamber too hot, MC board hot, heat-creep warnings",
+   "subsystem": "chamber-airflow",
+   "priority": 18,
+   "description": "Chamber or MC module too hot, slow cooling, or the bed above the filament's softening temperature, which risks heat creep and clogs with the door closed. Fix: open the door and top lid, cool the room and use cooling mode. Safety: if the hotend overheats or smokes, power off immediately.",
+   "patterns": [
+    "^(the )?chamber temperature (is )?(too high|currently high)",
+    "high chamber temperature",
+    "chamber cooling may be too slow",
+    "mc module temperature",
+    "temperature of the mc module",
+    "vitrification",
+    "high bed temperature"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/manual/cooling-fan-system",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_A100_0001_0001",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_A200_0001_0001",
+    "https://wiki.bambulab.com/en/p2s/manual/p2s-faq",
+    "https://wiki.bambulab.com/en/knowledge-sharing/how_to_avoid_nozzle_clogs"
+   ],
+   "planned_procedures": [
+    "Open door / top lid and lower room temperature; use cooling mode for PLA",
+    "If smoke or overheating: power off immediately"
+   ]
+  },
+  {
+   "id": "cold-pull",
+   "title": "Nozzle cold-pull wizard",
+   "subsystem": "hotend",
+   "priority": 19,
+   "description": "Cold-pull (nozzle unclogging) wizard prompts and timeouts: insert filament, pull it out slowly, unplug the toolhead PTFE coupler, clear the bed first. Also 'hotend type not supported' and an unfinished cold pull blocking new jobs. Hot part: the nozzle is heated during the wizard.",
+   "patterns": [
+    "cold pull",
+    "manually and slowly pull out",
+    "over 30 ?cm",
+    "hang it on the x-axis"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/maintenance/cold-pull-maintenance-hotend",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/07FF_A000_0002_0001"
+   ],
+   "planned_procedures": [
+    "Run the P2S nozzle cold-pull procedure"
+   ]
+  },
+  {
+   "id": "extruder-motor-electrical",
+   "title": "Extruder servo motor and its sensors (electrical)",
+   "subsystem": "extruder",
+   "priority": 20,
+   "description": "X3508 extruder servo motor open, shorted or wrong resistance; faults in its current sensor, position sensor or driver MOSFET; 'motor may be faulty' overload. Power off before checking cables.",
+   "patterns": [
+    "extruder servo motor",
+    "extrusion motor driver",
+    "position sensor of (the )?extrusion motor",
+    "extruder motor position sensor",
+    "extruder motor overload detected"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/extruder_motor_test",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-3508-extruder-servo-motor",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_0900_0001_0001",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_0900_0001_0002",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_0900_0001_0003",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_1600_0001_0001",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_1C00_0001_0001",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_1D00_0001_0001",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-th-boards-and-fpc-cable"
+   ],
+   "planned_procedures": [
+    "Power off and reseat the extruder motor cable; run the extruder motor test",
+    "Replace the X3508 extruder servo motor"
+   ]
+  },
+  {
+   "id": "extruder-overload",
+   "title": "Extruder overload / high extrusion resistance",
+   "subsystem": "extruder",
+   "priority": 21,
+   "description": "Extrusion motor overloaded or extrusion resistance abnormal: a partial clog, filament stuck in the toolhead, or a tangled external spool.",
+   "patterns": [
+    "extrusion motor is overloaded",
+    "extrusion resistance"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/extruder-motor-overload",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_0900_0002_0001",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_0900_0002_0002",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_0900_0002_0004",
+    "https://wiki.bambulab.com/en/p2s/maintenance/extruder-cleaning-guide",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/extruder_motor_test"
+   ],
+   "planned_procedures": [
+    "Check spool/tangle, then clean the extruder gears and filament path",
+    "Clear a hotend clog (cold pull)"
+   ]
+  },
+  {
+   "id": "external-spool",
+   "title": "External spool (spool holder) feeding",
+   "subsystem": "external-spool",
+   "priority": 22,
+   "description": "External spool ran out, is missing, tangled or stuck, or fails to feed. Prompts to pull external filament out before the AMS loads. AMS disabled, so load from the spool holder. On the P2S, external filament also passes through the rear buffer (Y-channel).",
+   "patterns": [
+    "external (filament|spool)",
+    "spool holder",
+    "filament outside the ams",
+    "feed filament into the ptfe tube"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/07FF_2000_0002_0002",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/07FF_2000_0002_0004",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-spool-holder",
+    "https://wiki.bambulab.com/en/p2s/manual/air-printing-and-filament-tangle-detection",
+    "https://wiki.bambulab.com/en/p2s/manual/p2s-faq"
+   ],
+   "planned_procedures": [
+    "Free the external spool, trim and reload the filament",
+    "Pull external filament out of the buffer/extruder before AMS loads"
+   ]
+  },
+  {
+   "id": "toolhead-broken-filament",
+   "title": "Filament broken or stuck in the toolhead/extruder",
+   "subsystem": "extruder",
+   "priority": 23,
+   "description": "Filament snapped or stuck inside the extruder or toolhead, so it cannot be pulled out or the old filament cannot be purged. Power off before opening the extruder.",
+   "patterns": [
+    "broken (in|inside) the (tool ?head|extruder)",
+    "filament broken in(side)? the extruder",
+    "broken filament inside the extruder",
+    "pull out (the )?(ams(-ht)? x (slot n )?)?filament from the extruder",
+    "stuck in the tool ?head",
+    "run out, and purging"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/maintenance/extruder-cleaning-guide",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0700_2000_0002_0004",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0700_7000_0002_0001",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-extruder-components"
+   ],
+   "planned_procedures": [
+    "Remove broken filament from the extruder (open extruder, clear path)"
+   ]
+  },
+  {
+   "id": "nozzle-clog-extrusion",
+   "title": "Nozzle clog / filament not extruding",
+   "subsystem": "hotend",
+   "priority": 24,
+   "description": "Nozzle or extruder clogged, filament not extruding (air printing), the extruder slipping on thin filament, purge timeouts, and the 'check filament is coming out of the nozzle' prompts. Hot part: the nozzle.",
+   "patterns": [
+    "clog",
+    "extruding abnormally",
+    "not extruding normally",
+    "extrusion anomaly",
+    "extrusion error",
+    "failed to extrude",
+    "purging old filament",
+    "coming out of the nozzle",
+    "observe the nozzle"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/clogging",
+    "https://wiki.bambulab.com/en/p2s/maintenance/cold-pull-maintenance-hotend",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_0900_0002_0003",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_0900_0002_0005",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0700_2000_0002_0009",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0700_7000_0002_0003",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0700_7000_0002_0006",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/07FF_7000_0002_0003",
+    "https://wiki.bambulab.com/en/p2s/manual/air-printing-and-filament-tangle-detection"
+   ],
+   "planned_procedures": [
+    "Diagnose clog vs. slipping and clear it (cold pull)",
+    "Clean the extruder drive gears"
+   ]
+  },
+  {
+   "id": "filament-cutter",
+   "title": "Filament cutter lever, blade and sensor",
+   "subsystem": "toolhead",
+   "place": "cutter",
+   "priority": 25,
+   "description": "Cutter stuck or handle not released, cut failed, cutter sensor fault, or cutting distance too large (XY step loss). Do not force the fold-out cutter stopper on the left of the chassis.",
+   "patterns": [
+    "cutter",
+    "failed to cut the filament"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0700_4500_0002_0001",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0700_4500_0002_0002",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0700_4500_0002_0003",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/07FF_4500_0002_0001",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-filament-cutter-lever",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-filament-cutter-stopper",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-hall-switch-board"
+   ],
+   "planned_procedures": [
+    "Free the cutter lever and check the cutter stopper",
+    "Reseat the cutter/filament sensor cable"
+   ]
+  },
+  {
+   "id": "toolhead-front-cover",
+   "title": "Toolhead front cover detached",
+   "subsystem": "toolhead",
+   "priority": 26,
+   "description": "The toolhead front cover fell off or came loose (it is held by magnets and sensed by a Hall sensor).",
+   "patterns": [
+    "front cover (of the toolhead )?(fell|is detached)",
+    "toolhead front cover",
+    "front cover of the toolhead"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_1200_0002_0001",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-front-cover",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-toolhead-housing"
+   ],
+   "planned_procedures": [
+    "Refit the toolhead front cover"
+   ]
+  },
+  {
+   "id": "airflow-system",
+   "title": "Adaptive airflow unit, filter flap and auxiliary fans",
+   "subsystem": "chamber-airflow",
+   "priority": 27,
+   "description": "The adaptive airflow switching unit, air door or filter-switch flap is stuck or has a sensor fault, or an airflow mode failed to switch. Also the right-side auxiliary fan (the airflow unit), the optional left auxiliary fan and the MC module fan (the MC fan is inferred: no P2S page for it).",
+   "patterns": [
+    "air[- ]?door",
+    "damper",
+    "flap",
+    "airflow",
+    "auxiliary (part|component)",
+    "mc module cooling fan"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/manual/cooling-fan-system",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-adaptive-airflow-switching-unit",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-air-filter",
+    "https://wiki.bambulab.com/en/p2s/maintenance/install-auxiliary-part-cooling-fan-left",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_2B00_0002_0001",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_C000_0001_0002",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_C100_0001_0001",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_C100_0001_0002",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_C200_0001_0002",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_C300_0001_0002",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_3200_0001_0001",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_3200_0001_0002",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_3A00_0001_0001",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_3A00_0002_0002"
+   ],
+   "planned_procedures": [
+    "Clear the flap/air door and rerun air-door calibration",
+    "Clean or replace the adaptive airflow switching unit / auxiliary fan"
+   ]
+  },
+  {
+   "id": "toolhead-fans",
+   "title": "Hotend cooling fan and part cooling fan",
+   "subsystem": "toolhead",
+   "place": "toolhead-fans",
+   "priority": 28,
+   "description": "Hotend (heatsink) cooling fan or 5815 part cooling fan slow, stopped or unplugged. Power off before cleaning a fan.",
+   "patterns": [
+    "hotend cooling fan",
+    "part cooling fan"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_0300_0001_0001",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_0300_0002_0002",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_3100_0001_0001",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-hotend-heating-assembly-and-cooling-fan",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-toolhead-housing",
+    "https://wiki.bambulab.com/en/p2s/manual/cooling-fan-system"
+   ],
+   "planned_procedures": [
+    "Power off, clean debris from the fan and reseat its connector",
+    "Replace the hotend cooling fan / part cooling fan"
+   ]
+  },
+  {
+   "id": "chamber-temp-sensor",
+   "title": "Chamber temperature sensor",
+   "subsystem": "sensors-camera",
+   "priority": 29,
+   "description": "The P2S chamber thermistor (upper front-door area, wired through the AP board) is open or shorted, or reports a chamber temperature malfunction. Power off before reseating connectors.",
+   "patterns": [
+    "chamber temperature sensor",
+    "chamber temperature malfunction",
+    "chamber temperature is abnormal"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_9300_0001_0006",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-chamber-temperature-sensor",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-ap-board"
+   ],
+   "planned_procedures": [
+    "Reseat the chamber sensor cable at the AP board, measure it, replace if failed"
+   ]
+  },
+  {
+   "id": "door",
+   "title": "Front door open / door detection",
+   "subsystem": "chamber-airflow",
+   "priority": 30,
+   "description": "Pauses or warnings because the front door is open, and notices about the door-detection level.",
+   "patterns": [
+    "door (seems to be )?open",
+    "open door detection",
+    "door is open"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-door-sensor",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-front-glass-door",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-front-door-mounting-kit"
+   ],
+   "planned_procedures": [
+    "Close the door / set door-detection level; check the door sensor and magnet"
+   ]
+  },
+  {
+   "id": "filament-buffer",
+   "title": "P2S rear filament buffer",
+   "subsystem": "feed-path",
+   "place": "buffer",
+   "priority": 31,
+   "description": "Rear filament buffer position or signal errors (slider spring stuck, Hall sensor), buffer module malfunction or certification failure. Also the buffer/hub 6-pin link: the P2S page for 0700-4000-0002-0003 describes the buffer and its 6-pin cable.",
+   "patterns": [
+    "filament buffer (position|signal|module|certification|authentication)",
+    "buffer position signal",
+    "ams hub communication"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/maintenance/p2s-buffer-cleaning",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-filament-buffer",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-buffer-pneumatic-connector",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0700_4000_0002_0001",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0700_4000_0002_0002",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0700_4000_0002_0003",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0700_4000_0002_0004"
+   ],
+   "planned_procedures": [
+    "Clean the buffer slider and springs",
+    "Reseat buffer 6-pin cables; replace the buffer"
+   ]
+  },
+  {
+   "id": "bed-foreign-objects",
+   "title": "Objects or debris on the heatbed",
+   "subsystem": "bed-plate",
+   "priority": 32,
+   "description": "Foreign objects or leftover prints detected on the heatbed or platform. Clear the bed, including before heatbed drying.",
+   "patterns": [
+    "foreign objects? detected",
+    "objects detected on the platform",
+    "printed (objects|parts) or (debris|foreign matter)"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/manual/intelligent-detection"
+   ],
+   "planned_procedures": [
+    "Clear the build plate and the area under it, then resume"
+   ]
+  },
+  {
+   "id": "ams-connection",
+   "title": "AMS / AMS HT connection, power and communication",
+   "subsystem": "ams",
+   "priority": 33,
+   "description": "AMS or AMS HT disconnected, communication error, not detected or failed certification. Also AMS power-supply faults, an unsupported number or mix of AMS units, and AMS module malfunction. The P2S supports up to 4 AMS 2 Pro + 4 AMS HT, and the 1st-gen AMS with the P2S buffer.",
+   "patterns": [
+    "ams(-ht)? x (is )?disconnected",
+    "ams(-ht)? x communication",
+    "communication error detected with ams",
+    "cannot detect ams",
+    "ams(-ht)? x certification",
+    "number or type of connected ams",
+    "ams power supply abnormality",
+    "ams module is malfunctioning"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/ams-2-pro/troubleshooting/ams-2-pro-communication-anomalies",
+    "https://wiki.bambulab.com/en/ams/manual/multi-model-AMS-compatibility-guide",
+    "https://wiki.bambulab.com/en/ams-2-pro/maintenance/ams-2-pro-cable-pack",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_A800_0001_0001",
+    "https://wiki.bambulab.com/en/ams-2-pro/troubleshooting/led-status",
+    "https://wiki.bambulab.com/en/ams-ht/maintenance/led-status",
+    "https://wiki.bambulab.com/en/ams-2-pro/troubleshooting/failure-to-power-on",
+    "https://wiki.bambulab.com/en/ams-ht/troubleshooting/failure-to-power-on"
+   ],
+   "planned_procedures": [
+    "Reseat/replace the 6-pin AMS cable and restart",
+    "Check supported AMS combination and AMS power"
+   ]
+  },
+  {
+   "id": "ams-drying-usage",
+   "title": "AMS drying: busy states, power adapter and environment",
+   "subsystem": "ams",
+   "priority": 34,
+   "description": "Drying cannot start, or stops, because the AMS is busy (reading RFID, loading, feed assist, self-test), filament is still in the hub or outlet, the power limit is reached or the adapter is missing, a print is running, the room is too cold or too hot, or the AMS is still cooling after drying. Only one AMS 2 Pro can dry on printer power.",
+   "patterns": [
+    "ams.*(drying|dry\\b|dry cooling)",
+    "(drying|dry cooling).*ams",
+    "power adapter",
+    "power limit",
+    "ams.*(ambient|environmental) temperature",
+    "auxiliary feeding"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/ams-2-pro/manual/drying-function",
+    "https://wiki.bambulab.com/en/ams/manual/ams-2-pro-ams-ht-faq",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0700_9600_0001_0003",
+    "https://wiki.bambulab.com/en/ams/manual/multi-model-AMS-compatibility-guide"
+   ],
+   "planned_procedures": [
+    "Unload filament from hub/outlet, wait for idle, then start drying",
+    "Connect the AMS power adapter for drying"
+   ]
+  },
+  {
+   "id": "ams-rfid",
+   "title": "AMS RFID tag / RFID board",
+   "subsystem": "ams",
+   "priority": 35,
+   "description": "Filament RFID tag unreadable, damaged, third-party, failing verification or jammed at the edge of the reader. Also RFID board or encryption chip errors.",
+   "patterns": [
+    "rfid",
+    "filament information",
+    "encryption chip"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0700_2000_0001_0086",
+    "https://wiki.bambulab.com/en/ams-ht/maintenance/replace-rfid-coil",
+    "https://wiki.bambulab.com/en/ams/maintenance/replace-rfid-board",
+    "https://wiki.bambulab.com/en/ams-2-pro/maintenance/disassembly-and-assembly"
+   ],
+   "planned_procedures": [
+    "Re-seat the spool / pull 5 cm of filament and re-read; set filament manually",
+    "Check or replace the RFID board/coil"
+   ]
+  },
+  {
+   "id": "ams-broken-ptfe",
+   "title": "Filament broken in the AMS or PTFE tube broken",
+   "subsystem": "ams",
+   "priority": 36,
+   "description": "Filament snapped inside the AMS, a PTFE tube break detected during loading, or the tube inside the AMS broken or the feed-out sensor not seeing filament.",
+   "patterns": [
+    "breakage of the ptfe",
+    "broken in ams",
+    "breakage inside the ams",
+    "tube inside the ams",
+    "filament may be broken"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0700_2000_0002_0006",
+    "https://wiki.bambulab.com/en/ams-2-pro/remove-broken-stuck-material",
+    "https://wiki.bambulab.com/en/h2d/troubleshooting/remove-broken-filament-in-ams-2-pro-and-h2d-tubes",
+    "https://wiki.bambulab.com/en/ams-2-pro/maintenance/replace-the-ptfe-tube",
+    "https://wiki.bambulab.com/en/filament-acc/acc/ptfe-tube"
+   ],
+   "planned_procedures": [
+    "Remove broken filament from the AMS and its tubes",
+    "Reseat or replace damaged PTFE tubes/couplers"
+   ]
+  },
+  {
+   "id": "feed-path-resistance",
+   "title": "High resistance in AMS-to-toolhead tubes",
+   "subsystem": "feed-path",
+   "priority": 37,
+   "description": "Assist motor stalled by friction in a named tube segment (near the AMS, AMS to buffer, near the buffer, buffer to toolhead, near the toolhead), or feed resistance too high from spool drag or tubes that are bent too sharply or too long. No P2S page exists for these codes; the H2 pages are labelled.",
+   "patterns": [
+    "excessive resistance in the tube",
+    "feed resistance is too high"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/h2/troubleshooting/hmscode/0700_2000_0002_0017",
+    "https://wiki.bambulab.com/en/h2/troubleshooting/hmscode/0700_2000_0002_0019",
+    "https://wiki.bambulab.com/en/h2/troubleshooting/hmscode/0700_2000_0002_0021",
+    "https://wiki.bambulab.com/en/h2/troubleshooting/hmscode/0700_2000_0002_0022",
+    "https://wiki.bambulab.com/en/filament-acc/acc/ptfe-tube",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-ptfe-tube-bracket",
+    "https://wiki.bambulab.com/en/ams/troubleshooting/ptfe-damage-in-AMS",
+    "https://wiki.bambulab.com/en/p2s/maintenance/p2s-buffer-cleaning"
+   ],
+   "planned_procedures": [
+    "Walk the named tube segment: straighten, shorten, reseat couplers",
+    "Reduce spool drag; replace worn tubes/buffer couplers"
+   ]
+  },
+  {
+   "id": "ams-runout",
+   "title": "AMS filament run out / slot empty",
+   "subsystem": "ams",
+   "priority": 38,
+   "description": "Slot empty or filament run out (with or without auto-switch to a matching slot), purge-after-runout notices, and the filament named in the slicer used up.",
+   "patterns": [
+    "run out",
+    "ran out",
+    "is empty",
+    "filament is empty",
+    "used up"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/ams-ht/troubleshooting/hmscode/1800_7000_0002_0007",
+    "https://wiki.bambulab.com/en/ams-2-pro/manual/setup-and-printting",
+    "https://wiki.bambulab.com/en/ams/manual/ams-function-introduction"
+   ],
+   "planned_procedures": [
+    "Load a new spool in the same slot and resume"
+   ]
+  },
+  {
+   "id": "ams-feed-failure",
+   "title": "AMS fails to feed / feeder slipping",
+   "subsystem": "ams",
+   "priority": 39,
+   "description": "The AMS cannot send filament out or into the toolhead (timeout, chewed tip, spool stuck), a filament change failed, or the feeder or assist motor slips on worn filament or a worn feeder wheel.",
+   "patterns": [
+    "failed to feed",
+    "feeds filament out of ams",
+    "failed to send out filament",
+    "unable to feed filament",
+    "failed to change filament",
+    "slipped",
+    "extrusion wheel"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/ams-2-pro/troubleshooting/loading-unloading-failure",
+    "https://wiki.bambulab.com/en/ams-2-pro/maintenance/disassembly-and-cleaning-of-ams-2-pro-feeder-unit",
+    "https://wiki.bambulab.com/en/ams-2-pro/maintenance/filament-funnel-cleaning",
+    "https://wiki.bambulab.com/en/ams-2-pro/maintenance/replace-feeder-unit",
+    "https://wiki.bambulab.com/en/ams-2-pro/troubleshooting/feeder-unit-after-sales-faq"
+   ],
+   "planned_procedures": [
+    "Trim the filament tip, check spool and reload",
+    "Clean or replace the AMS feeder unit"
+   ]
+  },
+  {
+   "id": "ams-pullback-tangle",
+   "title": "AMS pull-back failure, tangle or overload",
+   "subsystem": "ams",
+   "priority": 40,
+   "description": "The AMS cannot pull filament back (timeout, spool will not turn), or the assist or slot motor is overloaded or stalled by a tangled spool or a stuck buffer.",
+   "patterns": [
+    "pulls? (filament )?back",
+    "pull back",
+    "pulling filament back",
+    "overloaded",
+    "tangled",
+    "entangled",
+    "stuck spool",
+    "rotate the (filament )?spool"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/ams/troubleshooting/ams-loading-unloading-failure",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0700_7000_0002_0004",
+    "https://wiki.bambulab.com/en/ams/troubleshooting/fix-filament-tangle-without-stopping-the-3D-print",
+    "https://wiki.bambulab.com/en/p2s/manual/air-printing-and-filament-tangle-detection"
+   ],
+   "planned_procedures": [
+    "Untangle / free the spool and rewind slack",
+    "Clear the filament path so it can retract"
+   ]
+  },
+  {
+   "id": "ams-electrical",
+   "title": "AMS motors, Hall sensors and odometer (electrical)",
+   "subsystem": "ams",
+   "priority": 41,
+   "description": "AMS assist motor faults (wiring, phase, encoder, current, torque, speed) and lost motor parameters. Feeder-unit or brushed motor with no signal, feed-in/feed-out Hall sensor disconnected, odometer with no signal. Unplug the AMS before opening it.",
+   "patterns": [
+    "hall sensor is disconnected",
+    "odomet",
+    "feeder unit motor has no signal",
+    "brushed motor",
+    "assist motor (encoder|phase|three-phase|has unbalanced|resistance|torque|speed|calibration)",
+    "current sensor of assist motor",
+    "motor assist parameter",
+    "torque control"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/ams/troubleshooting/troubleshooting_for_AMS_motherboard",
+    "https://wiki.bambulab.com/en/ams-2-pro/maintenance/replace-feeder-unit",
+    "https://wiki.bambulab.com/en/ams-2-pro/maintenance/replace-internal-hub-unit",
+    "https://wiki.bambulab.com/en/ams-2-pro/maintenance/replace-mainboard",
+    "https://wiki.bambulab.com/en/ams-ht/maintenance/replace-feeder-hall-sensor-assembly",
+    "https://wiki.bambulab.com/en/ams-ht/maintenance/replace-filament-retraction-assembly"
+   ],
+   "planned_procedures": [
+    "Pull filament out of the hub and restart the AMS (motor parameters)",
+    "Reseat connectors; replace feeder unit / hub motor / AMS mainboard"
+   ]
+  },
+  {
+   "id": "nozzle-wiping",
+   "title": "Nozzle cleaning (wiper, wiping pad and plate)",
+   "subsystem": "bed-plate",
+   "place": "wiper",
+   "priority": 42,
+   "description": "Nozzle cleaning failed: a worn wiping pad, a dirty nozzle-wiping plate on the heatbed, or the purge-wiper position needs calibrating. Hot part: the nozzle.",
+   "patterns": [
+    "nozzle cleaning failed",
+    "wip(er|ing) (pad|plate)",
+    "purge (wiper|position)"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/nozzle-cleaning-failure",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-nozzle-wiping-pad",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace_nozzle_wiping_plate",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/purge-wiper-position-calibration",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-purge-wiper"
+   ],
+   "planned_procedures": [
+    "Clean the nozzle, wiping pad and wiping plate",
+    "Replace the wiping pad / recalibrate purge position"
+   ]
+  },
+  {
+   "id": "bed-leveling",
+   "title": "Bed leveling and nozzle-contact failures",
+   "subsystem": "bed-plate",
+   "priority": 43,
+   "description": "Auto bed leveling failed, leveling data abnormal, abnormal or repeated nozzle contact, or a tilted bed. Also high-temperature leveling notices.",
+   "patterns": [
+    "bed leveling",
+    "leveling (failed|data)",
+    "nozzle contact"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/bed-leveling-failure",
+    "https://wiki.bambulab.com/en/p2s/maintenance/manual-bed-tramming",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_1800_0001_0006",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_1800_0001_0008",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/first-layer-printing-optimization-guide"
+   ],
+   "planned_procedures": [
+    "Clean nozzle, plate and heatbed underside, then re-level",
+    "Manual bed tramming"
+   ]
+  },
+  {
+   "id": "z-axis",
+   "title": "Z-axis homing and bed movement obstruction",
+   "subsystem": "motion",
+   "place": "z-axis",
+   "priority": 44,
+   "description": "Z homing failed (including the temperature-control branch), Z motor rotation blocked, shipping screws still fitted, objects under the heatbed, or the bed meeting resistance while lowering. The P2S uses one Z motor that drives three lead screws by belt.",
+   "patterns": [
+    "\\bz[- ]axis",
+    "homing z",
+    "resistance while lowering",
+    "obstacle detected under the heatbed"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/z-axis-homing-failure",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_1800_0001_0005",
+    "https://wiki.bambulab.com/en/p2s/maintenance/lubricate-x-y-z-axis",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-z-belt",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-z-belt-tensioner",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-z-belt-timing-pulley",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-z-axis-leadscrew-kit"
+   ],
+   "planned_procedures": [
+    "Clear under the heatbed, remove shipping screws, check Z belt and lead screws",
+    "Clean and lubricate Z lead screws and rods"
+   ]
+  },
+  {
+   "id": "build-plate",
+   "title": "Build plate detection, type and position",
+   "subsystem": "bed-plate",
+   "priority": 45,
+   "description": "Build plate not detected, marker not seen, plate type different from the slicer setting, plate offset or misplaced (risk of hitting the waste chute), plate invalid, or heatbed marker damaged.",
+   "patterns": [
+    "build plate",
+    "print plate",
+    "plate is invalid",
+    "visual marker on the heatbed",
+    "print board"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/build-plate-not-detected",
+    "https://wiki.bambulab.com/en/p2s/manual/intelligent-detection",
+    "https://wiki.bambulab.com/en/p2s/manual/p2s-faq",
+    "https://wiki.bambulab.com/en/p2s/manual/p2s-intro"
+   ],
+   "planned_procedures": [
+    "Seat the plate against the positioning blocks and keep markers visible",
+    "Match plate type in the slicer"
+   ]
+  },
+  {
+   "id": "xy-belts",
+   "title": "XY belt tension",
+   "subsystem": "motion",
+   "place": "xy-belts",
+   "priority": 46,
+   "description": "A loose timing belt reported during homing or by a low resonance frequency. Covers checking and setting belt tension.",
+   "patterns": [
+    "timing belt",
+    "belt may be loose"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/maintenance/belt-tension",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_1000_0002_0001",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_1100_0002_0001",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_2000_0001_0003",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_2000_0001_0004",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-xy-belt",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-belt-tensioner-bracket"
+   ],
+   "planned_procedures": [
+    "Run the P2S belt-tension procedure",
+    "Replace a worn XY belt"
+   ]
+  },
+  {
+   "id": "xy-motion",
+   "title": "XY homing, toolhead obstruction, rods and step loss",
+   "subsystem": "motion",
+   "priority": 47,
+   "description": "XY homing failed or the toolhead is stuck, X/Y rail resistance, step loss or layer shift, resonance changed (dirty rods), and reminders to lubricate the linear and threaded rods.",
+   "patterns": [
+    "homing xy",
+    "xy homing",
+    "[xy][- ]axis homing",
+    "toolhead is stuck",
+    "step loss",
+    "linear rods?",
+    "threaded rods",
+    "linear rail",
+    "liner rod",
+    "resonance frequency of the [xy]"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/maintenance/lubricate-x-y-z-axis",
+    "https://wiki.bambulab.com/en/p2s/maintenance/idler-pulley-lubrication",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_2000_0001_0001",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_2000_0001_0002",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_1000_0002_0002",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_1100_0002_0002",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-idler-pulley",
+    "https://wiki.bambulab.com/en/p2s/maintenance/period-maintenance"
+   ],
+   "planned_procedures": [
+    "Clear obstructions and move the toolhead by hand (power off)",
+    "Clean and lubricate X/Y/Z rods and idler pulleys"
+   ]
+  },
+  {
+   "id": "motion-motors",
+   "title": "XY (A/B) and Z motors and drivers (electrical)",
+   "subsystem": "motion",
+   "priority": 48,
+   "description": "Motor-A, Motor-B or Motor-Z open, shorted, wrong resistance or with a current-sensor fault; motor driver overheating; motor self-check failed. Power off before checking cables.",
+   "patterns": [
+    "motor-[abz]\\b",
+    "motor driver is overheating",
+    "motor self-check"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_0600_0001_0001",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_0700_0001_0001",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_0800_0001_0001",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_1300_0001_0001",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-xy-motor",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-z-motor",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-mc-and-ac-boards",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-printer-cable-pack"
+   ],
+   "planned_procedures": [
+    "Power off, reseat motor connectors at the MC board and measure the motor",
+    "Replace the XY or Z motor"
+   ]
+  },
+  {
+   "id": "calibration-rerun",
+   "title": "Calibration failures: vibration, motor noise, flow",
+   "subsystem": "motion",
+   "priority": 49,
+   "description": "Resonance identification failed, accelerometer data abnormal, motor noise cancellation needs recalibrating, or Flow Dynamics calibration failed.",
+   "patterns": [
+    "resonance frequency identification",
+    "motor noise cancellation",
+    "accelerometer data",
+    "flow dynamics calibration failed"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/h2/troubleshooting/hmscode/0300_2e00_0003_0001",
+    "https://wiki.bambulab.com/en/software/bambu-studio/calibration_pa",
+    "https://wiki.bambulab.com/en/p2s/manual/screen-operation",
+    "https://wiki.bambulab.com/en/p2s/maintenance/belt-tension"
+   ],
+   "planned_procedures": [
+    "Rerun the calibration from Settings > Calibration",
+    "If repeated: check belts and toolhead cable"
+   ]
+  },
+  {
+   "id": "board-module-fault",
+   "title": "MC, AP, TH board or screen malfunction",
+   "subsystem": "electronics",
+   "priority": 50,
+   "description": "MC module, motor controller, toolhead or screen malfunction; MC board certification failed; AP board factory data abnormal. Use the P2S circuit-fault LED guide. Safety: unplug before opening panels, and never hot-plug connectors.",
+   "patterns": [
+    "mc (module|motor controller|board)",
+    "toolhead is malfunctioning",
+    "screen is malfunctioning",
+    "ap board"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/p2s-circuit-fault-template",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0500_0300_0001_0001",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0500_0300_0001_000C",
+    "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0500_0300_0001_000b",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-ap-board",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-mc-ap-cable-pack-(2-in-1)",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-th-boards-and-fpc-cable",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-toolhead-cable",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-screen-fpc-cable"
+   ],
+   "planned_procedures": [
+    "Restart; then power off and reseat MC-AP / MC-TH cables",
+    "Read board LEDs and replace the faulty board or cable"
+   ]
+  },
+  {
+   "id": "system-software",
+   "title": "System hang, panic, internal error",
+   "subsystem": "system-firmware",
+   "priority": 51,
+   "description": "System hang or panic, internal service or communication error, serial-port data error, data-link error, abnormal system state, or engineering state.",
+   "patterns": [
+    "system hang",
+    "system panic",
+    "internal service",
+    "system exception",
+    "system state",
+    "engineering state",
+    "internal communication",
+    "serial port",
+    "data link error",
+    "device malfunctioned"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/firmware-update",
+    "https://wiki.bambulab.com/en/x1/troubleshooting/how-to-upload-log",
+    "https://wiki.bambulab.com/en/p2s/manual/screen-operation"
+   ],
+   "planned_procedures": [
+    "Restart and update firmware; upload logs if it repeats",
+    "Factory reset (last resort)"
+   ]
+  },
+  {
+   "id": "cloud-account",
+   "title": "Bambu Cloud, binding, login and region",
+   "subsystem": "system-firmware",
+   "priority": 52,
+   "description": "Cloud access failed, rejected or invalid; Bambu Cloud unreachable; binding, QR or discovery conflicts; login expired; authorization timeout; region mismatch; unauthorized user; missing certificates.",
+   "patterns": [
+    "cloud",
+    "\\bbind",
+    "\\bbound\\b",
+    "login",
+    "log in",
+    "authorization timed out",
+    "unauthorized user",
+    "account information",
+    "\\bregion",
+    "certificate",
+    "device discovery",
+    "user information"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/knowledge-sharing/printer-account-binding-guide",
+    "https://wiki.bambulab.com/en/knowledge-sharing/printer-account-unbinding-guide",
+    "https://wiki.bambulab.com/en/h2/manual/h2d-network-connection-guide",
+    "https://wiki.bambulab.com/en/general/printer-network-ports",
+    "https://wiki.bambulab.com/en/knowledge-sharing/enable-lan-mode"
+   ],
+   "planned_procedures": [
+    "Check internet/firewall, re-login and re-bind the printer",
+    "Match app region to the printer"
+   ]
+  },
+  {
+   "id": "network-wifi",
+   "title": "Wi-Fi, router and network connectivity",
+   "subsystem": "system-firmware",
+   "priority": 53,
+   "description": "Router connection failed (password, distance, DHCP/IP), no internet, download or status-report failures, streaming error, time sync failure, wireless hardware error.",
+   "patterns": [
+    "router",
+    "wi-?fi",
+    "wireless",
+    "ip address",
+    "internet",
+    "network connection",
+    "check the network",
+    "streaming",
+    "time synchronization",
+    "failed to download",
+    "problem downloading",
+    "file download"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/h2/manual/h2d-network-connection-guide",
+    "https://wiki.bambulab.com/en/p2s/maintenance/replace-wifi-antenna",
+    "https://wiki.bambulab.com/en/general/printer-network-ports"
+   ],
+   "planned_procedures": [
+    "Re-enter Wi-Fi, move printer/router closer (2.4/5 GHz checks)",
+    "Toggle Wi-Fi, restart; check the Wi-Fi antenna"
+   ]
+  },
+  {
+   "id": "slicer-file-settings",
+   "title": "Slicer file, printer/nozzle settings and software compatibility",
+   "subsystem": "system-firmware",
+   "priority": 54,
+   "description": "Sliced file set for the wrong model, nozzle, plate or hardness. File unreadable or with an unsupported name or path. G-code parse errors. Bambu Studio or Handy too old. Third-party slicing features. Timelapse vs. slicer settings. Flow-calibration records full.",
+   "patterns": [
+    "slic(e|ed|er|ing)",
+    "g-?code",
+    "parse",
+    "task file",
+    "file name",
+    "file path",
+    "print file",
+    "studio",
+    "suite",
+    "handy",
+    "time-?lapse",
+    "spiral vase",
+    "prime tower",
+    "print sequence",
+    "arc fitting",
+    "features are not supported",
+    "calibration records",
+    "nozzle (mismatch|setting|diameter)",
+    "nozzle hardness",
+    "stainless steel",
+    "hotend type does not match",
+    "manual feeding",
+    "preset device model",
+    "printer model",
+    "mqtt"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/software/bambu-studio/timelapse-xp-series",
+    "https://wiki.bambulab.com/en/filament-acc/acc/nozzles",
+    "https://wiki.bambulab.com/en/general/filament-guide-material-table",
+    "https://wiki.bambulab.com/en/p2s/manual/first-print"
+   ],
+   "planned_procedures": [
+    "Set the correct printer/nozzle/plate in the slicer and re-slice",
+    "Update Bambu Studio / Handy and resend"
+   ]
+  },
+  {
+   "id": "task-state-info",
+   "title": "Job state, busy and pause notices",
+   "subsystem": "system-firmware",
+   "priority": 55,
+   "description": "Informational job states: paused (by the user, by G-code, or for an unknown reason), cancelled, device busy, self-test needed, task timeout, AMS not calibrated or mapping table missing, nozzle too cold to extrude, filament-estimate notices.",
+   "patterns": [
+    "paused",
+    "cancel",
+    "busy",
+    "self-test",
+    "task execution error",
+    "starting task failed",
+    "task progress",
+    "cannot be paused",
+    "not completed",
+    "current filament will be used",
+    "free move",
+    "timed out due to a communication",
+    "presence check",
+    "remaining filament estimation",
+    "has not been calibrated",
+    "mapping table",
+    "heat the nozzle",
+    "below 170",
+    "too cold",
+    "hotend check"
+   ],
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/manual/screen-operation"
+   ],
+   "planned_procedures": [
+    "Explain the state and what to do next (resume, wait, heat nozzle, recalibrate AMS)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,418 @@
+{
+ "$schema": "../../schema/maintenance-shared.schema.json",
+ "id": "ams-2-pro",
+ "title": "AMS 2 Pro",
+ "maker": "Bambu Lab",
+ "official_hosts": [
+  "bambulab.com"
+ ],
+ "community_hosts": [
+  "forum.bambulab.com"
+ ],
+ "areas": [
+  {
+   "id": "ams",
+   "title": "AMS 2 Pro",
+   "blurb": "Desiccant, inlets, feeders, hub and tubes."
+  }
+ ],
+ "tasks": [
+  {
+   "id": "ams2-desiccant-replace",
+   "title": "Replace the AMS 2 Pro desiccant",
+   "summary": "The desiccant pack keeps the air in the AMS dry. Its yellow beads turn purple when full; then put in a fresh pack.",
+   "area": "ams",
+   "interval": {
+    "days": 28,
+    "note": "Bambu: after about four to six weeks of continuous use, or sooner when the beads turn purple.",
+    "src": [
+     "ams2-basic"
+    ]
+   },
+   "triggers": [
+    {
+     "event": "symptom",
+     "text": "When the yellow beads have turned purple, or the AMS humidity reading stays high.",
+     "src": [
+      "ams2-intro"
+     ]
+    }
+   ],
+   "difficulty": "easy",
+   "minutes": 5,
+   "consumables": [
+    {
+     "name": "Silicone desiccant for the AMS",
+     "origin": "official",
+     "url": "https://us.store.bambulab.com/products/silicone-desiccant"
+    }
+   ],
+   "safety": [
+    {
+     "level": "hot",
+     "text": "If the AMS has just been drying, stop drying and let it cool before you reach in. The heaters reach up to 65 °C."
+    }
+   ],
+   "how": {
+    "text": "Open the lid, lift out the old desiccant pack and put in a new one. Take the new pack out of its sealed clear bag first, and make sure it does not touch the spools or block the airflow.",
+    "src": [
+     "ams2-intro",
+     "ams2-basic"
+    ]
+   },
+   "notes": [
+    {
+     "text": "Bambu sells the same silicone desiccant for all AMS models.",
+     "src": [
+      "store-desiccant"
+     ]
+    },
+    {
+     "text": "The AMS 2 Pro drying heaters reach up to 65 °C, so let it cool after drying before you reach in.",
+     "src": [
+      "ams-drying"
+     ]
+    }
+   ],
+   "src": [
+    "ams2-basic",
+    "ams2-intro"
+   ],
+   "sources": [
+    {
+     "id": "ams2-basic",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/ams-2-pro/maintenance/basic-maintenance",
+     "title": "Bambu Lab AMS 2 Pro Maintenance Recommendation",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "ams2-intro",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/ams-2-pro/manual/intro-and-connection-guide",
+     "title": "AMS 2 Pro Introduction and Connection Guide",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "store-desiccant",
+     "label": "official",
+     "url": "https://us.store.bambulab.com/products/silicone-desiccant",
+     "title": "Silicone Desiccant (Bambu Lab store; compatibility: all AMS series)",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "ams-drying",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/ams-2-pro/manual/drying-function",
+     "title": "Filament drying guide for AMS 2 Pro and AMS HT",
+     "checked": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "id": "ams2-inlets-shafts-check",
+   "title": "Check the AMS 2 Pro inlets, couplers and support shafts",
+   "summary": "Look for wear and filament shavings at the feed inlets, loose or cracked tube couplers, and dust on the support shafts that turn the spools.",
+   "area": "ams",
+   "interval": {
+    "months": 3,
+    "note": "Bambu asks for checks \"during scheduled service\" without a number. Every 3 months is our estimate.",
+    "src": [
+     "our-estimate"
+    ]
+   },
+   "triggers": [
+    {
+     "event": "material-change",
+     "text": "Look at the tube couplers at every spool change.",
+     "src": [
+      "ams2-basic"
+     ]
+    },
+    {
+     "event": "symptom",
+     "text": "When feeding drags, or the support shafts are noisy or stiff.",
+     "src": [
+      "ams2-basic"
+     ]
+    }
+   ],
+   "difficulty": "easy",
+   "minutes": 15,
+   "tools": [
+    "Soft brush or air duster",
+    "A short length of filament"
+   ],
+   "safety": [
+    {
+     "level": "power",
+     "text": "Switch off the printer before you reach into the AMS, so the feeders cannot start."
+    }
+   ],
+   "how": {
+    "text": "Brush or blow debris out of each feed inlet and push a short piece of filament in and out to clear it. Check each tube coupler for looseness or cracks, and brush dust off the support shafts.",
+    "src": [
+     "ams2-basic",
+     "ams2-funnel"
+    ]
+   },
+   "src": [
+    "ams2-basic"
+   ],
+   "sources": [
+    {
+     "id": "ams2-basic",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/ams-2-pro/maintenance/basic-maintenance",
+     "title": "Bambu Lab AMS 2 Pro Maintenance Recommendation",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "ams2-funnel",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/ams-2-pro/maintenance/filament-funnel-cleaning",
+     "title": "AMS 2 Pro Feeder Unit (Filament Funnel) Cleaning",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "our-estimate",
+     "label": "inferred",
+     "note": "Bambu gives no interval for these checks. Three months is our estimate."
+    }
+   ]
+  },
+  {
+   "id": "ams2-feeder-clean",
+   "title": "Clean an AMS 2 Pro feeder unit",
+   "summary": "Filament debris can jam a feeder unit or its inlet sensor. Take the feeder out and clean it when a slot will not load.",
+   "area": "ams",
+   "triggers": [
+    {
+     "event": "symptom",
+     "text": "When a slot fails to load or unload.",
+     "src": [
+      "ams2-funnel"
+     ]
+    },
+    {
+     "event": "symptom",
+     "text": "When you can see filament debris inside the AMS while it loads or unloads.",
+     "src": [
+      "ams2-funnel"
+     ]
+    }
+   ],
+   "difficulty": "advanced",
+   "minutes": 40,
+   "tools": [
+    "H1.5 hex key",
+    "H2.0 hex key",
+    "Thin wire or filament",
+    "Brush",
+    "Tweezers"
+   ],
+   "safety": [
+    {
+     "level": "power",
+     "text": "Switch off the printer and disconnect the AMS from it first."
+    }
+   ],
+   "how": {
+    "text": "Remove the feeder unit, push a thin wire or filament through the inlet to clear debris, then open the feeder and brush its gears clean. Refit it and test load and unload three times.",
+    "src": [
+     "ams2-feeder"
+    ]
+   },
+   "src": [
+    "ams2-feeder",
+    "ams2-funnel"
+   ],
+   "sources": [
+    {
+     "id": "ams2-feeder",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/ams-2-pro/maintenance/disassembly-and-cleaning-of-ams-2-pro-feeder-unit",
+     "title": "How to Clean the AMS 2 Pro Feeder Unit",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "ams2-funnel",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/ams-2-pro/maintenance/filament-funnel-cleaning",
+     "title": "AMS 2 Pro Feeder Unit (Filament Funnel) Cleaning",
+     "checked": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "id": "ams2-hub-clean",
+   "title": "Check and clean the AMS 2 Pro filament hub",
+   "summary": "Debris in the hub where the four slots join, or worn magnets there, cause feeding and detection errors.",
+   "area": "ams",
+   "triggers": [
+    {
+     "event": "symptom",
+     "text": "When filament is not detected in the hub or feeding stops there.",
+     "src": [
+      "ams2-basic"
+     ]
+    }
+   ],
+   "difficulty": "advanced",
+   "minutes": 40,
+   "tools": [
+    "Hex keys",
+    "Tweezers",
+    "Brush"
+   ],
+   "safety": [
+    {
+     "level": "power",
+     "text": "Switch off the printer and disconnect the AMS first."
+    }
+   ],
+   "how": {
+    "text": "Open the AMS, take out the hub unit and clear any filament debris from it. Check the magnets for each slot for wear.",
+    "src": [
+     "ams2-basic"
+    ]
+   },
+   "src": [
+    "ams2-basic"
+   ],
+   "sources": [
+    {
+     "id": "ams2-basic",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/ams-2-pro/maintenance/basic-maintenance",
+     "title": "Bambu Lab AMS 2 Pro Maintenance Recommendation",
+     "checked": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "id": "ams2-ptfe-replace",
+   "title": "Replace worn AMS 2 Pro PTFE tubes",
+   "summary": "Tubes inside and behind the AMS wear, kink or clog. Replace them when they cause drag or feeding errors.",
+   "area": "ams",
+   "triggers": [
+    {
+     "event": "symptom",
+     "text": "When loading meets resistance or feeding errors keep coming back.",
+     "src": [
+      "ams2-basic"
+     ]
+    },
+    {
+     "event": "abrasive-material",
+     "text": "After extended heavy use, especially with abrasive or composite filaments.",
+     "src": [
+      "ams2-basic"
+     ]
+    }
+   ],
+   "difficulty": "moderate",
+   "minutes": 30,
+   "tools": [
+    "Sharp tube cutter"
+   ],
+   "consumables": [
+    {
+     "name": "AMS 2 Pro PTFE tube (AMS internal)",
+     "origin": "official"
+    }
+   ],
+   "safety": [
+    {
+     "level": "power",
+     "text": "Switch off the printer before you unplug tubes."
+    }
+   ],
+   "how": {
+    "text": "Cut each new tube cleanly with no fraying, push it fully into its coupler, and route it without sharp bends.",
+    "src": [
+     "ams2-basic"
+    ]
+   },
+   "src": [
+    "ams2-basic"
+   ],
+   "sources": [
+    {
+     "id": "ams2-basic",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/ams-2-pro/maintenance/basic-maintenance",
+     "title": "Bambu Lab AMS 2 Pro Maintenance Recommendation",
+     "checked": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "id": "ams2-dry-filament",
+   "title": "Dry filament in the AMS 2 Pro",
+   "summary": "The AMS 2 Pro can heat its chamber up to 65 °C to dry filament that has stood for a long time.",
+   "area": "ams",
+   "triggers": [
+    {
+     "event": "other",
+     "text": "When filament has not been used for a long time.",
+     "src": [
+      "ams-drying"
+     ]
+    },
+    {
+     "event": "symptom",
+     "text": "When filament turns brittle and snaps in the feed path.",
+     "src": [
+      "ams2-basic"
+     ]
+    }
+   ],
+   "difficulty": "easy",
+   "minutes": 5,
+   "safety": [
+    {
+     "level": "hot",
+     "text": "Keep the lid closed while drying; the inside gets hot."
+    },
+    {
+     "level": "care",
+     "text": "Before you dry ABS or PETG, take PLA and TPU out: the drying heat softens them."
+    }
+   ],
+   "how": {
+    "text": "Close the lid, open the \"Drying & Humidity\" page on the printer screen, pick the AMS and the filament settings, and tap Start. For best results, wind the filament back onto the spool and tick \"Rotate spool while drying\".",
+    "src": [
+     "ams-drying"
+    ]
+   },
+   "notes": [
+    {
+     "text": "With only the printer cable for power, some printers cannot heat, move or load while one AMS 2 Pro dries. A separate power adapter removes that limit.",
+     "src": [
+      "ams-drying"
+     ]
+    }
+   ],
+   "src": [
+    "ams-drying"
+   ],
+   "sources": [
+    {
+     "id": "ams-drying",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/ams-2-pro/manual/drying-function",
+     "title": "Filament drying guide for AMS 2 Pro and AMS HT",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "ams2-basic",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/ams-2-pro/maintenance/basic-maintenance",
+     "title": "Bambu Lab AMS 2 Pro Maintenance Recommendation",
+     "checked": "2026-11-30"
+    }
+   ]
+  }
+ ]
+}

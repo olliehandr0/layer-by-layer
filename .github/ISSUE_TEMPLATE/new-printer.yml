@@ -1,0 +1,42 @@
+name: New printer request
+description: Ask for a printer the guide doesn't cover yet, or offer to maintain one.
+labels: ["new-printer"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every printer is one folder in printers/. See "Add a new printer" in CONTRIBUTING.md: you can start one with python3 tools/new_printer.py.
+  - type: input
+    id: maker
+    attributes:
+      label: Maker
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model
+    validations:
+      required: true
+  - type: dropdown
+    id: own
+    attributes:
+      label: Do you own this printer and can you check steps on it?
+      options: ["Yes, and I can maintain its folder", "Yes, I can test steps", "No"]
+    validations:
+      required: true
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Tier you aim for
+      options: ["1. Text-only", "2. With error codes", "3. Complete (3D model)"]
+  - type: textarea
+    id: sources
+    attributes:
+      label: Official support pages
+      description: Links to the maker's official troubleshooting pages or wiki (pages, not images or PDFs).
+  - type: textarea
+    id: data
+    attributes:
+      label: Error-code data
+      description: Is there a public error-code table, and under which licence? Leave empty if you don't know.

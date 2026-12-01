@@ -1,0 +1,125 @@
+{
+ "$schema": "../schema/material.schema.json",
+ "id": "sunlu-pla-plus",
+ "kind": "product",
+ "type": "PLA",
+ "brand": "sunlu",
+ "name": "PLA+",
+ "product_url": "https://www.sunlu.com/products/pla-plus-filament",
+ "diameter_mm": 1.75,
+ "summary": "SUNLU's original PLA+: a slightly tougher PLA that prints like normal PLA.",
+ "nozzle_temp": {
+  "min": 205,
+  "max": 245,
+  "recommended": 220,
+  "note": "Maker range; 220 C is what the maintainer prints at on a P2S.",
+  "src": [
+   "maker-page",
+   "maintainer-prints"
+  ]
+ },
+ "bed_temp": {
+  "min": 50,
+  "max": 60,
+  "recommended": 55,
+  "src": [
+   "maker-page",
+   "maintainer-prints"
+  ]
+ },
+ "chamber": {
+  "enclosure": "open",
+  "note": "With the bed above 45 C, open the front door or lift off the top glass so the chamber does not soften the filament.",
+  "src": [
+   "bambu-table"
+  ]
+ },
+ "storage": {
+  "text": "Keep it sealed with fresh desiccant while printing and in storage. Dry it first if you are not sure it is dry.",
+  "src": [
+   "bambu-table",
+   "bambu-drying"
+  ]
+ },
+ "nozzle": {
+  "hardened_required": false,
+  "note": "Unfilled PLA is not abrasive.",
+  "src": [
+   "bambu-table"
+  ]
+ },
+ "density": {
+  "value": 1.21,
+  "src": [
+   "maker-page"
+  ]
+ },
+ "notes": [
+  {
+   "text": "The maintainer printed this on a P2S at 215 C for the first layer and 220 C after, with a 55 C bed, using a preset based on \"Generic PLA @BBL P2S\".",
+   "src": [
+    "maintainer-prints"
+   ]
+  },
+  {
+   "text": "Maintainer's spool: white.",
+   "src": [
+    "maintainer-prints"
+   ]
+  },
+  {
+   "text": "SUNLU ties temperature to speed: 205-215 C for 50-100 mm/s and 215-245 C for 100-200 mm/s.",
+   "src": [
+    "maker-page"
+   ]
+  }
+ ],
+ "slicer": {
+  "settings": {
+   "filament_type": "PLA",
+   "filament_vendor": "SUNLU",
+   "filament_density": 1.21
+  },
+  "src": [
+   "maker-page"
+  ]
+ },
+ "src": [
+  "maker-page",
+  "maintainer-prints"
+ ],
+ "sources": [
+  {
+   "id": "maker-page",
+   "label": "official",
+   "url": "https://www.sunlu.com/products/pla-plus-filament",
+   "title": "SUNLU: PLA+ product page",
+   "note": "The maker's spec table: nozzle 205-215 C for 50-100 mm/s, 215-245 C for 100-200 mm/s; bed 50-60 C; density 1.21 g/cm3; retraction 0.8-1.2 mm. No drying settings are given.",
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "bambu-table",
+   "label": "official",
+   "url": "https://wiki.bambulab.com/en/general/filament-guide-material-table",
+   "title": "Bambu Lab Wiki: Filament guide - printer, nozzle, AMS, build plate, glue compatibility and required parameters",
+   "note": "Nozzle ranges are given as plus or minus 10 C. Covers nozzles, AMS and AMS lite, build plates and chamber advice.",
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "bambu-drying",
+   "label": "official",
+   "url": "https://wiki.bambulab.com/en/filament-acc/filament/dry-filament",
+   "title": "Bambu Lab Wiki: Filament Drying Recommendations",
+   "note": "We quote the convection oven column. Bambu says the table is based on Bambu Lab filaments, so other brands may differ.",
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "maintainer-prints",
+   "label": "community",
+   "url": "https://github.com/olliehandr0/layer-by-layer",
+   "title": "Maintainer's own prints on a P2S, 2026-11",
+   "note": "Printed by the project maintainer on a P2S in 2026-11: nozzle 215 C for the first layer and 220 C after, bed 55 C, using OrcaSlicer presets that inherit \"Generic PLA @BBL P2S\". No separate write-up yet; the link is the project repository.",
+   "checked": "2026-11-30"
+  }
+ ]
+}

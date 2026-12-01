@@ -1,0 +1,4 @@
+{
+  "about": "The prints a printer model prints on the home page and the Vibe page. Each file adds prints with PrintLibrary.add(); see engine/printkit.js. tools/check_prints.js checks them.",
+  "files": ["tools.js", "toys.js", "organisers.js", "industrial.js"]
+}

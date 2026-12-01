@@ -1,0 +1,46 @@
+name: Bug in a fix
+description: A step is wrong, unsafe, out of date, or the 3D view shows the wrong part.
+labels: ["fix-bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for checking. Please don't include serial numbers, IP addresses, access codes or photos that show your room or face.
+  - type: input
+    id: printer
+    attributes:
+      label: Printer
+      description: The printer id from the address bar, for example bambu-p2s.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link to the step
+      description: Copy the address, for example #bambu-p2s--p-hotend-remove-refit-cold-step-6.
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong
+      description: What the guide says or shows, and what is actually right on your printer.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: An official page or owner report that supports the correction, if you have one.
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware version
+      description: If menus or messages differ, which firmware your printer runs.
+  - type: dropdown
+    id: safety
+    attributes:
+      label: Could the current step hurt someone or damage a printer?
+      options: ["No", "Yes"]
+    validations:
+      required: true

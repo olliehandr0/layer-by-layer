@@ -1,0 +1,45 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "printer-materials.schema.json",
+ "title": "printers/<id>/content/materials.json: which shared materials a printer lists, and its adjustments",
+ "description": "An override block replaces the shared block of the same name; slicer.settings merge key by key. See docs/CONTRACT.md section 11.",
+ "type": "object",
+ "required": ["show", "overrides"],
+ "additionalProperties": false,
+ "properties": {
+  "$schema": {"type": "string"},
+  "show": {"anyOf": [{"const": "all"}, {"$ref": "common.schema.json#/$defs/ids"}], "description": "'all' or the material ids to list for this printer."},
+  "hide": {"$ref": "common.schema.json#/$defs/ids", "description": "With show 'all': ids to leave out."},
+  "overrides": {"type": "array", "items": {"$ref": "#/$defs/override"}}
+ },
+ "$defs": {
+  "override": {
+   "type": "object",
+   "required": ["material", "sources"],
+   "additionalProperties": false,
+   "properties": {
+    "material": {"$ref": "common.schema.json#/$defs/id"},
+    "fit": {
+     "type": "object", "required": ["value", "src"], "additionalProperties": false,
+     "properties": {
+      "value": {"enum": ["recommended", "ok", "limited", "not-recommended"]},
+      "note": {"type": "string"},
+      "src": {"$ref": "common.schema.json#/$defs/src"}
+     }
+    },
+    "nozzle_temp": {"$ref": "material.schema.json#/$defs/range"},
+    "bed_temp": {"$ref": "material.schema.json#/$defs/range"},
+    "plates": {"type": "array", "items": {"$ref": "material.schema.json#/$defs/plate"}},
+    "chamber": {"$ref": "material.schema.json#/$defs/chamber"},
+    "cooling": {"$ref": "material.schema.json#/$defs/cooling"},
+    "max_volumetric_speed": {"$ref": "material.schema.json#/$defs/mvs"},
+    "drying": {"$ref": "material.schema.json#/$defs/drying"},
+    "nozzle": {"$ref": "material.schema.json#/$defs/nozzle"},
+    "ams": {"$ref": "material.schema.json#/$defs/ams"},
+    "notes": {"$ref": "common.schema.json#/$defs/claims"},
+    "slicer": {"$ref": "material.schema.json#/$defs/slicer"},
+    "sources": {"$ref": "common.schema.json#/$defs/sources"}
+   }
+  }
+ }
+}

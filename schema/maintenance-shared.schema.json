@@ -1,0 +1,19 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "maintenance-shared.schema.json",
+ "title": "shared/maintenance/<id>.json: maintenance tasks for an accessory several printers use",
+ "description": "Included by a printer's maintenance.json include[].shared. Tasks have no procedure field (walkthroughs are per printer). See docs/CONTRACT.md section 9.",
+ "type": "object",
+ "required": ["id", "title", "maker", "official_hosts", "areas", "tasks"],
+ "additionalProperties": false,
+ "properties": {
+  "$schema": {"type": "string"},
+  "id": {"$ref": "common.schema.json#/$defs/id", "description": "Same as the file name."},
+  "title": {"$ref": "common.schema.json#/$defs/text"},
+  "maker": {"$ref": "common.schema.json#/$defs/text"},
+  "official_hosts": {"$ref": "common.schema.json#/$defs/hosts", "description": "Hosts whose pages count as Official for these tasks."},
+  "community_hosts": {"$ref": "common.schema.json#/$defs/hosts", "description": "Hosts under an official domain that are Community (forums)."},
+  "areas": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/area"}},
+  "tasks": {"type": "array", "items": {"allOf": [{"$ref": "maintenance.schema.json#/$defs/task"}, {"not": {"required": ["procedure"]}}]}}
+ }
+}

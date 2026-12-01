@@ -1,0 +1,62 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "families.schema.json",
+ "title": "printers/<id>/content/families.json: fix families",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "required": [
+   "id",
+   "title",
+   "subsystem",
+   "description",
+   "procedures",
+   "applies"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "id": {
+    "type": "string",
+    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+   },
+   "title": {
+    "type": "string",
+    "minLength": 1
+   },
+   "subsystem": {
+    "type": "string",
+    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+   },
+   "place": {
+    "type": "string",
+    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+    "description": "A place in printer.json model.places for the figure on this family's page and its codes' pages. Without it, the subsystem's place. tools/build_codes.py copies it from build/families.raw.json."
+   },
+   "description": {
+    "type": "string"
+   },
+   "procedures": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    }
+   },
+   "applies": {
+    "type": "boolean",
+    "description": "false: codes for hardware this printer doesn't have (shown as codes only)."
+   },
+   "official_urls": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^https://"
+    }
+   },
+   "model": {
+    "type": "string",
+    "description": "For applies: false, the printers that do have the hardware."
+   }
+  }
+ }
+}

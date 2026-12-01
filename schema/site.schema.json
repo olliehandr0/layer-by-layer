@@ -1,0 +1,56 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "site.schema.json",
+ "title": "site.json: the guide's name and defaults",
+ "type": "object",
+ "required": [
+  "name",
+  "default_printer"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "name": {
+   "type": "string",
+   "minLength": 1,
+   "description": "The guide's name: the page title, the screen-reader name, and the masthead unless wordmark is set. Change it (and wordmark, if set) here, then run tools/prerender_home.py."
+  },
+  "wordmark": {
+   "type": "string",
+   "minLength": 1,
+   "description": "How the masthead writes the name, when it differs from name (for example with a real multiplication sign). Screen readers still read name."
+  },
+  "tagline": {
+   "type": "string",
+   "description": "The line under the wordmark in the masthead (shown in capitals; hidden on narrow screens)."
+  },
+  "description": {
+   "type": "string",
+   "description": "The page's meta description."
+  },
+  "default_printer": {
+   "type": "string",
+   "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+   "description": "The printer whose home page is prerendered into index.html."
+  },
+  "legacy_routes_printer": {
+   "type": "string",
+   "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+   "description": "Old single-printer links (#p-..., #c-..., #f-..., #codes) open this printer."
+  },
+  "repository": {
+   "type": "string",
+   "description": "The repository URL, when there is one."
+  },
+  "disclaimer": {
+   "type": "string",
+   "description": "The unofficial-project notice shown in the footer and on About."
+  },
+  "safety": {
+   "type": "string",
+   "description": "The safety and warranty notice shown in the footer and on About."
+  }
+ }
+}

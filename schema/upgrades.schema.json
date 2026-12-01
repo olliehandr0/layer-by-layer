@@ -1,0 +1,93 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "upgrades.schema.json",
+ "title": "printers/<id>/content/upgrades.json: mods and part swaps for one printer",
+ "description": "See docs/CONTRACT.md section 10.",
+ "type": "object",
+ "required": ["upgrades"],
+ "additionalProperties": false,
+ "properties": {
+  "$schema": {"type": "string"},
+  "upgrades": {"type": "array", "items": {"$ref": "#/$defs/upgrade"}}
+ },
+ "$defs": {
+  "upgrade": {
+   "type": "object",
+   "required": ["id", "title", "summary", "category", "improves", "compatibility", "difficulty", "minutes", "reversible", "warranty", "parts", "risks", "safety", "src", "sources"],
+   "additionalProperties": false,
+   "properties": {
+    "id": {"$ref": "common.schema.json#/$defs/id"},
+    "title": {"$ref": "common.schema.json#/$defs/text"},
+    "summary": {"$ref": "common.schema.json#/$defs/text"},
+    "category": {"enum": ["nozzle", "hotend", "plate", "enclosure-cooling", "ams-spool", "motion", "electronics", "camera-lighting", "quality-of-life", "other"]},
+    "place": {"$ref": "common.schema.json#/$defs/id", "description": "A place in printer.json model.places for this upgrade's figure. Without it, a place with the category id. A category's explorer button shows the place most of its upgrades use."},
+    "improves": {"type": "array", "minItems": 1, "items": {"$ref": "common.schema.json#/$defs/text"}, "description": "Backed by the upgrade's src."},
+    "compatibility": {
+     "type": "object",
+     "required": ["text", "src"],
+     "additionalProperties": false,
+     "properties": {
+      "text": {"$ref": "common.schema.json#/$defs/text"},
+      "firmware": {"type": "string", "description": "e.g. 'any' or a minimum version, as the source states it."},
+      "requires": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/text"}},
+      "conflicts": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/text"}},
+      "src": {"$ref": "common.schema.json#/$defs/src"}
+     }
+    },
+    "cost": {
+     "type": "object",
+     "required": ["currency", "min", "max", "as_of", "src"],
+     "additionalProperties": false,
+     "properties": {
+      "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+      "min": {"type": "number", "minimum": 0},
+      "max": {"type": "number", "minimum": 0},
+      "as_of": {"$ref": "common.schema.json#/$defs/date"},
+      "note": {"type": "string"},
+      "src": {"$ref": "common.schema.json#/$defs/src"}
+     }
+    },
+    "difficulty": {"$ref": "common.schema.json#/$defs/difficulty"},
+    "minutes": {"$ref": "common.schema.json#/$defs/minutes"},
+    "reversible": {
+     "type": "object",
+     "required": ["value", "src"],
+     "additionalProperties": false,
+     "properties": {"value": {"type": "boolean"}, "how": {"type": "string"}, "src": {"$ref": "common.schema.json#/$defs/src"}}
+    },
+    "warranty": {
+     "type": "object",
+     "required": ["status"],
+     "additionalProperties": false,
+     "properties": {
+      "status": {"enum": ["no-effect", "may-void", "voids", "check-with-maker"]},
+      "text": {"type": "string"},
+      "src": {"$ref": "common.schema.json#/$defs/src"}
+     }
+    },
+    "parts": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": ["name", "origin"],
+      "additionalProperties": false,
+      "properties": {
+       "name": {"$ref": "common.schema.json#/$defs/text"},
+       "origin": {"enum": ["official", "third-party", "printed", "generic"]},
+       "url": {"$ref": "common.schema.json#/$defs/https"},
+       "qty": {"type": "integer", "minimum": 1},
+       "note": {"type": "string"}
+      }
+     }
+    },
+    "procedure": {"$ref": "common.schema.json#/$defs/id", "description": "Walkthrough procedure (kind upgrade, or an existing fix) in this printer."},
+    "risks": {"$ref": "common.schema.json#/$defs/claims"},
+    "safety": {"$ref": "common.schema.json#/$defs/safety"},
+    "notes": {"$ref": "common.schema.json#/$defs/claims"},
+    "part_maker_hosts": {"$ref": "common.schema.json#/$defs/hosts", "description": "Hosts of the maker of the upgrade part: their own docs count as Official for this upgrade only."},
+    "src": {"$ref": "common.schema.json#/$defs/src", "description": "Backs title, summary and improves."},
+    "sources": {"$ref": "common.schema.json#/$defs/sources"}
+   }
+  }
+ }
+}

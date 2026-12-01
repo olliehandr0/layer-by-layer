@@ -1,0 +1,12 @@
+# build output (python3 -I tools/make_standalone.py)
+dist/
+
+# Python / Node / editors
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

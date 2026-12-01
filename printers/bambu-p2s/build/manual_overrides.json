@@ -1,0 +1,335 @@
+{
+ "_about": "Reviewed classifications for tools/build_codes.py. 'templates' assigns a family to every code whose message has the same normalised template (see build_codes.py) as the example code it is keyed by; build_codes.py reads that message from the AGPL table in data/bambustudio-hms/ at build time, so this file holds no Bambu message text. 'codes' does the same for single codes (codes with an empty message). 'modules' assigns whole code modules by regex. 'extra_families' adds families that the taxonomy does not have; 'family_text' replaces reader-facing titles or descriptions. Each entry says why. Licence: MIT, like the other build inputs in printers/*/build/ (see README.md).",
+ "extra_families": [
+  {
+   "id": "np-ams-lite",
+   "title": "AMS lite and A1 spool holder (A1 series only, not on P2S)",
+   "subsystem": "not-p2s",
+   "priority": 3.5,
+   "applies": false,
+   "description": "Codes from the AMS lite, the multi-colour unit for the A1 and A1 mini, and from the A1 spool holder. The P2S works with the AMS 2 Pro, the AMS HT and the first-generation AMS, not the AMS lite.",
+   "official_urls": [
+    "https://wiki.bambulab.com/en/ams/manual/multi-model-AMS-compatibility-guide",
+    "https://wiki.bambulab.com/en/p2s/manual/p2s-intro"
+   ]
+  },
+  {
+   "id": "np-x1-lidar-force-sensors",
+   "title": "Micro Lidar, first-layer inspection and heatbed force sensors (X1 series, not on P2S)",
+   "subsystem": "not-p2s",
+   "priority": 3.6,
+   "applies": false,
+   "description": "Codes for the Micro Lidar (laser lines, nozzle-height check, first-layer inspection and Lidar calibration) and for the three force sensors under the heatbed. This is X1-series hardware. The P2S has neither: it detects nozzle contact and levels the bed with the eddy-current sensor in its extruder, and its only camera is the Live View camera.",
+   "official_urls": [
+    "https://wiki.bambulab.com/en/p2s/manual/p2s-intro",
+    "https://wiki.bambulab.com/en/p2s/manual/intelligent-detection"
+   ]
+  },
+  {
+   "id": "diagnostics",
+   "title": "Diagnose by symptom",
+   "subsystem": "diagnostics",
+   "priority": 100,
+   "applies": true,
+   "description": "Work out which part is struggling from what you see and hear, such as clicking or grinding sounds, before you choose a fix.",
+   "official_urls": []
+  },
+  {
+   "id": "case-study",
+   "title": "Case studies",
+   "subsystem": "case-study",
+   "priority": 101,
+   "applies": true,
+   "description": "Real repairs written up from start to finish: the symptoms and codes, what was tried, and what finally fixed it.",
+   "official_urls": []
+  }
+ ],
+ "family_text": {
+  "np-laser-cutting-birdseye": {
+   "description": "Codes for the laser module, the cutting module and its blade, the cutting and laser platforms and mats, Print Then Cut paper, the quick-release lever, the laser safety parts (safety key, emergency stop button, laser safety window) and the BirdsEye camera of the H2D, H2S and H2C. The P2S has none of this hardware. Its only camera is the Live View camera and its toolhead takes no modules."
+  },
+  "np-toolhead-camera-encoder": {
+   "description": "Codes for the toolhead (nozzle) camera, the vision encoder plate and the Motion Accuracy calibration that depends on them. These are H2-series features. The P2S uses only its Live View camera."
+  },
+  "np-other-hardware": {
+   "description": "Codes for the active chamber heater and its sensors, fan and temperature controller, for the left and right hotends and nozzle-offset calibration of the dual-nozzle H2 models, and for the heatbed accelerometer of the A1 series. The P2S has no active chamber heater (its airflow unit can only keep warm air inside), it has a single hotend, and it levels the bed with the eddy-current sensor in its extruder."
+  },
+  "accessories-exhaust-purifier": {
+   "description": "Optional P2S accessories that plug into the spare 6-pin port on the rear buffer: the External Exhaust Fan Kit (the printer lists it as the Chamber Exhaust Fan), the E1 Air Purifier (supported from printer firmware 01.03.00.00) and the time-lapse kit. Covers detection and certification failures, fan speed, filter life, PM2.5 and auto purification."
+  },
+  "airflow-system": {
+   "description": "The adaptive airflow unit, its air door or the filter-switch flap is stuck or has a sensor fault, or an airflow mode did not switch. Also the right-side auxiliary fan (part of the airflow unit), the optional left auxiliary fan and the MC board fan."
+  },
+  "filament-buffer": {
+   "description": "Rear filament buffer position or signal errors (slider or spring stuck, Hall sensor), buffer malfunction or failed certification, and the 6-pin cable that links the buffer to the AMS."
+  },
+  "feed-path-resistance": {
+   "description": "An AMS assist motor is stalled by friction in one part of the filament path (near the AMS, between the AMS and the buffer, near the buffer, between the buffer and the toolhead, or near the toolhead), or the feed resistance is too high because the spool drags or the tubes are too long or bent too sharply. Bambu has no P2S page for these codes, so the official links go to the H2 pages for the same codes."
+  },
+  "eddy-sensor": {
+   "description": "The eddy-current sensor in the extruder (older messages call it the extrusion force sensor) is not responding, gives an abnormal or jumping signal, or reads a frequency that is too high or too low because the heat sink is too close or too far or the nozzle is missing. The printer uses it to detect the nozzle, level the bed and calibrate flow. Power off before touching the toolhead."
+  },
+  "system-software": {
+   "description": "System hang or panic, internal service or communication error, serial-port data error, data-link error, abnormal system state, factory or engineering mode. Also the codes that Bambu's P2S table lists without a message."
+  }
+ },
+ "modules": [
+  {
+   "match": "^12[0-9A-F]{2}",
+   "f": "np-ams-lite",
+   "why": "Module 12xx is the AMS lite (12FF its external spool holder), used by the A1 series only. The P2S takes the AMS 2 Pro, AMS HT and first-generation AMS. Bambu's current P2S list has no 12xx codes. A module rule is needed because many AMS lite templates are worded exactly like AMS 2 Pro ones."
+  }
+ ],
+ "codes": {
+  "050001000001000A": {
+   "f": "np-laser-cutting-birdseye",
+   "why": "Empty in the P2S table; the same code is a BirdsEye camera fault in Bambu Studio's H2 tables."
+  },
+  "0C00010000010018": {
+   "f": "np-laser-cutting-birdseye",
+   "why": "Empty in the P2S table; the same code is 'BirdsEye Camera is not certified' in Bambu Studio's H2 tables."
+  },
+  "05024007": {
+   "f": "task-state-info",
+   "why": "Empty in the P2S table; in Bambu Studio's H2D table it is a new job blocked because filament loading/unloading did not finish."
+  },
+  "05024008": {
+   "f": "cold-pull",
+   "why": "Empty in the P2S table; in Bambu Studio's H2D table it is a new job blocked because a nozzle cold pull did not finish."
+  }
+ },
+ "templates": {
+  "0300-1800-0001-0008": {
+   "f": "bed-leveling",
+   "why": "Older wording of a code that Bambu's current P2S list words differently; that newer wording is in this family. Abnormal nozzle contact with the heatbed."
+  },
+  "0300-1800-0001-0001": {
+   "f": "eddy-sensor",
+   "why": "Older wording: 'extrusion force sensor' is the extruder eddy-current sensor. Bambu's current P2S list words this code as an eddy current sensor fault. (The pattern 'nozzle may not be installed' sent it to hotend-seating-sock.)"
+  },
+  "0300-1800-0001-0003": {
+   "f": "eddy-sensor",
+   "why": "Older wording: 'extrusion force sensor' is the extruder eddy-current sensor. Bambu's current P2S list words this code as an eddy current sensor fault."
+  },
+  "0300-1800-0001-0004": {
+   "f": "eddy-sensor",
+   "why": "Older wording: 'extrusion force sensor' is the extruder eddy-current sensor. Bambu's current P2S list words this code as an eddy current sensor fault."
+  },
+  "0300-1800-0001-0007": {
+   "f": "eddy-sensor",
+   "why": "Older wording: 'extrusion force sensor' is the extruder eddy-current sensor. Bambu's current P2S list words this code as an eddy current sensor fault."
+  },
+  "0300-1800-0001-000C": {
+   "f": "eddy-sensor",
+   "why": "Older wording: 'extrusion force sensor' is the extruder eddy-current sensor. Bambu's current P2S list words this code as an eddy current sensor fault."
+  },
+  "0C00-0300-0003-001A": {
+   "f": "liveview-camera",
+   "why": "Foreign-object detection (a Live View camera function on the P2S) did not finish. The phrase 'updating the firmware' sent it to firmware-update."
+  },
+  "0C00-0300-0003-000D": {
+   "f": "nozzle-clog-extrusion",
+   "why": "The printer suspects the extruder is not extruding (air printing). Same fix as the P2S air-printing codes."
+  },
+  "0C00-0300-0003-0010": {
+   "f": "nozzle-clog-extrusion",
+   "why": "Printing without extruding (air printing)."
+  },
+  "0300-4052": {
+   "f": "np-laser-cutting-birdseye",
+   "why": "H2-series laser / cutting hardware (blade, platform, laser safety parts, toolhead modules). Bambu's current P2S list no longer has this code. 'Blade Z-axis homing' is the cutting module, not the P2S Z axis."
+  },
+  "0300-D000-0001-0002": {
+   "f": "np-laser-cutting-birdseye",
+   "why": "H2-series laser / cutting hardware (blade, platform, laser safety parts, toolhead modules). Bambu's current P2S list no longer has this code."
+  },
+  "0500-0400-0001-0051": {
+   "f": "np-laser-cutting-birdseye",
+   "why": "H2-series laser / cutting hardware (blade, platform, laser safety parts, toolhead modules). Bambu's current P2S list no longer has this code."
+  },
+  "0500-0400-0001-0052": {
+   "f": "np-laser-cutting-birdseye",
+   "why": "H2-series laser / cutting hardware (blade, platform, laser safety parts, toolhead modules). Bambu's current P2S list no longer has this code."
+  },
+  "0500-403D": {
+   "f": "np-laser-cutting-birdseye",
+   "why": "H2-series laser / cutting hardware (blade, platform, laser safety parts, toolhead modules). Bambu's current P2S list no longer has this code."
+  },
+  "0500-8073": {
+   "f": "np-laser-cutting-birdseye",
+   "why": "H2-series laser / cutting hardware (blade, platform, laser safety parts, toolhead modules). Bambu's current P2S list no longer has this code. Heatbed limit block used for platform offset detection; the same code is in Bambu Studio's H2 tables."
+  },
+  "0500-8078": {
+   "f": "np-laser-cutting-birdseye",
+   "why": "H2-series laser / cutting hardware (blade, platform, laser safety parts, toolhead modules). Bambu's current P2S list no longer has this code. Laser material with a QR code."
+  },
+  "0C00-0400-0003-0018": {
+   "f": "np-laser-cutting-birdseye",
+   "why": "H2-series laser / cutting hardware (blade, platform, laser safety parts, toolhead modules). Bambu's current P2S list no longer has this code."
+  },
+  "0500-0300-0001-0023": {
+   "f": "np-other-hardware",
+   "why": "Older wording of a code that Bambu's current P2S list words differently; that newer wording is in this family. Chamber temperature controller module (active chamber heating)."
+  },
+  "0300-0A00-0001-0001": {
+   "f": "np-x1-lidar-force-sensors",
+   "why": "Three heatbed force sensors on strain arms: X1-series heatbed hardware. The P2S senses nozzle contact with its extruder eddy-current sensor. Bambu's current P2S list no longer has this code."
+  },
+  "0300-0A00-0001-0002": {
+   "f": "np-x1-lidar-force-sensors",
+   "why": "Three heatbed force sensors on strain arms: X1-series heatbed hardware. The P2S senses nozzle contact with its extruder eddy-current sensor. Bambu's current P2S list no longer has this code."
+  },
+  "0300-0A00-0001-0003": {
+   "f": "np-x1-lidar-force-sensors",
+   "why": "Three heatbed force sensors on strain arms: X1-series heatbed hardware. The P2S senses nozzle contact with its extruder eddy-current sensor. Bambu's current P2S list no longer has this code."
+  },
+  "0300-0A00-0001-0004": {
+   "f": "np-x1-lidar-force-sensors",
+   "why": "Three heatbed force sensors on strain arms: X1-series heatbed hardware. The P2S senses nozzle contact with its extruder eddy-current sensor. Bambu's current P2S list no longer has this code."
+  },
+  "0300-0A00-0001-0005": {
+   "f": "np-x1-lidar-force-sensors",
+   "why": "Three heatbed force sensors on strain arms: X1-series heatbed hardware. The P2S senses nozzle contact with its extruder eddy-current sensor. Bambu's current P2S list no longer has this code."
+  },
+  "0300-0B00-0001-0001": {
+   "f": "np-x1-lidar-force-sensors",
+   "why": "Three heatbed force sensors on strain arms: X1-series heatbed hardware. The P2S senses nozzle contact with its extruder eddy-current sensor. Bambu's current P2S list no longer has this code."
+  },
+  "0300-0B00-0001-0002": {
+   "f": "np-x1-lidar-force-sensors",
+   "why": "Three heatbed force sensors on strain arms: X1-series heatbed hardware. The P2S senses nozzle contact with its extruder eddy-current sensor. Bambu's current P2S list no longer has this code."
+  },
+  "0300-0B00-0001-0003": {
+   "f": "np-x1-lidar-force-sensors",
+   "why": "Three heatbed force sensors on strain arms: X1-series heatbed hardware. The P2S senses nozzle contact with its extruder eddy-current sensor. Bambu's current P2S list no longer has this code."
+  },
+  "0300-0B00-0001-0004": {
+   "f": "np-x1-lidar-force-sensors",
+   "why": "Three heatbed force sensors on strain arms: X1-series heatbed hardware. The P2S senses nozzle contact with its extruder eddy-current sensor. Bambu's current P2S list no longer has this code."
+  },
+  "0300-0B00-0001-0005": {
+   "f": "np-x1-lidar-force-sensors",
+   "why": "Three heatbed force sensors on strain arms: X1-series heatbed hardware. The P2S senses nozzle contact with its extruder eddy-current sensor. Bambu's current P2S list no longer has this code."
+  },
+  "0300-0C00-0001-0001": {
+   "f": "np-x1-lidar-force-sensors",
+   "why": "Three heatbed force sensors on strain arms: X1-series heatbed hardware. The P2S senses nozzle contact with its extruder eddy-current sensor. Bambu's current P2S list no longer has this code."
+  },
+  "0300-0C00-0001-0002": {
+   "f": "np-x1-lidar-force-sensors",
+   "why": "Three heatbed force sensors on strain arms: X1-series heatbed hardware. The P2S senses nozzle contact with its extruder eddy-current sensor. Bambu's current P2S list no longer has this code."
+  },
+  "0300-0C00-0001-0003": {
+   "f": "np-x1-lidar-force-sensors",
+   "why": "Three heatbed force sensors on strain arms: X1-series heatbed hardware. The P2S senses nozzle contact with its extruder eddy-current sensor. Bambu's current P2S list no longer has this code."
+  },
+  "0300-0C00-0001-0004": {
+   "f": "np-x1-lidar-force-sensors",
+   "why": "Three heatbed force sensors on strain arms: X1-series heatbed hardware. The P2S senses nozzle contact with its extruder eddy-current sensor. Bambu's current P2S list no longer has this code."
+  },
+  "0300-0C00-0001-0005": {
+   "f": "np-x1-lidar-force-sensors",
+   "why": "Three heatbed force sensors on strain arms: X1-series heatbed hardware. The P2S senses nozzle contact with its extruder eddy-current sensor. Bambu's current P2S list no longer has this code."
+  },
+  "0C00-0100-0001-000A": {
+   "f": "np-x1-lidar-force-sensors",
+   "why": "Micro Lidar / Lidar first-layer inspection: X1-series hardware. Bambu's current P2S list no longer has this code."
+  },
+  "0C00-0100-0001-000B": {
+   "f": "np-x1-lidar-force-sensors",
+   "why": "Micro Lidar / Lidar first-layer inspection: X1-series hardware. Bambu's current P2S list no longer has this code."
+  },
+  "0C00-0100-0002-0007": {
+   "f": "np-x1-lidar-force-sensors",
+   "why": "Micro Lidar / Lidar first-layer inspection: X1-series hardware. Bambu's current P2S list no longer has this code. (Pattern 'laser'.)"
+  },
+  "0C00-0200-0001-0005": {
+   "f": "np-x1-lidar-force-sensors",
+   "why": "Micro Lidar / Lidar first-layer inspection: X1-series hardware. Bambu's current P2S list no longer has this code."
+  },
+  "0C00-0200-0002-0002": {
+   "f": "np-x1-lidar-force-sensors",
+   "why": "Micro Lidar / Lidar first-layer inspection: X1-series hardware. Bambu's current P2S list no longer has this code. (Pattern 'laser'.)"
+  },
+  "0C00-0200-0002-0003": {
+   "f": "np-x1-lidar-force-sensors",
+   "why": "Micro Lidar / Lidar first-layer inspection: X1-series hardware. Bambu's current P2S list no longer has this code. (Pattern 'laser'.)"
+  },
+  "0C00-0200-0002-0004": {
+   "f": "np-x1-lidar-force-sensors",
+   "why": "Micro Lidar / Lidar first-layer inspection: X1-series hardware. Bambu's current P2S list no longer has this code."
+  },
+  "0C00-0200-0002-0006": {
+   "f": "np-x1-lidar-force-sensors",
+   "why": "Micro Lidar / Lidar first-layer inspection: X1-series hardware. Bambu's current P2S list no longer has this code. Lidar nozzle-height check."
+  },
+  "0C00-0200-0002-0007": {
+   "f": "np-x1-lidar-force-sensors",
+   "why": "Micro Lidar / Lidar first-layer inspection: X1-series hardware. Bambu's current P2S list no longer has this code. (Pattern 'laser'.)"
+  },
+  "0C00-0200-0002-0008": {
+   "f": "np-x1-lidar-force-sensors",
+   "why": "Micro Lidar / Lidar first-layer inspection: X1-series hardware. Bambu's current P2S list no longer has this code. (Pattern 'laser'.)"
+  },
+  "0C00-0200-0002-0009": {
+   "f": "np-x1-lidar-force-sensors",
+   "why": "Micro Lidar / Lidar first-layer inspection: X1-series hardware. Bambu's current P2S list no longer has this code. (Pattern 'laser'.)"
+  },
+  "0C00-0300-0001-0009": {
+   "f": "np-x1-lidar-force-sensors",
+   "why": "Micro Lidar / Lidar first-layer inspection: X1-series hardware. Bambu's current P2S list no longer has this code."
+  },
+  "0C00-0300-0002-0001": {
+   "f": "np-x1-lidar-force-sensors",
+   "why": "Micro Lidar / Lidar first-layer inspection: X1-series hardware. Bambu's current P2S list no longer has this code. (The pattern 'laser' sent it to np-laser-cutting-birdseye.)"
+  },
+  "0C00-0300-0002-0002": {
+   "f": "np-x1-lidar-force-sensors",
+   "why": "Micro Lidar / Lidar first-layer inspection: X1-series hardware. Bambu's current P2S list no longer has this code."
+  },
+  "0C00-0300-0002-0004": {
+   "f": "np-x1-lidar-force-sensors",
+   "why": "Micro Lidar / Lidar first-layer inspection: X1-series hardware. Bambu's current P2S list no longer has this code."
+  },
+  "0C00-0300-0002-0005": {
+   "f": "np-x1-lidar-force-sensors",
+   "why": "Micro Lidar / Lidar first-layer inspection: X1-series hardware. Bambu's current P2S list no longer has this code."
+  },
+  "0C00-0300-0002-000F": {
+   "f": "np-x1-lidar-force-sensors",
+   "why": "Micro Lidar / Lidar first-layer inspection: X1-series hardware. Bambu's current P2S list no longer has this code."
+  },
+  "0C00-0300-0003-0007": {
+   "f": "np-x1-lidar-force-sensors",
+   "why": "Micro Lidar / Lidar first-layer inspection: X1-series hardware. Bambu's current P2S list no longer has this code."
+  },
+  "0C00-0300-0003-000B": {
+   "f": "np-x1-lidar-force-sensors",
+   "why": "Micro Lidar / Lidar first-layer inspection: X1-series hardware. Bambu's current P2S list no longer has this code."
+  },
+  "0C00-0100-0002-000E": {
+   "f": "system-software",
+   "why": "EMPTY MESSAGE: Bambu's P2S table lists 66 codes with no text, and Bambu's current P2S list no longer has any of them. With nothing to go on, they get the generic restart / update / contact-support family. Codes whose meaning is known from Bambu Studio's other model tables are in 'codes'."
+  },
+  "0C00-0300-0001-000A": {
+   "f": "system-software",
+   "why": "Abnormal system state (factory mode): restart, then contact support."
+  },
+  "0500-4008": {
+   "f": "task-state-info",
+   "why": "Older wording of a code that Bambu's current P2S list words differently; that newer wording is in this family. 'Starting task failed'."
+  },
+  "0501-4034": {
+   "f": "task-state-info",
+   "why": "Older wording of a code that Bambu's current P2S list words differently; that newer wording is in this family. A job that stopped because its progress stalled; the pattern 'slic' sent it to slicer-file-settings."
+  },
+  "0300-800C": {
+   "f": "xy-motion",
+   "why": "Older wording of a code that Bambu's current P2S list words differently; that newer wording is in this family. Step loss / layer shift."
+  },
+  "0300-8022": {
+   "f": "z-axis",
+   "why": "Older wording of a code that Bambu's current P2S list words differently; that newer wording is in this family. The heatbed meets resistance while lowering."
+  }
+ }
+}

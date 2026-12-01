@@ -1,0 +1,36 @@
+MIT License
+
+Copyright (c) 2026 Layer × Layer contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---------------------------------------------------------------------------
+This MIT licence covers the code (index.html, engine/ except engine/vendor/,
+parts/, printers/*/model/, printers/*/build/, tools/, schema/). Other parts of
+this repository are under other licences:
+
+  site.json, printers/*/printer.json, printers/*/content/,
+  printers/*/photos/, printers/*/data/code-index.json, step text
+  and the screenshots in docs/img/  CC BY 4.0, see LICENSES/CC-BY-4.0.txt
+  each printer's vendor error data  its own licence, next to the data with a
+                                    SOURCE.md. printers/bambu-p2s/data/
+                                    bambustudio-hms/: AGPL-3.0 (Bambu Studio)
+  engine/vendor/three/              MIT (three.js authors), see its LICENSE
+
+See README.md and THIRD_PARTY_NOTICES.md.

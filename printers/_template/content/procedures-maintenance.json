@@ -1,0 +1,18 @@
+[
+ {
+  "id": "clear-scraps-walkthrough",
+  "kind": "maintenance",
+  "title": "Clear filament scraps and dust",
+  "summary": "An example maintenance walkthrough: same format as a fix, with kind maintenance and no family.",
+  "difficulty": "easy",
+  "minutes": 10,
+  "tools": ["Soft brush"],
+  "safety": [{"level": "power", "text": "Switch off and unplug the printer, and let the hot parts cool first."}],
+  "steps": [
+   {"text": "Switch off the printer, unplug it and wait until the nozzle and bed are cool.", "source": "inferred", "view": {"where": "printer"}},
+   {"text": "Brush loose filament bits and dust out of the build area.", "source": "inferred", "view": {"where": "printer"}}
+  ],
+  "verify": ["No loose bits are left near the moving parts."],
+  "sources": []
+ }
+]

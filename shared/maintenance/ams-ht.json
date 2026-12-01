@@ -1,0 +1,165 @@
+{
+ "$schema": "../../schema/maintenance-shared.schema.json",
+ "id": "ams-ht",
+ "title": "AMS HT",
+ "maker": "Bambu Lab",
+ "official_hosts": [
+  "bambulab.com"
+ ],
+ "community_hosts": [
+  "forum.bambulab.com"
+ ],
+ "areas": [
+  {
+   "id": "ams-ht",
+   "title": "AMS HT",
+   "blurb": "Desiccant and drying."
+  }
+ ],
+ "tasks": [
+  {
+   "id": "amsht-desiccant-replace",
+   "title": "Replace or dry the AMS HT desiccant",
+   "summary": "The AMS HT has a colour-changing desiccant pack under the rear shaft. When the yellow beads turn dark green, replace it or dry it for reuse.",
+   "area": "ams-ht",
+   "interval": {
+    "days": 28,
+    "note": "Bambu gives no interval for the AMS HT. We borrow the AMS 2 Pro figure of four to six weeks, since the same desiccant fits all AMS models.",
+    "src": [
+     "ams2-basic",
+     "store-desiccant",
+     "our-estimate"
+    ]
+   },
+   "triggers": [
+    {
+     "event": "symptom",
+     "text": "When the yellow beads have turned dark green, or the humidity reading stays high.",
+     "src": [
+      "amsht-intro"
+     ]
+    }
+   ],
+   "difficulty": "easy",
+   "minutes": 5,
+   "consumables": [
+    {
+     "name": "Silicone desiccant for the AMS",
+     "origin": "official",
+     "url": "https://us.store.bambulab.com/products/silicone-desiccant"
+    }
+   ],
+   "safety": [
+    {
+     "level": "hot",
+     "text": "The AMS HT dries at up to 85 °C. Stop drying and let it cool before you reach in."
+    }
+   ],
+   "how": {
+    "text": "Open the lid and find the desiccant below the rear driven shaft. Swap in a fresh pack, taken out of its sealed clear bag but still in its inner bag.",
+    "src": [
+     "amsht-intro"
+    ]
+   },
+   "src": [
+    "amsht-intro"
+   ],
+   "sources": [
+    {
+     "id": "amsht-intro",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/ams-ht/manual/intro-and-connection-guide",
+     "title": "AMS HT Introduction and Connection Guide",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "ams2-basic",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/ams-2-pro/maintenance/basic-maintenance",
+     "title": "Bambu Lab AMS 2 Pro Maintenance Recommendation",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "store-desiccant",
+     "label": "official",
+     "url": "https://us.store.bambulab.com/products/silicone-desiccant",
+     "title": "Silicone Desiccant (Bambu Lab store; compatibility: all AMS series)",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "our-estimate",
+     "label": "inferred",
+     "note": "Bambu publishes a desiccant interval for the AMS 2 Pro only. We apply it to the AMS HT because the store lists the same desiccant for all AMS models."
+    }
+   ]
+  },
+  {
+   "id": "amsht-dry-filament",
+   "title": "Dry filament in the AMS HT",
+   "summary": "The AMS HT heats up to 85 °C, hot enough for engineering filaments that need more than the AMS 2 Pro can give.",
+   "area": "ams-ht",
+   "triggers": [
+    {
+     "event": "material-change",
+     "text": "Before printing engineering filaments that need drying above 65 °C.",
+     "src": [
+      "ams-drying"
+     ]
+    },
+    {
+     "event": "other",
+     "text": "When filament has not been used for a long time.",
+     "src": [
+      "ams-drying"
+     ]
+    }
+   ],
+   "difficulty": "easy",
+   "minutes": 5,
+   "safety": [
+    {
+     "level": "hot",
+     "text": "Keep the lid closed while it dries; the inside reaches up to 85 °C."
+    },
+    {
+     "level": "power",
+     "text": "Drying needs the AMS HT power cord plugged in. It cannot dry from the printer cable alone."
+    }
+   ],
+   "how": {
+    "text": "Plug in the AMS HT power cord, close the lid, open the \"Drying & Humidity\" page on the printer screen, pick the AMS HT and the filament settings, and tap Start.",
+    "src": [
+     "ams-drying",
+     "amsht-intro"
+    ]
+   },
+   "notes": [
+    {
+     "text": "Keep the bottom intake vent and the rear exhaust vent clear while it dries.",
+     "src": [
+      "amsht-intro"
+     ]
+    }
+   ],
+   "src": [
+    "ams-drying"
+   ],
+   "sources": [
+    {
+     "id": "ams-drying",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/ams-2-pro/manual/drying-function",
+     "title": "Filament drying guide for AMS 2 Pro and AMS HT",
+     "checked": "2026-11-30"
+    },
+    {
+     "id": "amsht-intro",
+     "label": "official",
+     "url": "https://wiki.bambulab.com/en/ams-ht/manual/intro-and-connection-guide",
+     "title": "AMS HT Introduction and Connection Guide",
+     "checked": "2026-11-30"
+    }
+   ]
+  }
+ ]
+}

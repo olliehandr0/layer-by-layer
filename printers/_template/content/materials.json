@@ -1,0 +1,5 @@
+{
+ "$schema": "../../../schema/printer-materials.schema.json",
+ "show": "all",
+ "overrides": []
+}

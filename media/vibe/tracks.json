@@ -1,0 +1,11 @@
+{
+  "about": "The Vibe room's music (engine/vibe.js). Each track sets a mood: deep, moon, drive, rise or day. The picked track loops: between loop [start, end], seconds of the file (tools/make_vibe_loop.py), or over the whole file. length is the loop's length in seconds, for the player before a file loads.",
+  "credit": "Music: the Vibe tracks, original music made for Layer × Layer, CC BY 4.0. Cello Suite No. 1 in G major, BWV 1007: I. Prelude, by J. S. Bach (public domain), in a new rendition on a modelled cello.",
+  "tracks": [
+    {"id": "first-layer", "title": "First Layer", "style": "Dub techno", "bpm": 112, "mood": "deep", "length": 137, "file": "vibe-01-first-layer.mp3", "loop": [1.0, 138.142857]},
+    {"id": "night-print", "title": "Night Print", "style": "Downtempo", "bpm": 98, "mood": "moon", "length": 156, "file": "vibe-02-night-print.mp3", "loop": [1.0, 157.734694]},
+    {"id": "infill", "title": "Infill", "style": "Driving techno", "bpm": 128, "mood": "drive", "length": 150, "file": "vibe-03-infill.mp3", "loop": [1.0, 151.0]},
+    {"id": "thermal-runaway", "title": "Thermal Runaway", "style": "Acid techno", "bpm": 129, "mood": "rise", "length": 148, "file": "vibe-04-thermal-runaway.mp3", "loop": [1.0, 149.837211]},
+    {"id": "cello-suite-1-prelude", "title": "Cello Suite No. 1: Prelude", "style": "Solo cello", "composer": "J. S. Bach, BWV 1007", "mood": "day", "length": 161, "file": "vibe-05-cello-suite-1-prelude.mp3"}
+  ]
+}

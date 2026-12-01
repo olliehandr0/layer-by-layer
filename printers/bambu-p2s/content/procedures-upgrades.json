@@ -1,0 +1,624 @@
+[
+ {
+  "id": "upgrade-hotend-swap",
+  "kind": "upgrade",
+  "title": "Swap to a different hotend (nozzle size or High Flow)",
+  "summary": "Take the fitted hotend out cold, fit the new one, and tell the printer and the slicer what is fitted. Use it to change nozzle size or to fit a High Flow hotend.",
+  "difficulty": "easy",
+  "minutes": 15,
+  "tools": [
+   "The new P2S hotend",
+   "Heat-resistant gloves, in case anything is still warm"
+  ],
+  "safety": [
+   {"level": "hot", "text": "Start only when the nozzle reads room temperature. Hold a hotend only by the top and bottom ends of its heatsink."},
+   {"level": "power", "text": "Bambu's general rule is to power off for maintenance. If you leave the printer on, keep the nozzle target at 0 °C and don't touch the exposed wires, plugs or boards."},
+   {"level": "care", "text": "Never heat the toolhead with the hotend out. The printer blocks it because a bare heating assembly is a fire risk."}
+  ],
+  "steps": [
+   {
+    "text": "Check the new hotend suits the P2S. Bambu says P2S and H2D hotends fit; third-party, A1 and A1 mini hotends are not supported.",
+    "source": "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_1800_0001_000B",
+    "view": {"cam": "toolheadWide", "info": ["toolhead.hotend"], "state": {"power": "on", "door": "closed", "head": "front", "screen": {"path": ["Home"]}}, "where": "printer"}
+   },
+   {
+    "text": "Set the nozzle to 0 °C and wait until it reads room temperature.",
+    "source": "https://wiki.bambulab.com/en/p2s/troubleshooting/clogging",
+    "view": {
+     "cam": "screen",
+     "touch": ["chassis.screen"],
+     "labels": [{"at": "chassis.screenEdge", "text": "nozzle 0 °C, wait", "cls": "touch", "below": true}],
+     "state": {"screen": {"path": ["Controls", "Nozzle & Extruder"], "tap": "Nozzle temperature", "note": "Set 0 °C and wait for room temperature"}},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Press the grey cutter lever on the left of the toolhead fully in and let go. This cuts any filament between the extruder and the hotend.",
+    "source": "https://wiki.bambulab.com/en/p2s/troubleshooting/clogging",
+    "view": {
+     "cam": "toolhead.cutterLever",
+     "touch": ["toolhead.cutterLever"],
+     "labels": [{"at": "toolhead.cutterLever", "text": "press in, let go", "cls": "touch"}],
+     "state": {"door": "open", "cutter": "pressed"},
+     "note": "nozzle cold",
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Take off the front cover (pinch both lower sides and pull). Hang it on the toolhead or the X rod with its cable still plugged in.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/replace-hotend-and-silicone-sock",
+    "view": {
+     "cam": "toolheadWide",
+     "touch": ["toolhead.frontCover"],
+     "labels": [{"at": "chassis.xRodUpper", "text": "hang the cover here", "cls": "touch"}],
+     "state": {"cutter": "rest", "frontCover": "hanging"},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Grip the silicone sock on both sides and pull it off diagonally downward. Keep it: the P2S sock goes back on the new hotend.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/replace-hotend-and-silicone-sock",
+    "view": {
+     "cam": "toolheadClose",
+     "touch": ["toolhead.sock"],
+     "labels": [{"at": "toolhead.nozzleTip", "text": "pull the sock down and out", "cls": "touch", "below": true}],
+     "state": {},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Open the latch: release the <strong>right-side</strong> wire clip first, then swing the <strong>left metal plate</strong> open.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/replace-hotend-and-silicone-sock",
+    "view": {
+     "cam": "toolheadClose",
+     "touch": ["toolhead.hotend"],
+     "info": ["toolhead.hotendClip"],
+     "labels": [{"at": "toolhead.hotend", "text": "right clip first, then left plate", "cls": "touch"}],
+     "state": {"sock": "off"},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Hold the old hotend by the ends of its heatsink and pull it straight down. If residue holds it, Bambu says to warm it slightly and ease it out wearing gloves, not to lever it hard.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/replace-hotend-and-silicone-sock",
+    "view": {
+     "cam": "toolheadClose",
+     "touch": ["toolhead.hotend"],
+     "labels": [{"at": "toolhead.hotend", "text": "hold top and bottom, pull down", "cls": "touch"}],
+     "state": {"hotend": "unlatched"},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Put the old hotend on a heat-proof surface and store it with its size noted, so you can swap back later.",
+    "source": "inferred",
+    "view": {
+     "cam": "toolheadClose",
+     "info": ["toolhead.extruderBlock"],
+     "labels": [{"at": "toolhead.extruderBlock", "text": "empty socket below the extruder"}],
+     "state": {"hotend": "out"},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "With the latch fully open, push the new hotend straight up into the heating assembly until it sits flush, with its tabs in the grooves of the base.",
+    "source": "https://wiki.bambulab.com/en/p2s/troubleshooting/hotend-not-installed",
+    "view": {
+     "cam": "toolheadClose",
+     "touch": ["toolhead.hotend"],
+     "info": ["toolhead.heatingBase"],
+     "labels": [{"at": "toolhead.hotend", "text": "push fully up", "cls": "touch"}],
+     "state": {"hotend": "unlatched"},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Close the <strong>left metal plate first</strong>, then press the <strong>right wire clip</strong> into place. Wiggle the hotend: it must not move.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/replace-hotend-and-silicone-sock",
+    "view": {
+     "cam": "toolheadClose",
+     "touch": ["toolhead.hotend"],
+     "info": ["toolhead.hotendClip"],
+     "labels": [{"at": "toolhead.hotend", "text": "left plate, then right clip", "cls": "touch"}],
+     "state": {"hotend": "in"},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Slide the silicone sock on from the bottom up so it sits straight, with its marker dots showing.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/replace-hotend-and-silicone-sock",
+    "view": {
+     "cam": "toolheadClose",
+     "touch": ["toolhead.sock"],
+     "labels": [{"at": "toolhead.nozzleTip", "text": "sock on, straight", "cls": "touch", "below": true}],
+     "state": {"sock": "on"},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Put the front cover back; its magnets pull it into place. Close the door.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/replace-hotend-and-silicone-sock",
+    "view": {
+     "cam": "toolheadWide",
+     "touch": ["toolhead.frontCover"],
+     "state": {"frontCover": "on", "door": "closed"},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Check the cooling fins on the new hotend to tell its material: black fins mean hardened steel; grey fins mean stainless steel.",
+    "source": "https://wiki.bambulab.com/en/filament-acc/acc/nozzles",
+    "view": {"cam": "toolheadWide", "touch": ["toolhead.frontCover"], "state": {"frontCover": "on", "door": "closed"}, "where": "printer"}
+   },
+   {
+    "text": "On the screen open <strong>Controls > Nozzle & Extruder > Nozzle type</strong> and set the new type, material and diameter.",
+    "source": "https://wiki.bambulab.com/en/p2s/manual/screen-operation",
+    "view": {
+     "cam": "screen",
+     "touch": ["chassis.screen"],
+     "labels": [{"at": "chassis.screenEdge", "text": "set type, material, diameter", "cls": "touch", "below": true}],
+     "state": {"screen": {"path": ["Controls", "Nozzle & Extruder"], "tap": "Nozzle type"}},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "In Bambu Studio click <strong>Sync info</strong>, then slice again with the profiles for the new nozzle.",
+    "source": "https://wiki.bambulab.com/en/p2s/manual/p2s-intro",
+    "view": {"cam": "overview", "state": {}, "where": "computer"}
+   },
+   {
+    "text": "If you fitted a High Flow hotend, check that Bambu Studio is version 2.3.0.70 or later. Older versions don't support it.",
+    "source": "https://wiki.bambulab.com/en/p2s/manual/p2s-firmware-release-history",
+    "view": {"cam": "overview", "state": {}, "where": "computer"}
+   }
+  ],
+  "verify": [
+   "The hotend doesn't move when you wiggle it",
+   "The sock sits straight with its dots showing",
+   "The screen shows the nozzle you fitted",
+   "No hotend-not-installed or nozzle-mismatch message at the next print"
+  ],
+  "if_still_failing": [
+   "hotend-reseat-latch",
+   "set-printer-nozzle-info",
+   "eddy-gap-adjust"
+  ],
+  "sources": [
+   {"title": "P2S: Replace the hotend and silicone sock", "url": "https://wiki.bambulab.com/en/p2s/maintenance/replace-hotend-and-silicone-sock", "official": true},
+   {"title": "P2S clogging troubleshooting (remove the nozzle at room temperature)", "url": "https://wiki.bambulab.com/en/p2s/troubleshooting/clogging", "official": true},
+   {"title": "P2S hotend not installed", "url": "https://wiki.bambulab.com/en/p2s/troubleshooting/hotend-not-installed", "official": true},
+   {"title": "P2S HMS 0300-1800-0001-000B (supported hotends)", "url": "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_1800_0001_000B", "official": true},
+   {"title": "P2S screen operation guide (Nozzle type)", "url": "https://wiki.bambulab.com/en/p2s/manual/screen-operation", "official": true},
+   {"title": "Introduction to Bambu nozzles (fin colours)", "url": "https://wiki.bambulab.com/en/filament-acc/acc/nozzles", "official": true},
+   {"title": "P2S introduction (Sync info)", "url": "https://wiki.bambulab.com/en/p2s/manual/p2s-intro", "official": true},
+   {"title": "P2S firmware release history (High Flow hotend, Bambu Studio version)", "url": "https://wiki.bambulab.com/en/p2s/manual/p2s-firmware-release-history", "official": true}
+  ]
+ },
+ {
+  "id": "upgrade-plate-swap",
+  "kind": "upgrade",
+  "title": "Swap the build plate and tell the slicer",
+  "summary": "Lift the old plate off, clean under it, seat the new plate against the rear blocks, and slice with the matching plate type.",
+  "difficulty": "easy",
+  "minutes": 5,
+  "tools": ["Lint-free cloth"],
+  "safety": [
+   {"level": "hot", "text": "The heatbed reaches up to 110 °C and stays hot after a print. Let the bed and plate cool before you touch them."},
+   {"level": "care", "text": "Close the door and keep your hands out before a print starts: the bed moves straight away."}
+  ],
+  "steps": [
+   {
+    "text": "Let the bed cool, open the door and lift the old plate off the magnetic bed.",
+    "source": "https://wiki.bambulab.com/en/p2s/manual/p2s-intro",
+    "view": {
+     "cam": "chassis.bed",
+     "touch": ["chassis.plate"],
+     "state": {"power": "on", "door": "open", "plate": "on", "screen": {"path": ["Home"]}},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Wipe the heatbed and the underside of the new plate. Grit under a hot plate can permanently damage the bed's magnetic sheet.",
+    "source": "https://wiki.bambulab.com/en/p2s/manual/p2s-intro",
+    "view": {
+     "cam": "chassis.bed",
+     "touch": ["chassis.bed"],
+     "state": {"plate": "off"},
+     "note": "plate removed",
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Hold the new plate tilted slightly inward, slide it back until it touches the <strong>positioning blocks</strong> at the rear, then let it down.",
+    "source": "https://wiki.bambulab.com/en/p2s/manual/p2s-intro",
+    "view": {
+     "cam": "chassis.bed",
+     "touch": ["chassis.plate"],
+     "info": ["chassis.plateLocators"],
+     "labels": [{"at": "chassis.bedCentre", "text": "slide back to the rear blocks, then lower", "cls": "touch"}],
+     "state": {"plate": "on"},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Check the plate's edges line up with the bed on all four corners, and that its printed markers are clean and uncovered.",
+    "source": "https://wiki.bambulab.com/en/p2s/troubleshooting/build-plate-not-detected",
+    "view": {
+     "cam": "chassis.bed",
+     "info": ["chassis.plate", "chassis.plateMarkers"],
+     "state": {},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "In the slicer, pick the plate type you just fitted, then slice. The plate type sets the bed temperature, so a wrong choice can cause poor grip or warping.",
+    "source": "https://wiki.bambulab.com/en/x2d/troubleshooting/preventing-warping-p2s-x2d",
+    "view": {"cam": "overview", "state": {}, "where": "computer"}
+   },
+   {
+    "text": "Close the door and start the print. The camera checks the plate type; if it doesn't match the sliced file, the print pauses.",
+    "source": "https://wiki.bambulab.com/en/p2s/manual/intelligent-detection",
+    "view": {
+     "cam": "overview",
+     "info": ["chassis.chamberCamera", "chassis.plateMarkers"],
+     "state": {"door": "closed"},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "First-generation or third-party plates fit but can't be identified. Tap <strong>Ignore</strong> on the message, or turn off <strong>Build Plate Detection</strong> under Print Options, and double-check the slicer's plate type yourself.",
+    "source": "https://wiki.bambulab.com/en/p2s/manual/p2s-faq",
+    "view": {
+     "cam": "screen",
+     "touch": ["chassis.screen"],
+     "state": {"screen": {"path": ["Settings", "Print Options"], "tap": "Build Plate Detection"}},
+     "where": "printer"
+    }
+   }
+  ],
+  "verify": [
+   "The plate sits square and doesn't slide when nudged",
+   "The print starts without a plate message"
+  ],
+  "if_still_failing": [
+   "build-plate-seat",
+   "build-plate-mismatch-8051",
+   "older-plate-not-recognised"
+  ],
+  "sources": [
+   {"title": "P2S introduction (fitting the plate, debris warning)", "url": "https://wiki.bambulab.com/en/p2s/manual/p2s-intro", "official": true},
+   {"title": "P2S build plate not detected", "url": "https://wiki.bambulab.com/en/p2s/troubleshooting/build-plate-not-detected", "official": true},
+   {"title": "Preventing warping on P2S/X2D (match the plate type)", "url": "https://wiki.bambulab.com/en/x2d/troubleshooting/preventing-warping-p2s-x2d", "official": true},
+   {"title": "P2S visual detection (plate check)", "url": "https://wiki.bambulab.com/en/p2s/manual/intelligent-detection", "official": true},
+   {"title": "P2S FAQ (older plates: Ignore or turn off detection)", "url": "https://wiki.bambulab.com/en/p2s/manual/p2s-faq", "official": true}
+  ]
+ },
+ {
+  "id": "upgrade-filament-buffer-fit",
+  "kind": "upgrade",
+  "title": "Fit a filament buffer to a standalone P2S",
+  "summary": "Prise out the silicone plug, connect the buffer's cable, snap the buffer into the back panel and fix it with two screws. Then connect the tubes and test a load.",
+  "difficulty": "easy",
+  "minutes": 20,
+  "tools": ["H2.0 hex key", "P2S filament buffer"],
+  "safety": [
+   {"level": "power", "text": "Power off and unplug the printer first."},
+   {"level": "care", "text": "Check which way the connector lock faces before you plug in. Don't force it."}
+  ],
+  "steps": [
+   {
+    "text": "Unload any filament (our suggestion), then power off and unplug the printer.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/replace-filament-buffer",
+    "view": {
+     "cam": "rear",
+     "touch": ["chassis.powerSocket"],
+     "labels": [{"at": "chassis.powerSwitch", "text": "power off and unplug", "cls": "touch"}],
+     "state": {"door": "closed", "power": "off", "screen": "off"},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "If a silicone plug fills the buffer's mounting hole in the back panel, prise it out. A hex key helps.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/replace-filament-buffer",
+    "view": {"cam": "chassis.rearBuffer", "state": {}, "note": "silicone plug not shown in the model", "where": "printer"}
+   },
+   {
+    "text": "Plug the printer's cable into the buffer with the lock facing the right way, until it latches.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/replace-filament-buffer",
+    "view": {"cam": "chassis.rearBuffer", "touch": ["chassis.rearBuffer"], "state": {}, "where": "printer"}
+   },
+   {
+    "text": "Snap the buffer into the hole in the back panel and fit the two H2.0 screws.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/replace-filament-buffer",
+    "view": {
+     "cam": "chassis.rearBuffer",
+     "touch": ["chassis.rearBuffer"],
+     "labels": [{"at": "chassis.bufferOutlet", "text": "2 × H2.0 screws", "cls": "touch"}],
+     "state": {},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Connect the tubes: the AMS tube (and the external spool tube, if used) into the left inlets, and the tube to the orange bracket into the outlet. Slide the orange slider right to reach the outlet. Give each tube a gentle tug.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/replace-filament-buffer",
+    "view": {
+     "cam": "rear",
+     "info": ["tubes.tubeAmsBuffer", "tubes.tubeBufferBracket", "chassis.rearBuffer"],
+     "labels": [{"at": "chassis.bufferInlet", "text": "AMS tube"}, {"at": "chassis.bufferOutlet", "text": "to orange bracket"}],
+     "state": {},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Use one of the two 6-pin sockets on top for the AMS cable. Keep the other free for accessories such as the E1, the exhaust fan kit or the time-lapse kit.",
+    "source": "https://wiki.bambulab.com/en/p2s/manual/p2s-faq",
+    "view": {
+     "cam": "chassis.rearBuffer",
+     "info": ["chassis.rearBuffer", "chassis.bufferPorts"],
+     "labels": [{"at": "chassis.bufferInlet", "text": "two 6-pin sockets: AMS + spare", "cls": "focus"}],
+     "state": {},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Plug in and power on, then load filament. If it fails, check the buffer cable and the tubes again.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/replace-filament-buffer",
+    "view": {
+     "cam": "screen",
+     "touch": ["chassis.screen"],
+     "state": {"power": "on", "screen": {"path": ["Filament"], "tap": "Load"}},
+     "where": "printer"
+    }
+   }
+  ],
+  "verify": [
+   "The buffer sits flush and doesn't move",
+   "Filament loads through the buffer to the toolhead"
+  ],
+  "if_still_failing": [
+   "buffer-cable-reseat",
+   "buffer-replace"
+  ],
+  "sources": [
+   {"title": "Replace the P2S filament buffer (adding one to a standalone P2S)", "url": "https://wiki.bambulab.com/en/p2s/maintenance/replace-filament-buffer", "official": true},
+   {"title": "P2S FAQ (two 6-pin ports on the buffer)", "url": "https://wiki.bambulab.com/en/p2s/manual/p2s-faq", "official": true}
+  ]
+ },
+ {
+  "id": "upgrade-ams-connect",
+  "kind": "upgrade",
+  "title": "Connect a new AMS 2 Pro or AMS HT",
+  "summary": "Cable the new unit into the P2S AMS chain, run its tube to the buffer, update its firmware and check it shows on the Filament page.",
+  "difficulty": "easy",
+  "minutes": 30,
+  "tools": [
+   "The 6-pin cable that came with the AMS",
+   "PTFE tube cutter or sharp blade",
+   "4-in-1 PTFE adapter (only for three or more units)"
+  ],
+  "safety": [
+   {"level": "power", "text": "Switch the printer off before you plug in any 6-pin cable. For an AMS HT, plug in its mains cord only after the cabling is done."},
+   {"level": "sharp", "text": "Cut PTFE tube with a sharp blade moving away from your fingers."}
+  ],
+  "steps": [
+   {
+    "text": "Count your units. The P2S takes up to 4 AMS 2 Pro plus 4 AMS HT. A first-generation AMS also works through the buffer; the X1/P1 AMS Hub doesn't.",
+    "source": "https://wiki.bambulab.com/en/p2s/manual/p2s-faq",
+    "view": {
+     "cam": "overview",
+     "info": ["ams.base", "chassis.rearBuffer"],
+     "state": {"power": "on", "door": "closed", "ams": "ams2pro", "screen": {"path": ["Home"]}},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Switch the printer off.",
+    "source": "https://wiki.bambulab.com/en/ams-2-pro/troubleshooting/ams-2-pro-communication-anomalies",
+    "view": {
+     "cam": "rear",
+     "touch": ["chassis.powerSocket"],
+     "labels": [{"at": "chassis.powerSwitch", "text": "printer OFF", "cls": "touch"}],
+     "state": {"power": "off", "screen": "off"},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Use the newer 6-pin cable that came with the AMS 2 Pro or AMS HT (2.5 mm step on the plug). The first-generation cable or a third-party cable can cause communication faults.",
+    "source": "https://wiki.bambulab.com/en/ams-2-pro/troubleshooting/ams-2-pro-communication-anomalies",
+    "view": {"cam": "rear", "info": ["ams.cable6pin", "ams.portPanel"], "state": {}, "where": "printer"}
+   },
+   {
+    "text": "Cabling: the first AMS plugs into <strong>one</strong> 6-pin socket on top of the buffer. Each further unit chains from the second 6-pin port on the previous AMS. Don't start a second chain from the buffer's other socket.",
+    "source": "https://wiki.bambulab.com/en/ams/manual/multi-model-AMS-compatibility-guide",
+    "view": {
+     "cam": "rear",
+     "touch": ["chassis.rearBuffer"],
+     "labels": [
+      {"at": "chassis.bufferInlet", "text": "one AMS chain from the buffer top", "cls": "touch"},
+      {"at": "ams.outlet", "text": "2nd 6-pin port → next AMS", "cls": "touch"}
+     ],
+     "state": {},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Tubes: one or two units plug straight into the buffer's left inlets. Three or more need a 4-in-1 PTFE adapter on the AMS side of the buffer, joined to the buffer by a short tube of about 10 cm. Never put anything between the buffer and the printer.",
+    "source": "https://wiki.bambulab.com/en/ams-2-pro/manual/intro-and-connection-guide",
+    "view": {
+     "cam": "rear",
+     "info": ["tubes.tubeAmsBuffer", "chassis.rearBuffer"],
+     "labels": [
+      {"at": "chassis.bufferInlet", "text": "AMS tubes (or 4-in-1 adapter) go in here", "cls": "focus"},
+      {"at": "chassis.bufferOutlet", "text": "buffer → printer · nothing in between", "cls": "focus"}
+     ],
+     "state": {},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "For an AMS HT, plug its mains cord in now. It needs that cord to dry; it can't dry on printer power.",
+    "source": "https://wiki.bambulab.com/en/ams/manual/ams-2-pro-ams-ht-faq",
+    "view": {
+     "cam": "amsRear",
+     "info": ["amsht.powerSocket", "amsht.busPort"],
+     "state": {"ams": "amsht"},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Switch the printer on. Install any AMS firmware update the screen offers, with the AMS still connected.",
+    "source": "https://wiki.bambulab.com/en/p2s/manual/screen-operation",
+    "view": {
+     "cam": "screen",
+     "touch": ["chassis.screen"],
+     "state": {"power": "on", "ams": "ams2pro", "screen": {"path": ["Home"], "tap": "Update", "note": "AMS firmware update"}},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Open the <strong>Filament</strong> page and check every AMS is listed. The unit cabled to the printer is AMS A; chained units follow as B, C, D. Change the letters with <strong>Arrange</strong> under Arrange AMS Order.",
+    "source": "https://wiki.bambulab.com/en/p2s/manual/screen-operation",
+    "view": {
+     "cam": "screen",
+     "touch": ["chassis.screen"],
+     "state": {"screen": {"path": ["Filament"], "note": "Check every AMS is listed"}},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Load a spool and run a test load from each new slot.",
+    "source": "https://wiki.bambulab.com/en/p2s/manual/first-print",
+    "view": {
+     "cam": "ams",
+     "touch": ["ams.feeder1"],
+     "state": {"amsLid": "open"},
+     "where": "printer"
+    }
+   }
+  ],
+  "verify": [
+   "Every AMS shows on the Filament page",
+   "Each new slot loads filament to the toolhead"
+  ],
+  "if_still_failing": [
+   "ams-cable-reseat",
+   "ams-combination-check",
+   "load-test-screen"
+  ],
+  "sources": [
+   {"title": "P2S FAQ (AMS limits, first-generation AMS, AMS Hub)", "url": "https://wiki.bambulab.com/en/p2s/manual/p2s-faq", "official": true},
+   {"title": "Connection guide for multiple AMS units (P2S section)", "url": "https://wiki.bambulab.com/en/ams/manual/multi-model-AMS-compatibility-guide", "official": true},
+   {"title": "AMS 2 Pro part introduction and connection guide (multi-AMS with the P2S buffer)", "url": "https://wiki.bambulab.com/en/ams-2-pro/manual/intro-and-connection-guide", "official": true},
+   {"title": "AMS 2 Pro is not detected (cable versions)", "url": "https://wiki.bambulab.com/en/ams-2-pro/troubleshooting/ams-2-pro-communication-anomalies", "official": true},
+   {"title": "AMS 2 Pro and AMS HT FAQ (AMS HT drying power)", "url": "https://wiki.bambulab.com/en/ams/manual/ams-2-pro-ams-ht-faq", "official": true},
+   {"title": "P2S screen operation guide (Arrange AMS Order)", "url": "https://wiki.bambulab.com/en/p2s/manual/screen-operation", "official": true},
+   {"title": "P2S first print (loading from the AMS)", "url": "https://wiki.bambulab.com/en/p2s/manual/first-print", "official": true}
+  ]
+ },
+ {
+  "id": "upgrade-e1-connect",
+  "kind": "upgrade",
+  "title": "Connect the E1 air purifier to the P2S",
+  "summary": "Check the firmware, place the E1 with room to breathe, fit its hose and filter, plug its 6-pin cable into the buffer's spare socket, and check the purifier icon appears on the printer.",
+  "difficulty": "moderate",
+  "minutes": 30,
+  "tools": ["E1 with its hose, 6-pin cable and filter"],
+  "safety": [
+   {"level": "power", "text": "Switch the printer off, and keep the E1 switched off and unplugged, while you connect the 6-pin cable."},
+   {"level": "care", "text": "Pull plugs by their body, never by the wire, and leave the AMS cable in its own socket."}
+  ],
+  "steps": [
+   {
+    "text": "Check the versions: P2S firmware <strong>01.03.00.00 or later</strong> and E1 firmware <strong>00.00.20.07 or later</strong>. Bambu says older firmware can stop the E1 pairing.",
+    "source": "https://wiki.bambulab.com/en/e1/manual/faq",
+    "view": {
+     "cam": "screen",
+     "info": ["chassis.screen"],
+     "state": {"power": "on", "door": "closed", "screen": {"path": ["Settings", "Firmware"]}},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Make sure a filament buffer is fitted. A standalone P2S has no 6-pin socket of its own (see the buffer upgrade).",
+    "source": "https://wiki.bambulab.com/en/e1/manual/unboxing-installation-guide",
+    "view": {
+     "cam": "chassis.rearBuffer",
+     "info": ["chassis.rearBuffer", "chassis.bufferPorts"],
+     "state": {},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Switch the printer off at the power switch on the back.",
+    "source": "https://wiki.bambulab.com/en/p2s/maintenance/replace-rear-panel",
+    "view": {
+     "cam": "rear",
+     "touch": ["chassis.powerSocket"],
+     "labels": [{"at": "chassis.powerSwitch", "text": "power switch: off", "cls": "touch"}],
+     "state": {"power": "off", "screen": "off"},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Place the E1 with at least 5 cm clear in front of it and 20 cm behind it. Fit the hose and filter as Bambu's E1 installation guide shows, with no tight kinks in the hose.",
+    "source": "https://wiki.bambulab.com/en/e1/manual/unboxing-installation-guide",
+    "view": {
+     "cam": "rear",
+     "info": ["accessories.e1", "accessories.e1Hose"],
+     "state": {"e1": "on"},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Fit the right filter: <strong>Standard</strong> for PLA, PETG and TPU, or <strong>Enhanced</strong> for ABS, ASA, PC and PA.",
+    "source": "https://wiki.bambulab.com/en/e1/manual/faq",
+    "view": {"cam": "rear", "info": ["accessories.e1Filter"], "state": {}, "where": "printer"}
+   },
+   {
+    "text": "Plug in the 6-pin cable. The end nearer the ferrite bead (the lump on the cable) goes into the E1. The other end goes into the buffer's spare 6-pin socket. If no socket is free, a spare socket on a connected AMS works, but not on an AMS lite.",
+    "source": "https://wiki.bambulab.com/en/e1/manual/unboxing-installation-guide",
+    "view": {
+     "cam": "chassis.rearBuffer",
+     "touch": ["chassis.rearBuffer"],
+     "info": ["chassis.bufferPorts", "accessories.e1Cable"],
+     "labels": [{"at": "chassis.bufferInlet", "text": "spare 6-pin socket", "cls": "touch"}],
+     "state": {},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Switch the printer on, then plug in and start the E1. Its home screen should show the connection icon, and a purifier icon should appear on the printer screen.",
+    "source": "https://wiki.bambulab.com/en/e1/manual/unboxing-installation-guide",
+    "view": {
+     "cam": "screen",
+     "info": ["chassis.screen", "accessories.e1"],
+     "state": {"power": "on", "screen": {"path": ["Home"]}},
+     "where": "printer"
+    }
+   },
+   {
+    "text": "Optional: under Settings > More Settings > Print Options, review the purifier's automatic settings for each filament. By default the E1 switches off 5 minutes after a print. Bambu's screenshots are from another printer, so the P2S menu names may differ.",
+    "source": "https://wiki.bambulab.com/en/e1/manual/faq",
+    "view": {
+     "cam": "screen",
+     "touch": ["chassis.screen"],
+     "state": {"screen": {"path": ["Settings", "Print Options"]}},
+     "where": "printer"
+    }
+   }
+  ],
+  "verify": [
+   "The purifier icon shows on the printer screen",
+   "Air flows smoothly from the E1 with no odd noise"
+  ],
+  "if_still_failing": [
+   "accessory-6pin-reseat",
+   "e1-airflow-check"
+  ],
+  "sources": [
+   {"title": "E1 air purifier unboxing and installation guide", "url": "https://wiki.bambulab.com/en/e1/manual/unboxing-installation-guide", "official": true},
+   {"title": "E1 FAQ (firmware, filters, auto power-off)", "url": "https://wiki.bambulab.com/en/e1/manual/faq", "official": true},
+   {"title": "P2S rear panel guide (power switch)", "url": "https://wiki.bambulab.com/en/p2s/maintenance/replace-rear-panel", "official": true}
+  ]
+ }
+]

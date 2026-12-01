@@ -1,0 +1,24 @@
+{
+ "$schema": "../../../schema/upgrades.schema.json",
+ "upgrades": [
+  {
+   "id": "printed-spool-holder",
+   "title": "Print a side spool holder",
+   "summary": "An example upgrade: a spool holder you print yourself, so a spool can sit beside the printer.",
+   "category": "quality-of-life",
+   "improves": ["Room for a spool next to the printer"],
+   "compatibility": {"text": "Check that the model fits your printer before you print it.", "requires": [], "src": ["guide-note"]},
+   "difficulty": "easy",
+   "minutes": 30,
+   "reversible": {"value": true, "how": "Lift the holder off.", "src": ["guide-note"]},
+   "warranty": {"status": "check-with-maker"},
+   "parts": [{"name": "Printed spool holder", "origin": "printed"}],
+   "risks": [{"text": "A heavy spool can tip a weak print. Print it solid.", "src": ["guide-note"]}],
+   "safety": [{"level": "care", "text": "Keep the holder clear of the moving parts."}],
+   "src": ["guide-note"],
+   "sources": [
+    {"id": "guide-note", "label": "inferred", "note": "An example for the template, not taken from any page."}
+   ]
+  }
+ ]
+}

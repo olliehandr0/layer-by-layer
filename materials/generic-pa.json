@@ -1,0 +1,210 @@
+{
+ "$schema": "../schema/material.schema.json",
+ "id": "generic-pa",
+ "kind": "generic",
+ "type": "PA",
+ "brand": "generic",
+ "name": "Generic PA (nylon)",
+ "diameter_mm": 1.75,
+ "summary": "Nylon: tough, slippery and wear resistant. Soaks up moisture very fast, so dry it before every print.",
+ "nozzle_temp": {
+  "min": 240,
+  "max": 280,
+  "recommended": 260,
+  "note": "Bambu's filament guide has no row for unfilled nylon; this range is from Bambu's Generic PA preset.",
+  "src": [
+   "bs-preset"
+  ]
+ },
+ "bed_temp": {
+  "min": 100,
+  "max": 120,
+  "recommended": 100,
+  "src": [
+   "bambu-table",
+   "bs-preset"
+  ]
+ },
+ "plates": [
+  {
+   "plate": "cool-plate",
+   "fit": "not-recommended",
+   "src": [
+    "bambu-table"
+   ]
+  },
+  {
+   "plate": "engineering-plate",
+   "fit": "ok",
+   "bed_temp": {
+    "min": 100,
+    "max": 120,
+    "src": [
+     "bambu-table"
+    ]
+   },
+   "note": "Bambu does not recommend liquid glue for PA; a glue stick is fine.",
+   "src": [
+    "bambu-table"
+   ]
+  },
+  {
+   "plate": "smooth-pei",
+   "fit": "ok",
+   "bed_temp": {
+    "min": 100,
+    "max": 120,
+    "src": [
+     "bambu-table"
+    ]
+   },
+   "note": "Bambu does not recommend liquid glue for PA; a glue stick is fine.",
+   "src": [
+    "bambu-table"
+   ]
+  },
+  {
+   "plate": "textured-pei",
+   "fit": "ok",
+   "bed_temp": {
+    "min": 100,
+    "max": 120,
+    "src": [
+     "bambu-table"
+    ]
+   },
+   "note": "Bambu does not recommend liquid glue for PA; a glue stick is fine.",
+   "src": [
+    "bambu-table"
+   ]
+  }
+ ],
+ "chamber": {
+  "enclosure": "closed",
+  "note": "Needs an enclosed printer to limit warping and layer splits. Keep the door and top glass closed.",
+  "src": [
+   "bambu-table"
+  ]
+ },
+ "cooling": {
+  "fan_min_pct": 40,
+  "fan_max_pct": 85,
+  "note": "Part cooling fan range from Bambu's generic slicer preset.",
+  "src": [
+   "bs-preset"
+  ]
+ },
+ "drying": {
+  "temp": 75,
+  "temp_max": 85,
+  "hours": 8,
+  "note": "Taken from Bambu's row for filled nylon; dry for 8-12 hours.",
+  "src": [
+   "pa-dry-inferred"
+  ]
+ },
+ "storage": {
+  "text": "Keep it sealed with fresh desiccant while printing and in storage. Dry it first if you are not sure it is dry.",
+  "src": [
+   "bambu-table",
+   "bambu-drying"
+  ]
+ },
+ "nozzle": {
+  "hardened_required": false,
+  "src": [
+   "bs-preset"
+  ],
+  "note": "Unfilled nylon is not abrasive; Bambu's Generic PA preset does not ask for a hardened nozzle."
+ },
+ "ams": {
+  "status": "yes",
+  "units": [
+   "AMS 2 Pro",
+   "AMS HT"
+  ],
+  "note": "The AMS 2 Pro and AMS HT list PA as supported.",
+  "src": [
+   "ams-2-pro",
+   "ams-ht"
+  ]
+ },
+ "notes": [
+  {
+   "text": "Bambu recommends glue stick or liquid glue on the plate in general. It helps the print stick, makes removal easier and protects the plate.",
+   "src": [
+    "bambu-table"
+   ]
+  }
+ ],
+ "slicer": {
+  "inherits": {
+   "orcaslicer": "Generic PA @System"
+  },
+  "settings": {
+   "filament_type": "PA"
+  },
+  "src": [
+   "orca-preset",
+   "bs-preset"
+  ]
+ },
+ "src": [
+  "bambu-table"
+ ],
+ "sources": [
+  {
+   "id": "bambu-table",
+   "label": "official",
+   "url": "https://wiki.bambulab.com/en/general/filament-guide-material-table",
+   "title": "Bambu Lab Wiki: Filament guide - printer, nozzle, AMS, build plate, glue compatibility and required parameters",
+   "note": "Nozzle ranges are given as plus or minus 10 C. Covers nozzles, AMS and AMS lite, build plates and chamber advice.",
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "bambu-drying",
+   "label": "official",
+   "url": "https://wiki.bambulab.com/en/filament-acc/filament/dry-filament",
+   "title": "Bambu Lab Wiki: Filament Drying Recommendations",
+   "note": "We quote the convection oven column. Bambu says the table is based on Bambu Lab filaments, so other brands may differ.",
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "ams-2-pro",
+   "label": "official",
+   "url": "https://eu.store.bambulab.com/en/products/ams-2-pro",
+   "title": "Bambu Lab store: AMS 2 Pro specifications",
+   "note": "The spec table lists supported and not supported filaments.",
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "ams-ht",
+   "label": "official",
+   "url": "https://eu.store.bambulab.com/en/products/ams-ht",
+   "title": "Bambu Lab store: AMS HT specifications",
+   "note": "The spec table lists supported filaments and which ones must use the bypass outlet.",
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "bs-preset",
+   "label": "community",
+   "url": "https://github.com/bambulab/BambuStudio/blob/cf1945fdbcd4b12545b6c32d6d1bc220a032834e/resources/profiles/BBL/filament/Generic%20PA%20%40base.json",
+   "title": "Bambu Studio preset \"Generic PA @base\"",
+   "note": "Bambu Lab's own slicer preset, published in the Bambu Studio repository on GitHub (commit cf1945f). Marked Community only because GitHub is not on this project's list of official hosts. We use its numbers as facts and do not copy the file (AGPL-3.0). Values not set in this file come from the fdm_filament_* parent presets in the same folder.",
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "orca-preset",
+   "label": "community",
+   "url": "https://github.com/OrcaSlicer/OrcaSlicer/blob/8ce5eb7b12c202400c16200154f881222c053c0f/resources/profiles/OrcaFilamentLibrary/filament/Generic%20PA%20%40System.json",
+   "title": "OrcaSlicer preset \"Generic PA @System\"",
+   "note": "OrcaSlicer system preset at commit 8ce5eb7. We use the preset name and numbers only; we do not copy the file (AGPL-3.0).",
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "pa-dry-inferred",
+   "label": "inferred",
+   "note": "Bambu's drying table only lists filled nylon (PA6-CF/GF, PAHT-CF/GF): 75-85 C for 8-12 hours in an oven. We apply it to unfilled nylon."
+  }
+ ]
+}

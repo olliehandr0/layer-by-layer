@@ -1,0 +1,101 @@
+{
+ "$schema": "../schema/material.schema.json",
+ "id": "insignia-matte-pla",
+ "kind": "product",
+ "type": "PLA",
+ "brand": "insignia",
+ "name": "Matte PLA",
+ "diameter_mm": 1.75,
+ "summary": "Best Buy's house-brand matte PLA, with a flat, low-shine finish.",
+ "nozzle_temp": {
+  "min": 215,
+  "max": 220,
+  "recommended": 220,
+  "note": "Only the temperatures the maintainer has printed at; no maker data sheet found.",
+  "src": [
+   "maintainer-prints"
+  ]
+ },
+ "bed_temp": {
+  "min": 55,
+  "max": 55,
+  "recommended": 55,
+  "note": "Only the bed temperature the maintainer has used.",
+  "src": [
+   "maintainer-prints"
+  ]
+ },
+ "chamber": {
+  "enclosure": "open",
+  "note": "With the bed above 45 C, open the front door or lift off the top glass so the chamber does not soften the filament.",
+  "src": [
+   "bambu-table"
+  ]
+ },
+ "storage": {
+  "text": "Keep it sealed with fresh desiccant while printing and in storage. Dry it first if you are not sure it is dry.",
+  "src": [
+   "bambu-table",
+   "bambu-drying"
+  ]
+ },
+ "nozzle": {
+  "hardened_required": false,
+  "note": "Unfilled PLA is not abrasive.",
+  "src": [
+   "bambu-table"
+  ]
+ },
+ "notes": [
+  {
+   "text": "The maintainer printed this on a P2S at 215 C for the first layer and 220 C after, with a 55 C bed, using a preset based on \"Generic PLA @BBL P2S\".",
+   "src": [
+    "maintainer-prints"
+   ]
+  },
+  {
+   "text": "We could not read a maker data sheet for this filament, so the temperatures here are only the ones the maintainer has used. Check the label on your spool.",
+   "src": [
+    "maintainer-prints"
+   ]
+  }
+ ],
+ "slicer": {
+  "settings": {
+   "filament_type": "PLA",
+   "filament_vendor": "Insignia"
+  },
+  "src": [
+   "maintainer-prints"
+  ]
+ },
+ "src": [
+  "maintainer-prints"
+ ],
+ "sources": [
+  {
+   "id": "bambu-table",
+   "label": "official",
+   "url": "https://wiki.bambulab.com/en/general/filament-guide-material-table",
+   "title": "Bambu Lab Wiki: Filament guide - printer, nozzle, AMS, build plate, glue compatibility and required parameters",
+   "note": "Nozzle ranges are given as plus or minus 10 C. Covers nozzles, AMS and AMS lite, build plates and chamber advice.",
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "bambu-drying",
+   "label": "official",
+   "url": "https://wiki.bambulab.com/en/filament-acc/filament/dry-filament",
+   "title": "Bambu Lab Wiki: Filament Drying Recommendations",
+   "note": "We quote the convection oven column. Bambu says the table is based on Bambu Lab filaments, so other brands may differ.",
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "maintainer-prints",
+   "label": "community",
+   "url": "https://github.com/olliehandr0/layer-by-layer",
+   "title": "Maintainer's own prints on a P2S, 2026-11",
+   "note": "Printed by the project maintainer on a P2S in 2026-11: nozzle 215 C for the first layer and 220 C after, bed 55 C, using OrcaSlicer presets that inherit \"Generic PLA @BBL P2S\". No separate write-up yet; the link is the project repository.",
+   "checked": "2026-11-30"
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "$schema": "../../schema/printer.schema.json",
+ "id": "example-printer",
+ "name": "Example Maker Example Printer",
+ "short_name": "Example Printer",
+ "maker": "Example Maker",
+ "maker_short": "Example",
+ "status": "text-only",
+ "covers": [
+  "Example Printer"
+ ],
+ "maintainers": [
+  {
+   "github": "OWNER",
+   "note": "who looks after this printer folder; also add the folder to .github/CODEOWNERS"
+  }
+ ],
+ "content": {
+  "procedures": "content/procedures.json",
+  "families": "content/families.json",
+  "photos": "photos/",
+  "maintenance": {
+   "file": "content/maintenance.json",
+   "procedures": "content/procedures-maintenance.json"
+  },
+  "upgrades": {
+   "file": "content/upgrades.json",
+   "procedures": "content/procedures-upgrades.json"
+  },
+  "materials": {
+   "file": "content/materials.json"
+  }
+ },
+ "home": {
+  "eyebrow": "Example Printer",
+  "headline": "Find the fix for your Example Printer.",
+  "lede": "Type the error code from the screen or describe what you see. Every fix is a numbered list of steps, and every step says where it comes from.",
+  "search_placeholder": "Error code or \"describe the problem\"",
+  "search_examples": [],
+  "search_stopwords": [
+   "example"
+  ],
+  "common": [
+   "restart-and-recheck"
+  ],
+  "subsystems": [
+   {
+    "id": "general",
+    "title": "General",
+    "blurb": "Checks that apply to any fault."
+   }
+  ]
+ },
+ "codes": {
+  "format": {
+   "lengths": [],
+   "group": 4,
+   "strip_prefixes": [],
+   "kinds": {},
+   "example": ""
+  },
+  "index": "data/code-index.json"
+ },
+ "sources": {
+  "official_hosts": [
+   "example.com"
+  ],
+  "community_hosts": [],
+  "official_page_hosts": [
+   "example.com"
+  ],
+  "uppercase_words": [],
+  "forbidden_hosts": []
+ },
+ "disclaimer": "Example Maker and Example Printer are trademarks of their owners. They appear here only to name the product this guide covers. Example Maker has not made, endorsed, sponsored or approved this guide."
+}

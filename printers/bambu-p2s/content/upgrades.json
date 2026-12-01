@@ -1,0 +1,633 @@
+{
+ "$schema": "../../../schema/upgrades.schema.json",
+ "upgrades": [
+  {
+   "id": "hotend-other-size",
+   "title": "Fit a hotend with a different nozzle size",
+   "summary": "The P2S uses a quick-swap hotend. Bambu makes it with 0.2, 0.4, 0.6 and 0.8 mm nozzles, so you can swap to a finer nozzle for detail or a bigger one for speed and soft TPU. The swap takes a few minutes with the hotend cold.",
+   "category": "nozzle",
+   "place": "hotend",
+   "improves": [
+    "A 0.2 mm nozzle for fine detail and small text",
+    "A 0.6 or 0.8 mm nozzle for faster, stronger prints",
+    "A 0.6 or 0.8 mm nozzle lets you print TPU 85A, which Bambu does not list for the 0.4 mm nozzle"
+   ],
+   "compatibility": {
+    "text": "Use a hotend made for the P2S. Bambu's P2S FAQ says the P2S hotend also fits the H2D. Bambu says third-party hotends and A1 or A1 mini hotends are not supported and can cause errors.",
+    "firmware": "any",
+    "requires": ["Set the new nozzle type, material and diameter on the printer screen after the swap"],
+    "conflicts": ["Third-party hotends", "A1 and A1 mini hotends"],
+    "src": ["faq", "eddy-page", "nozzles"]
+   },
+   "difficulty": "easy",
+   "minutes": 15,
+   "reversible": {
+    "value": true,
+    "how": "Fit the old hotend again the same way, then set its size back on the screen.",
+    "src": ["hotend-guide"]
+   },
+   "warranty": {"status": "check-with-maker"},
+   "parts": [
+    {
+     "name": "Bambu Hotend for H2/P2S, in the nozzle size you want",
+     "origin": "official",
+     "url": "https://us.store.bambulab.com/products/bambu-hotend-h2-p2s",
+     "qty": 1,
+     "note": "Black cooling fins mean hardened steel; grey fins mean stainless steel."
+    }
+   ],
+   "procedure": "upgrade-hotend-swap",
+   "risks": [
+    {"text": "Bambu says to update the nozzle type, material and size on the screen by hand before you print. If you skip it, the printer keeps the old nozzle on record and prints with the wrong settings for it.", "src": ["hotend-guide", "nozzle-record"]},
+    {"text": "Abrasive filaments (carbon or glass filled, glow, marble, sparkle) need a hardened steel nozzle. Bambu advises against a 0.2 mm nozzle for them.", "src": ["material-table"]},
+    {"text": "Plastic residue can hold an old hotend in its socket. Bambu says to warm it slightly and ease it out with gloves on, not to lever it hard.", "src": ["hotend-guide"]},
+    {"text": "A third-party hotend can make the eddy sensor reading and flow calibration inaccurate.", "src": ["eddy-page", "pa-calibration"]}
+   ],
+   "safety": [
+    {"level": "hot", "text": "Swap the hotend only when the nozzle reads room temperature. Hold it by the ends of its heatsink."},
+    {"level": "power", "text": "Bambu's rule is to power off for maintenance. If you leave the printer on, keep the nozzle target at 0 °C and keep your fingers off the boards and wires."}
+   ],
+   "notes": [
+    {"text": "Bambu's P2S FAQ says the nozzle that comes fitted is hardened steel, so you do not need to buy a hardened 0.4 mm hotend just for carbon-filled filament.", "src": ["faq"]},
+    {"text": "The P2S silicone sock does not fit the H2D or A1 hotends. Keep your P2S sock when you swap hotends.", "src": ["faq"]}
+   ],
+   "src": ["nozzles", "hotend-guide", "tpu-guide"],
+   "sources": [
+    {"id": "hotend-guide", "label": "official", "url": "https://wiki.bambulab.com/en/p2s/maintenance/replace-hotend-and-silicone-sock", "title": "P2S: Replace the hotend and silicone sock"},
+    {"id": "nozzles", "label": "official", "url": "https://wiki.bambulab.com/en/filament-acc/acc/nozzles", "title": "Introduction to Bambu nozzles (sizes, fin colours)"},
+    {"id": "faq", "label": "official", "url": "https://wiki.bambulab.com/en/p2s/manual/p2s-faq", "title": "P2S FAQ (fitted nozzle, H2D hotends, sock)"},
+    {"id": "eddy-page", "label": "official", "url": "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_1800_0001_000B", "title": "P2S HMS 0300-1800-0001-000B (unsupported hotends)"},
+    {"id": "material-table", "label": "official", "url": "https://wiki.bambulab.com/en/general/filament-guide-material-table", "title": "Bambu filament guide material table (no 0.2 mm nozzle for filled filaments)"},
+    {"id": "nozzle-record", "label": "inferred", "note": "Our reasoning: the printer only knows the nozzle you set on the screen, so a stale record means settings meant for the old nozzle."},
+    {"id": "tpu-guide", "label": "official", "url": "https://wiki.bambulab.com/en/filament-acc/filament/tpu-85a-90a-printing-guide-for-p-series", "title": "TPU printing guide for P1 series / P2S (nozzle sizes for TPU 85A)"},
+    {"id": "pa-calibration", "label": "official", "url": "https://wiki.bambulab.com/en/software/bambu-studio/calibration_pa", "title": "Bambu Studio flow dynamics calibration (third-party hotends)"}
+   ]
+  },
+  {
+   "id": "high-flow-hotend",
+   "title": "Fit a High Flow hotend",
+   "summary": "Bambu sells an optional High Flow hotend for the P2S. It melts plastic faster, so you can raise the maximum volumetric speed and print big parts sooner. It swaps in like any other P2S hotend.",
+   "category": "hotend",
+   "place": "hotend",
+   "improves": [
+    "Higher maximum volumetric speed: Bambu's PLA Basic default is 25 mm³/s on a standard hotend and 35 mm³/s on a High Flow one",
+    "Shorter print times on large, fast prints"
+   ],
+   "compatibility": {
+    "text": "Bambu's P2S firmware history lists support for the optional High Flow hotend. That release also needs Bambu Studio 2.3.0.70 or later and Bambu Handy 3.8.0 or later.",
+    "firmware": "A P2S release that lists High Flow hotend support (see the firmware release history)",
+    "requires": ["Bambu Studio 2.3.0.70 or later", "Bambu Handy 3.8.0 or later", "Set the nozzle type to High Flow on the printer screen after the swap"],
+    "conflicts": ["Bambu's P1/P2S TPU guide does not recommend regular High Flow nozzles for TPU"],
+    "src": ["fw-history", "tpu-guide"]
+   },
+   "difficulty": "easy",
+   "minutes": 15,
+   "reversible": {
+    "value": true,
+    "how": "Fit the standard hotend again and set the nozzle type back on the screen.",
+    "src": ["hotend-guide"]
+   },
+   "warranty": {"status": "check-with-maker"},
+   "parts": [
+    {
+     "name": "Bambu High Flow Hotend for H2/P2S",
+     "origin": "official",
+     "url": "https://us.store.bambulab.com/products/bambu-high-flow-hotend-h2-p2s",
+     "qty": 1
+    }
+   ],
+   "procedure": "upgrade-hotend-swap",
+   "risks": [
+    {"text": "Slicer profiles must match the hotend. Don't mix PETG Basic and PETG HF settings, and lower the speed for third-party filament, or the extruder can overload.", "src": ["overload"]},
+    {"text": "Not for soft TPU: Bambu's TPU guide does not recommend regular High Flow nozzles for TPU.", "src": ["tpu-guide"]}
+   ],
+   "safety": [
+    {"level": "hot", "text": "Swap the hotend only when the nozzle reads room temperature."},
+    {"level": "power", "text": "Power off for the swap, or keep the nozzle target at 0 °C and your fingers off the boards and wires."}
+   ],
+   "notes": [
+    {"text": "A later P2S firmware entry also lists an E3D High-Flow Integrated Hotend, which needs Bambu Studio 2.8.3.66 or later. We have not covered it here.", "src": ["fw-history"]}
+   ],
+   "src": ["fw-history", "overload"],
+   "sources": [
+    {"id": "fw-history", "label": "official", "url": "https://wiki.bambulab.com/en/p2s/manual/p2s-firmware-release-history", "title": "P2S firmware release history (High Flow hotend support)", "note": "Read through a search excerpt; the page itself would not load for our reader. Re-check the version numbers before relying on them."},
+    {"id": "overload", "label": "official", "url": "https://wiki.bambulab.com/en/p2s/extruder-motor-overload", "title": "P2S extruder motor overload (volumetric speed per hotend)"},
+    {"id": "tpu-guide", "label": "official", "url": "https://wiki.bambulab.com/en/filament-acc/filament/tpu-85a-90a-printing-guide-for-p-series", "title": "TPU printing guide for P1 series / P2S"},
+    {"id": "hotend-guide", "label": "official", "url": "https://wiki.bambulab.com/en/p2s/maintenance/replace-hotend-and-silicone-sock", "title": "P2S: Replace the hotend and silicone sock"}
+   ]
+  },
+  {
+   "id": "build-plate-extra",
+   "title": "Add a second build plate type",
+   "summary": "The P2S comes with a Textured PEI plate. A second plate, such as Smooth PEI, a low-temperature Cool Plate SuperTack or an Engineering Plate, gives you glossy bottoms or better grip for tricky filaments. Plates lift on and off the magnetic bed in seconds.",
+   "category": "plate",
+   "place": "bed-plate",
+   "improves": [
+    "A smooth, glossy underside with a Smooth PEI plate",
+    "Better hold for low-temperature printing with a Cool Plate SuperTack",
+    "Less warping with ABS, ASA or PA on the Engineering Plate"
+   ],
+   "compatibility": {
+    "text": "The P2S takes 256 × 256 mm Bambu plates. Second-generation plates carry a marker the P2S camera reads. First-generation plates for the X1, P1 and A1 fit and print, but the camera can't tell which plate they are. Bambu lists the Cool Plate SuperTack as P2S compatible.",
+    "firmware": "any",
+    "requires": ["Pick the matching plate type in the slicer"],
+    "src": ["plates", "intro", "supertack"]
+   },
+   "difficulty": "easy",
+   "minutes": 5,
+   "reversible": {
+    "value": true,
+    "how": "Lift the plate off and put the Textured PEI plate back.",
+    "src": ["intro"]
+   },
+   "warranty": {"status": "check-with-maker"},
+   "parts": [
+    {"name": "Second-generation 256 mm Bambu build plate (Smooth PEI, Cool Plate SuperTack or Engineering)", "origin": "official", "qty": 1}
+   ],
+   "procedure": "upgrade-plate-swap",
+   "risks": [
+    {"text": "The plate type sets the bed temperature. If the slicer's plate type doesn't match the plate on the bed, the print can pause or warp.", "src": ["warping", "detection"]},
+    {"text": "Grit under a hot plate can permanently damage the magnetic sheet on the bed. Wipe both before you fit a plate.", "src": ["intro"]},
+    {"text": "With a first-generation or third-party plate the camera can't identify it. You tap Ignore on the message or turn off Build Plate Detection, and then nothing catches a mismatch.", "src": ["plates", "faq", "plate-not-detected"]}
+   ],
+   "safety": [
+    {"level": "hot", "text": "The bed reaches up to 110 °C. Let the bed and plate cool before you swap plates."}
+   ],
+   "notes": [
+    {"text": "For engineering filaments Bambu suggests the Smooth PEI plate with glue.", "src": ["layer-shifts"]},
+    {"text": "Bambu suggests the Engineering plate to reduce warping with ABS, ASA or PA.", "src": ["power-loss"]}
+   ],
+   "src": ["intro", "plates", "supertack", "power-loss"],
+   "sources": [
+    {"id": "intro", "label": "official", "url": "https://wiki.bambulab.com/en/p2s/manual/p2s-intro", "title": "P2S introduction (plate fitted from the factory, other plates it supports, debris warning)", "note": "The statement that the P2S also supports smooth PEI and low-temperature plates was read through a search excerpt; the page would not load for our reader."},
+    {"id": "plates", "label": "official", "url": "https://wiki.bambulab.com/en/filament-acc/acc/plates", "title": "Bambu build plates (generations and markers)"},
+    {"id": "supertack", "label": "official", "url": "https://wiki.bambulab.com/en/filament-acc/acc/bambu-cool-plate-supertack", "title": "Bambu Cool Plate SuperTack", "note": "Read through a search excerpt: lists the P2S as compatible, and says the original version works but is not recognised."},
+    {"id": "detection", "label": "official", "url": "https://wiki.bambulab.com/en/p2s/manual/intelligent-detection", "title": "P2S visual detection (plate mismatch check)"},
+    {"id": "warping", "label": "official", "url": "https://wiki.bambulab.com/en/x2d/troubleshooting/preventing-warping-p2s-x2d", "title": "Preventing warping on P2S/X2D (match the plate type)"},
+    {"id": "faq", "label": "official", "url": "https://wiki.bambulab.com/en/p2s/manual/p2s-faq", "title": "P2S FAQ (older plates: Ignore or turn off detection)"},
+    {"id": "plate-not-detected", "label": "official", "url": "https://wiki.bambulab.com/en/p2s/troubleshooting/build-plate-not-detected", "title": "P2S build plate not detected (third-party plates)"},
+    {"id": "layer-shifts", "label": "official", "url": "https://wiki.bambulab.com/en/knowledge-sharing/layer-shifts", "title": "Layer shifts (plate choice for engineering filaments)"},
+    {"id": "power-loss", "label": "official", "url": "https://wiki.bambulab.com/en/knowledge-sharing/power-loss-recovery", "title": "Power loss recovery (Engineering plate for ABS, ASA, PA)"}
+   ]
+  },
+  {
+   "id": "filament-buffer-add",
+   "title": "Add the filament buffer to a standalone P2S",
+   "summary": "The P2S Combo has a filament buffer on its back. The standalone P2S doesn't, and the buffer is where the AMS and the 6-pin accessories plug in. Fitting one takes two screws and one cable.",
+   "category": "ams-spool",
+   "place": "buffer",
+   "improves": [
+    "Gives the printer its 6-pin sockets for an AMS, the E1 purifier, the exhaust fan kit or the time-lapse kit",
+    "Lets the AMS feed through the buffer, and gives an external spool fed through it tangle detection"
+   ],
+   "compatibility": {
+    "text": "Bambu's buffer guide covers adding a buffer to a standalone P2S. The standalone printer has no 6-pin socket of its own, so the accessories plug into the buffer.",
+    "firmware": "any",
+    "requires": ["H2.0 hex key"],
+    "src": ["buffer-guide", "e1-install", "faq"]
+   },
+   "difficulty": "easy",
+   "minutes": 20,
+   "reversible": {
+    "value": true,
+    "how": "Unplug the cable, undo the two screws and lift the buffer out. Refit the silicone plug if you kept it.",
+    "src": ["buffer-guide"]
+   },
+   "warranty": {"status": "check-with-maker"},
+   "parts": [
+    {"name": "P2S filament buffer", "origin": "official", "qty": 1}
+   ],
+   "procedure": "upgrade-filament-buffer-fit",
+   "risks": [
+    {"text": "The buffer has two 6-pin sockets but runs only one AMS chain. Use the second socket for accessories, not for a second AMS chain.", "src": ["faq", "multi-ams"]},
+    {"text": "The connector has a lock that only fits one way. Forcing it can damage the pins.", "src": ["buffer-guide"]}
+   ],
+   "safety": [
+    {"level": "power", "text": "Switch off and unplug the printer before you fit the buffer."}
+   ],
+   "src": ["buffer-guide", "faq", "tangle"],
+   "sources": [
+    {"id": "buffer-guide", "label": "official", "url": "https://wiki.bambulab.com/en/p2s/maintenance/replace-filament-buffer", "title": "Replace the P2S filament buffer (includes adding one to a standalone P2S)"},
+    {"id": "faq", "label": "official", "url": "https://wiki.bambulab.com/en/p2s/manual/p2s-faq", "title": "P2S FAQ (buffer on the Combo, two 6-pin ports)"},
+    {"id": "e1-install", "label": "official", "url": "https://wiki.bambulab.com/en/e1/manual/unboxing-installation-guide", "title": "E1 installation guide (standalone P2S needs a buffer)"},
+    {"id": "multi-ams", "label": "official", "url": "https://wiki.bambulab.com/en/ams/manual/multi-model-AMS-compatibility-guide", "title": "Connection guide for multiple AMS units (P2S section)"},
+    {"id": "tangle", "label": "official", "url": "https://wiki.bambulab.com/en/p2s/manual/air-printing-and-filament-tangle-detection", "title": "P2S air printing and tangle detection (needs the buffer route)"}
+   ]
+  },
+  {
+   "id": "ams-2-pro-add",
+   "title": "Add an AMS 2 Pro",
+   "summary": "The AMS 2 Pro holds four spools, swaps colours and materials during a print, and dries filament. Standalone P2S owners can add one, and Combo owners can chain more: the P2S takes up to four AMS 2 Pro plus four AMS HT units.",
+   "category": "ams-spool",
+   "place": "ams",
+   "improves": [
+    "Up to four colours or materials per AMS 2 Pro in one print",
+    "Filament drying up to 65 °C inside the unit",
+    "More spools ready to print, up to 20 slots in total"
+   ],
+   "compatibility": {
+    "text": "The P2S takes up to 4 AMS 2 Pro and 4 AMS HT units (8 units, 20 slots). A first-generation AMS also works through the P2S buffer. The X1/P1 AMS Hub does not work with the P2S.",
+    "firmware": "Install any AMS firmware update the printer offers after connecting",
+    "requires": ["A filament buffer on the back of the printer (fitted on the Combo)", "The newer 6-pin cable that comes with the AMS 2 Pro", "A 4-in-1 PTFE adapter once you have three or more units"],
+    "conflicts": ["The X1/P1 AMS Hub", "Running a second AMS chain from the buffer's spare 6-pin socket"],
+    "src": ["faq", "multi-ams", "ams2-connect"]
+   },
+   "difficulty": "easy",
+   "minutes": 30,
+   "reversible": {
+    "value": true,
+    "how": "Switch off, unplug the 6-pin cable and pull the PTFE tube out of the buffer, then lift the AMS away.",
+    "src": ["packing"]
+   },
+   "warranty": {"status": "check-with-maker"},
+   "parts": [
+    {"name": "AMS 2 Pro (comes with its 6-pin cable)", "origin": "official", "qty": 1},
+    {"name": "AMS 2 Pro power adapter, 24 V 4 A (optional, see the adapter upgrade)", "origin": "official"},
+    {"name": "4-in-1 PTFE adapter (only for three or more AMS units)", "origin": "official"}
+   ],
+   "procedure": "upgrade-ams-connect",
+   "risks": [
+    {"text": "The older first-generation AMS cable (1.1 mm step on the plug) or a third-party cable can cause communication faults.", "src": ["ams-comm"]},
+    {"text": "On printer power alone, a drying AMS 2 Pro stops the P2S from heating, moving or loading until drying ends.", "src": ["drying"]},
+    {"text": "A non-genuine AMS can't pass the printer's certification check.", "src": ["cert-page"]}
+   ],
+   "safety": [
+    {"level": "power", "text": "Switch the printer off before you plug in or unplug any 6-pin cable."},
+    {"level": "sharp", "text": "If you cut PTFE tube, cut with a sharp blade moving away from your fingers."}
+   ],
+   "notes": [
+    {"text": "The AMS 2 Pro reaches 65 °C only when the room is at least 25 °C. For filament that needs more heat, Bambu points to the AMS HT.", "src": ["drying"]}
+   ],
+   "src": ["faq", "ams2-connect", "drying"],
+   "sources": [
+    {"id": "faq", "label": "official", "url": "https://wiki.bambulab.com/en/p2s/manual/p2s-faq", "title": "P2S FAQ (maximum AMS units, first-generation AMS, AMS Hub)"},
+    {"id": "multi-ams", "label": "official", "url": "https://wiki.bambulab.com/en/ams/manual/multi-model-AMS-compatibility-guide", "title": "Connection guide for multiple AMS units (P2S section)"},
+    {"id": "ams2-connect", "label": "official", "url": "https://wiki.bambulab.com/en/ams-2-pro/manual/intro-and-connection-guide", "title": "AMS 2 Pro part introduction and connection guide"},
+    {"id": "ams-comm", "label": "official", "url": "https://wiki.bambulab.com/en/ams-2-pro/troubleshooting/ams-2-pro-communication-anomalies", "title": "AMS 2 Pro is not detected (cable versions)"},
+    {"id": "drying", "label": "official", "url": "https://wiki.bambulab.com/en/ams-2-pro/manual/drying-function", "title": "Filament drying guide for AMS 2 Pro and AMS HT"},
+    {"id": "cert-page", "label": "official", "url": "https://wiki.bambulab.com/en/h2d/troubleshooting/hmscode/0580_0500_0001_0017", "title": "HMS 0580-0500-0001-0017 AMS certification (H2D section)"},
+    {"id": "packing", "label": "official", "url": "https://wiki.bambulab.com/en/p2s/manual/packing-p2s", "title": "P2S packing guide (taking the AMS off)"}
+   ]
+  },
+  {
+   "id": "ams-ht-add",
+   "title": "Add an AMS HT for single-spool drying and hard filaments",
+   "summary": "The AMS HT holds one spool and dries it hotter than the AMS 2 Pro, up to 85 °C. It runs from its own mains cord. It joins the same AMS chain on the back of the P2S.",
+   "category": "ams-spool",
+   "place": "ams-ht",
+   "improves": [
+    "Drying up to 85 °C for filament that needs more than the AMS 2 Pro's 65 °C",
+    "One more spool slot in the AMS chain"
+   ],
+   "compatibility": {
+    "text": "The P2S takes up to 4 AMS HT units alongside up to 4 AMS 2 Pro units. The AMS HT needs the newer 6-pin cable it comes with, not a first-generation AMS cable.",
+    "firmware": "Install any AMS firmware update the printer offers after connecting",
+    "requires": ["A filament buffer on the back of the printer (fitted on the Combo)", "A mains socket for the AMS HT power cord"],
+    "src": ["faq", "ams-faq"]
+   },
+   "difficulty": "easy",
+   "minutes": 30,
+   "reversible": {
+    "value": true,
+    "how": "Unplug its mains cord, switch the printer off, unplug the 6-pin cable and press the release button to pull its tube out.",
+    "src": ["ht-disassembly"]
+   },
+   "warranty": {"status": "check-with-maker"},
+   "parts": [
+    {"name": "AMS HT (comes with its 6-pin cable and power cord)", "origin": "official", "qty": 1}
+   ],
+   "procedure": "upgrade-ams-connect",
+   "risks": [
+    {"text": "The AMS HT can't dry on printer power. Drying needs its own mains cord plugged in, the 6-pin cable connected and the printer switched on.", "src": ["drying", "ams-faq"]},
+    {"text": "Bambu says to unplug the AMS HT power cord at once if it warns of thermal runaway or abnormal heating.", "src": ["ht-runaway"]}
+   ],
+   "safety": [
+    {"level": "power", "text": "Unplug the AMS HT mains cord and switch the printer off before you connect or disconnect any cable."},
+    {"level": "hot", "text": "The drying chamber can reach 85 °C. Let it cool before you reach inside."}
+   ],
+   "src": ["drying", "faq"],
+   "sources": [
+    {"id": "faq", "label": "official", "url": "https://wiki.bambulab.com/en/p2s/manual/p2s-faq", "title": "P2S FAQ (AMS limits)"},
+    {"id": "ams-faq", "label": "official", "url": "https://wiki.bambulab.com/en/ams/manual/ams-2-pro-ams-ht-faq", "title": "AMS 2 Pro and AMS HT FAQ (cable, drying needs)"},
+    {"id": "drying", "label": "official", "url": "https://wiki.bambulab.com/en/ams-2-pro/manual/drying-function", "title": "Filament drying guide for AMS 2 Pro and AMS HT"},
+    {"id": "ht-disassembly", "label": "official", "url": "https://wiki.bambulab.com/en/ams-ht/maintenance/disassembly-and-assembly", "title": "AMS HT disassembly (power off, release the outlet tube)"},
+    {"id": "ht-runaway", "label": "official", "url": "https://wiki.bambulab.com/en/h2d/troubleshooting/hmscode/0700_9600_0001_0001", "title": "AMS HT thermal runaway message (H2D section)"}
+   ]
+  },
+  {
+   "id": "ams-power-adapter",
+   "title": "Give the AMS 2 Pro its own power adapter",
+   "summary": "On printer power alone, the P2S can dry one AMS 2 Pro but can't print while it does. Bambu's 24 V 4 A adapter powers the AMS from the wall, so the printer can print while the AMS dries.",
+   "category": "electronics",
+   "place": "ams-power",
+   "improves": [
+    "Print while the AMS 2 Pro dries",
+    "Dry more than one AMS 2 Pro at the same time (one adapter each)"
+   ],
+   "compatibility": {
+    "text": "Bambu's official adapter plugs into the power socket on the back of the AMS 2 Pro and takes AC 100–240 V. The AMS HT doesn't use it: it has its own mains cord.",
+    "firmware": "any",
+    "src": ["ams-faq", "drying"]
+   },
+   "difficulty": "easy",
+   "minutes": 5,
+   "reversible": {
+    "value": true,
+    "how": "Unplug the adapter from the wall, then from the AMS.",
+    "src": ["ams-faq"]
+   },
+   "warranty": {
+    "status": "check-with-maker",
+    "text": "Bambu warns that third-party adapters may damage the AMS and affect the warranty, so use the official one.",
+    "src": ["adapter-guide"]
+   },
+   "parts": [
+    {"name": "AMS 2 Pro power adapter (24 V, 4 A)", "origin": "official", "qty": 1}
+   ],
+   "risks": [
+    {"text": "Bambu warns that a third-party adapter may damage the AMS.", "src": ["adapter-guide"]},
+    {"text": "If the printer warns that the adapter voltage is too high, stop using that adapter.", "src": ["adapter-guide"]}
+   ],
+   "safety": [
+    {"level": "power", "text": "Use only Bambu's adapter and plug it straight into a wall socket."}
+   ],
+   "notes": [
+    {"text": "On the drying page, the power icon at the lower right turns green when the adapter is detected. Grey means no adapter.", "src": ["icon-page"]}
+   ],
+   "src": ["drying", "ams-faq"],
+   "sources": [
+    {"id": "drying", "label": "official", "url": "https://wiki.bambulab.com/en/ams-2-pro/manual/drying-function", "title": "Filament drying guide for AMS 2 Pro and AMS HT (P2S power rules)"},
+    {"id": "ams-faq", "label": "official", "url": "https://wiki.bambulab.com/en/ams/manual/ams-2-pro-ams-ht-faq", "title": "AMS 2 Pro and AMS HT FAQ (printing while drying on a P2S)"},
+    {"id": "adapter-guide", "label": "official", "url": "https://wiki.bambulab.com/en/ams-2-pro/maintenance/replace-switching-adapter", "title": "AMS 2 Pro switching adapter"},
+    {"id": "icon-page", "label": "official", "url": "https://wiki.bambulab.com/en/h2c/troubleshooting/hmscode/0700_9200_0002_0003", "title": "HMS 0700-9200-0002-0003 (drying power icon)"}
+   ]
+  },
+  {
+   "id": "exhaust-fan-kit",
+   "title": "Fit the External Exhaust Fan Kit",
+   "summary": "A stock P2S has no exhaust fan. Bambu's External Exhaust Fan Kit adds one on the back panel. It pulls warm air and fumes out of the chamber, and you can add a duct to take them outside.",
+   "category": "enclosure-cooling",
+   "place": "exhaust-fan",
+   "improves": [
+    "Pushes fumes out of the chamber, and can keep purifying after a print ends",
+    "Extra chamber cooling when printing PLA, PETG, TPU or PVA"
+   ],
+   "compatibility": {
+    "text": "Made for the P2S. It needs printer firmware 01.01.01.00 or later, Bambu Studio 2.4.1.80 or later and Bambu Handy 3.11.0 or later. The fan mounts on a dedicated rear panel or on a printed adapter on the original panel, and its 300 mm cable plugs into the filament buffer.",
+    "firmware": "01.01.01.00 or later",
+    "requires": ["A filament buffer (fitted on the Combo)", "Bambu Studio 2.4.1.80 or later", "Bambu Handy 3.11.0 or later"],
+    "src": ["exhaust-kit"]
+   },
+   "difficulty": "moderate",
+   "minutes": 60,
+   "reversible": {
+    "value": true,
+    "how": "Unplug the fan's cable from the buffer and slide the fan off its mount.",
+    "src": ["exhaust-kit"]
+   },
+   "warranty": {"status": "check-with-maker"},
+   "parts": [
+    {"name": "External Exhaust Fan Kit for P2S", "origin": "official", "qty": 1},
+    {"name": "Printed fan housing and adapter parts, as listed in Bambu's guide", "origin": "printed", "note": "Bambu recommends a heat-resistant material such as PETG, ABS or PC."},
+    {"name": "Exhaust duct and clamps (optional)", "origin": "generic"}
+   ],
+   "risks": [
+    {"text": "Fit the fan with its label facing out of the printer. Bambu says not to fit it the other way round.", "src": ["exhaust-kit"]},
+    {"text": "Printed parts in PLA may soften near a warm printer and let the fan rub. Use the materials Bambu recommends.", "src": ["exhaust-kit", "our-reasoning"]},
+    {"text": "The 300 mm cable is short. Don't stretch it tight or pull it out at an angle.", "src": ["exhaust-kit", "our-reasoning"]}
+   ],
+   "safety": [
+    {"level": "power", "text": "Switch off and unplug the printer before you fit the fan or plug in its cable. A fan with power can start without warning."},
+    {"level": "sharp", "text": "Fan blades can have sharp edges. Keep fingers clear of them."}
+   ],
+   "notes": [
+    {"text": "With PLA, PETG, TPU or PVA the fan starts by itself at about 30% and speeds up as the chamber warms. With ABS or PA it stays off unless you switch it on by hand.", "src": ["exhaust-kit"]},
+    {"text": "Bambu asks for at least 10 cm of space behind the printer so the purge chute works. Route any duct so it doesn't cover or block the chute.", "src": ["faq", "our-reasoning"]}
+   ],
+   "src": ["exhaust-kit", "airflow"],
+   "sources": [
+    {"id": "exhaust-kit", "label": "official", "url": "https://wiki.bambulab.com/en/p2s/manual/external-exhaust-fan-kit", "title": "P2S External Exhaust Fan Kit"},
+    {"id": "airflow", "label": "official", "url": "https://wiki.bambulab.com/en/p2s/manual/cooling-fan-system", "title": "P2S adaptive airflow system (no stock exhaust fan)"},
+    {"id": "faq", "label": "official", "url": "https://wiki.bambulab.com/en/p2s/manual/p2s-faq", "title": "P2S FAQ (space behind the printer, purge chute)"},
+    {"id": "our-reasoning", "label": "inferred", "note": "Our reasoning from Bambu's material advice, the short cable length and the rear clearance Bambu asks for (a duct over the purge chute would block it); not stated by Bambu as a risk."}
+   ]
+  },
+  {
+   "id": "e1-air-purifier",
+   "title": "Connect the E1 air purifier",
+   "summary": "The E1 is Bambu's separate air purifier. A hose takes chamber air to it, and its filters clean it. The P2S controls it through a 6-pin cable, so it can run during and after each print.",
+   "category": "enclosure-cooling",
+   "place": "e1",
+   "improves": [
+    "Filters particles and fumes from the chamber air",
+    "Runs automatically per filament, then switches off 5 minutes after a print by default"
+   ],
+   "compatibility": {
+    "text": "Bambu says the P2S needs firmware 01.03.00.00 or later and the E1 needs firmware 00.00.20.07 or later, or pairing can fail. The 6-pin cable goes into the buffer's spare socket, or into a spare socket on a connected AMS (not an AMS lite).",
+    "firmware": "01.03.00.00 or later",
+    "requires": ["A filament buffer (fitted on the Combo)", "E1 firmware 00.00.20.07 or later", "5 cm of clear space in front of the E1 and 20 cm behind it"],
+    "conflicts": ["Connecting it to an AMS lite"],
+    "src": ["e1-faq", "e1-install"]
+   },
+   "difficulty": "moderate",
+   "minutes": 30,
+   "reversible": {
+    "value": true,
+    "how": "Switch the E1 off, unplug its power cord, then unplug the 6-pin cable and take the hose off.",
+    "src": ["e1-filter"]
+   },
+   "warranty": {"status": "check-with-maker"},
+   "parts": [
+    {"name": "Bambu E1 air purifier with its hose and 6-pin cable", "origin": "official", "qty": 1},
+    {"name": "E1 filter: Standard for PLA, PETG and TPU, or Enhanced for ABS, ASA, PC and PA", "origin": "official", "qty": 1}
+   ],
+   "procedure": "upgrade-e1-connect",
+   "risks": [
+    {"text": "A tight kink in the hose or too little space around the E1 blocks the airflow.", "src": ["e1-install"]},
+    {"text": "Filters wear out. Bambu suggests a new one about once a month with heavy use, and never more than three months apart.", "src": ["e1-filter"]}
+   ],
+   "safety": [
+    {"level": "power", "text": "Switch the printer off, and switch off and unplug the E1, before you plug in the 6-pin cable."},
+    {"level": "care", "text": "Keep the room ventilated for ABS, ASA, PC and PA even with the Enhanced filter."}
+   ],
+   "src": ["e1-install", "e1-faq"],
+   "sources": [
+    {"id": "e1-install", "label": "official", "url": "https://wiki.bambulab.com/en/e1/manual/unboxing-installation-guide", "title": "E1 air purifier unboxing and installation guide"},
+    {"id": "e1-faq", "label": "official", "url": "https://wiki.bambulab.com/en/e1/manual/faq", "title": "E1 FAQ (firmware, filters, auto power-off)"},
+    {"id": "e1-filter", "label": "official", "url": "https://wiki.bambulab.com/en/e1/maintenance/replace-purifier-air-filter", "title": "E1 air filter replacement guide"}
+   ]
+  },
+  {
+   "id": "time-lapse-kit",
+   "title": "Add the time-lapse kit for phone or camera time-lapses",
+   "summary": "The time-lapse kit is a small shutter trigger from Bambu's MakerWorld CyberBrick range. It plugs into the printer and tells your phone or camera when to take each frame, so you get a smooth time-lapse from your own camera.",
+   "category": "camera-lighting",
+   "place": "camera",
+   "improves": [
+    "Time-lapses from your own phone or camera, triggered by the printer"
+   ],
+   "compatibility": {
+    "text": "On a P2S the kit plugs into the filament buffer's spare 6-pin socket.",
+    "firmware": "any",
+    "requires": ["A filament buffer (fitted on the Combo)", "A phone or camera that can pair with the kit"],
+    "src": ["tl-guide", "multi-ams"]
+   },
+   "difficulty": "easy",
+   "minutes": 15,
+   "reversible": {
+    "value": true,
+    "how": "Switch the printer off and unplug the kit from the buffer.",
+    "src": ["tl-guide"]
+   },
+   "warranty": {"status": "check-with-maker"},
+   "parts": [
+    {"name": "Time-lapse photography kit (CyberBrick)", "origin": "official", "qty": 1}
+   ],
+   "risks": [
+    {"text": "Pairing needs the phone or camera within about 50 cm of the kit. Hold the kit's button for 1 second to start pairing.", "src": ["tl-guide"]},
+    {"text": "Time-lapse frames come from time-lapse moves in the sliced file. Some ready-made models have none, so check the time-lapse setting when you slice.", "src": ["tl-h2"]}
+   ],
+   "safety": [
+    {"level": "power", "text": "Switch the printer off before you plug the kit into the 6-pin socket."}
+   ],
+   "src": ["tl-guide"],
+   "sources": [
+    {"id": "tl-guide", "label": "official", "url": "https://wiki.bambulab.com/en/makerworld/cyberbrick/example-projects/time-lapse", "title": "Time-lapse photography kit user guide"},
+    {"id": "multi-ams", "label": "official", "url": "https://wiki.bambulab.com/en/ams/manual/multi-model-AMS-compatibility-guide", "title": "Connection guide for multiple AMS units (buffer's spare port for the time-lapse kit)"},
+    {"id": "tl-h2", "label": "official", "url": "https://wiki.bambulab.com/en/h2/manual/time-lapse-function", "title": "Time-lapse function (H2 page; external accessory section)", "note": "This page is written for the H2 series. Applying it to the P2S is our reading."}
+   ]
+  },
+  {
+   "id": "tpu-direct-spool-route",
+   "title": "Move the spool holder to feed TPU straight in",
+   "summary": "The rear spool holder fits in three places. For filament the AMS can't handle, such as soft TPU, Bambu suggests the right-hand spot. It feeds the toolhead directly and skips the buffer.",
+   "category": "quality-of-life",
+   "place": "external-spool",
+   "improves": [
+    "A short, direct path for soft or AMS-incompatible filament such as TPU"
+   ],
+   "compatibility": {
+    "text": "Uses the P2S's own spool holder and mounting points. The right-hand spot needs about 180 mm of tube to the orange bracket.",
+    "firmware": "any",
+    "requires": ["H2.0 hex key", "PTFE tube cut to length"],
+    "src": ["first-print", "spool-guide"]
+   },
+   "difficulty": "easy",
+   "minutes": 15,
+   "reversible": {
+    "value": true,
+    "how": "Move the holder back to a left-hand spot and fit the longer tube into the buffer again.",
+    "src": ["spool-guide"]
+   },
+   "warranty": {"status": "check-with-maker"},
+   "parts": [
+    {"name": "The printer's own spool holder", "origin": "official"},
+    {"name": "PTFE tube, about 180 mm", "origin": "generic"}
+   ],
+   "procedure": "spool-holder-reposition-replace",
+   "risks": [
+    {"text": "This route skips the buffer, so the buffer's tangle detection doesn't cover this spool.", "src": ["first-print", "tangle"]}
+   ],
+   "safety": [
+    {"level": "power", "text": "Bambu says to power off and unplug the printer before you move the holder."},
+    {"level": "sharp", "text": "Cut tube with a sharp blade, away from your fingers."}
+   ],
+   "notes": [
+    {"text": "A broken holder can be reprinted: Bambu publishes the spool holder model on its spool holder page.", "src": ["spool-guide"]}
+   ],
+   "src": ["first-print", "spool-guide"],
+   "sources": [
+    {"id": "first-print", "label": "official", "url": "https://wiki.bambulab.com/en/p2s/manual/first-print", "title": "P2S first print (spool holder positions and tube lengths)"},
+    {"id": "spool-guide", "label": "official", "url": "https://wiki.bambulab.com/en/p2s/maintenance/replace-spool-holder", "title": "Replace the P2S spool holder"},
+    {"id": "tangle", "label": "official", "url": "https://wiki.bambulab.com/en/p2s/manual/air-printing-and-filament-tangle-detection", "title": "P2S air printing and tangle detection"}
+   ]
+  },
+  {
+   "id": "ams-riser-printed",
+   "title": "Print an AMS riser for the top of the printer",
+   "summary": "A printed riser is a frame that sits on the P2S top lid and lifts the AMS above it, to keep the AMS and its tube off the glass lid. Several owner designs are shared on model sites. We don't link a specific one yet, because we haven't been able to read and check any of their pages.",
+   "category": "ams-spool",
+   "place": "ams",
+   "improves": [
+    "Lifts the AMS clear of the glass top lid",
+    "Can leave room for the PTFE tube under the AMS"
+   ],
+   "compatibility": {
+    "text": "Pick a design that names the P2S. Risers made for the P1 or X1 series may not match the P2S lid. We have not test-fitted any riser.",
+    "requires": ["A printer and filament for a large print"],
+    "src": ["our-reasoning"]
+   },
+   "difficulty": "easy",
+   "minutes": 30,
+   "reversible": {
+    "value": true,
+    "how": "Lift the AMS off, remove the riser and set the AMS back on the lid.",
+    "src": ["our-reasoning"]
+   },
+   "warranty": {"status": "check-with-maker"},
+   "parts": [
+    {
+     "name": "A printed AMS riser made for the P2S",
+     "origin": "printed",
+     "note": "Check the licence and the printer version on the model page before you print or share it. We don't host any files."
+    }
+   ],
+   "risks": [
+    {"text": "The riser lifts the AMS higher, so the tube from the AMS to the buffer has further to go. Check it reaches without a sharp bend.", "src": ["our-reasoning"]},
+    {"text": "The AMS rests on top of the printer. Some maintenance needs the top lid off, so you lift the riser off with it.", "src": ["belt-tension", "our-reasoning"]}
+   ],
+   "safety": [
+    {"level": "care", "text": "A full AMS is heavy. Lift it with both hands, and make sure the riser sits flat before you put the AMS back."}
+   ],
+   "src": ["our-reasoning"],
+   "sources": [
+    {"id": "belt-tension", "label": "official", "url": "https://wiki.bambulab.com/en/p2s/maintenance/belt-tension", "title": "P2S belt tension (glass top lid comes off)"},
+    {"id": "our-reasoning", "label": "inferred", "note": "Our reasoning: the AMS only rests on top of the printer, so a riser adds height to the tube route and comes off with the AMS. Lids differ between printer series, so a riser must be made for the P2S."}
+   ]
+  },
+  {
+   "id": "purge-waste-bin",
+   "title": "Print a purge-waste bin for the back of the printer",
+   "summary": "The P2S drops purged filament out of a chute at the back. A printed chute and bin catches it in a container you can empty. Owner designs are shared on model sites. We don't link a specific one yet, because we haven't been able to read and check any of their pages.",
+   "category": "quality-of-life",
+   "place": "purge-chute",
+   "improves": [
+    "Purged filament lands in a removable container instead of behind the printer"
+   ],
+   "compatibility": {
+    "text": "Pick a design that names the P2S, so it lines up with the chute outlet. Many hold on with magnets set into the print. We have not test-fitted any bin.",
+    "src": ["chute-location", "our-reasoning"]
+   },
+   "difficulty": "easy",
+   "minutes": 20,
+   "reversible": {
+    "value": true,
+    "how": "Unclip or pull the bin off the back of the printer.",
+    "src": ["our-reasoning"]
+   },
+   "warranty": {"status": "check-with-maker"},
+   "parts": [
+    {
+     "name": "A printed purge bin made for the P2S",
+     "origin": "printed",
+     "note": "Check the licence and the printer version on the model page before you print or share it. We don't host any files."
+    },
+    {"name": "Magnets, if the design uses them", "origin": "generic", "note": "Size and quantity as listed on the model page."}
+   ],
+   "risks": [
+    {"text": "Bambu asks for at least 10 cm of space behind the printer so the purge chute works. Don't cover the chute or block it with a pipe or bin: a bin that fills up or blocks the outlet can back waste up into the printer. Empty it often.", "src": ["faq", "our-reasoning"]},
+    {"text": "Keep the bin clear of the rear vents, the buffer and any exhaust fan or E1 hose.", "src": ["our-reasoning"]}
+   ],
+   "safety": [
+    {"level": "hot", "text": "Fresh purged filament can be hot. Empty the bin when the print has finished."},
+    {"level": "care", "text": "If the design uses strong magnets, keep them away from small children and pets."}
+   ],
+   "src": ["chute-location", "our-reasoning"],
+   "sources": [
+    {"id": "chute-location", "label": "official", "url": "https://wiki.bambulab.com/en/p2s/manual/p2s-intro", "title": "P2S introduction (purge chute outlet at the back)"},
+    {"id": "faq", "label": "official", "url": "https://wiki.bambulab.com/en/p2s/manual/p2s-faq", "title": "P2S FAQ (at least 10 cm of space behind the printer)"},
+    {"id": "our-reasoning", "label": "inferred", "note": "Our reasoning from Bambu's rear clearance rule: a cover, pipe, or a full or badly placed bin over the chute outlet stops waste from leaving. Bambu does not say this about bins."}
+   ]
+  }
+ ]
+}

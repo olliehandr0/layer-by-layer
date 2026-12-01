@@ -1,0 +1,238 @@
+{
+ "$schema": "../schema/materials-index.schema.json",
+ "brands": [
+  {
+   "id": "generic",
+   "name": "Generic",
+   "official_hosts": []
+  },
+  {
+   "id": "sunlu",
+   "name": "SUNLU",
+   "official_hosts": [
+    "sunlu.com"
+   ],
+   "disclaimer": "SUNLU is a trademark of its owner. It appears here only to name the product. SUNLU has not reviewed or endorsed this guide."
+  },
+  {
+   "id": "insignia",
+   "name": "Insignia",
+   "official_hosts": [
+    "bestbuy.com"
+   ],
+   "disclaimer": "Insignia is a Best Buy house brand and a trademark of its owner. It appears here only to name the product. Best Buy has not reviewed or endorsed this guide."
+  }
+ ],
+ "types": [
+  {
+   "id": "PLA",
+   "title": "PLA"
+  },
+  {
+   "id": "PLA-CF",
+   "title": "PLA with carbon fibre",
+   "base": "PLA"
+  },
+  {
+   "id": "PETG",
+   "title": "PETG"
+  },
+  {
+   "id": "PETG-CF",
+   "title": "PETG with carbon fibre",
+   "base": "PETG"
+  },
+  {
+   "id": "TPU",
+   "title": "TPU (flexible)"
+  },
+  {
+   "id": "ABS",
+   "title": "ABS"
+  },
+  {
+   "id": "ASA",
+   "title": "ASA"
+  },
+  {
+   "id": "PC",
+   "title": "PC (polycarbonate)"
+  },
+  {
+   "id": "PA",
+   "title": "PA (nylon)"
+  },
+  {
+   "id": "PA-CF",
+   "title": "PA (nylon) with carbon fibre",
+   "base": "PA"
+  },
+  {
+   "id": "PET-CF",
+   "title": "PET with carbon fibre",
+   "base": "PET"
+  },
+  {
+   "id": "PVA",
+   "title": "PVA (water-soluble support)"
+  },
+  {
+   "id": "HIPS",
+   "title": "HIPS"
+  }
+ ],
+ "materials": [
+  {
+   "id": "generic-pla",
+   "file": "generic-pla.json",
+   "kind": "generic",
+   "type": "PLA",
+   "brand": "generic",
+   "name": "Generic PLA"
+  },
+  {
+   "id": "generic-pla-matte",
+   "file": "generic-pla-matte.json",
+   "kind": "generic",
+   "type": "PLA",
+   "brand": "generic",
+   "name": "Generic PLA Matte"
+  },
+  {
+   "id": "generic-pla-silk",
+   "file": "generic-pla-silk.json",
+   "kind": "generic",
+   "type": "PLA",
+   "brand": "generic",
+   "name": "Generic PLA Silk"
+  },
+  {
+   "id": "generic-pla-cf",
+   "file": "generic-pla-cf.json",
+   "kind": "generic",
+   "type": "PLA-CF",
+   "brand": "generic",
+   "name": "Generic PLA-CF"
+  },
+  {
+   "id": "generic-petg",
+   "file": "generic-petg.json",
+   "kind": "generic",
+   "type": "PETG",
+   "brand": "generic",
+   "name": "Generic PETG"
+  },
+  {
+   "id": "generic-petg-cf",
+   "file": "generic-petg-cf.json",
+   "kind": "generic",
+   "type": "PETG-CF",
+   "brand": "generic",
+   "name": "Generic PETG-CF"
+  },
+  {
+   "id": "generic-tpu-95a",
+   "file": "generic-tpu-95a.json",
+   "kind": "generic",
+   "type": "TPU",
+   "brand": "generic",
+   "name": "Generic TPU 95A"
+  },
+  {
+   "id": "generic-tpu-85a",
+   "file": "generic-tpu-85a.json",
+   "kind": "generic",
+   "type": "TPU",
+   "brand": "generic",
+   "name": "Generic TPU 85A"
+  },
+  {
+   "id": "generic-abs",
+   "file": "generic-abs.json",
+   "kind": "generic",
+   "type": "ABS",
+   "brand": "generic",
+   "name": "Generic ABS"
+  },
+  {
+   "id": "generic-asa",
+   "file": "generic-asa.json",
+   "kind": "generic",
+   "type": "ASA",
+   "brand": "generic",
+   "name": "Generic ASA"
+  },
+  {
+   "id": "generic-pc",
+   "file": "generic-pc.json",
+   "kind": "generic",
+   "type": "PC",
+   "brand": "generic",
+   "name": "Generic PC"
+  },
+  {
+   "id": "generic-pa",
+   "file": "generic-pa.json",
+   "kind": "generic",
+   "type": "PA",
+   "brand": "generic",
+   "name": "Generic PA (nylon)"
+  },
+  {
+   "id": "generic-pa-cf",
+   "file": "generic-pa-cf.json",
+   "kind": "generic",
+   "type": "PA-CF",
+   "brand": "generic",
+   "name": "Generic PA-CF (nylon with carbon fibre)"
+  },
+  {
+   "id": "generic-pet-cf",
+   "file": "generic-pet-cf.json",
+   "kind": "generic",
+   "type": "PET-CF",
+   "brand": "generic",
+   "name": "Generic PET-CF"
+  },
+  {
+   "id": "generic-pva",
+   "file": "generic-pva.json",
+   "kind": "generic",
+   "type": "PVA",
+   "brand": "generic",
+   "name": "Generic PVA (water-soluble support)"
+  },
+  {
+   "id": "sunlu-pla-plus-2",
+   "file": "sunlu-pla-plus-2.json",
+   "kind": "product",
+   "type": "PLA",
+   "brand": "sunlu",
+   "name": "PLA+ 2.0"
+  },
+  {
+   "id": "sunlu-pla-plus",
+   "file": "sunlu-pla-plus.json",
+   "kind": "product",
+   "type": "PLA",
+   "brand": "sunlu",
+   "name": "PLA+"
+  },
+  {
+   "id": "insignia-pla-plus",
+   "file": "insignia-pla-plus.json",
+   "kind": "product",
+   "type": "PLA",
+   "brand": "insignia",
+   "name": "PLA+"
+  },
+  {
+   "id": "insignia-matte-pla",
+   "file": "insignia-matte-pla.json",
+   "kind": "product",
+   "type": "PLA",
+   "brand": "insignia",
+   "name": "Matte PLA"
+  }
+ ]
+}

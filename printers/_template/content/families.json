@@ -1,0 +1,13 @@
+[
+ {
+  "id": "general",
+  "title": "General checks",
+  "subsystem": "general",
+  "description": "Checks to try first, whatever the fault.",
+  "procedures": [
+   "restart-and-recheck"
+  ],
+  "applies": true,
+  "official_urls": []
+ }
+]

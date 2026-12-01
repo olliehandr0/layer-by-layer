@@ -1,0 +1,1372 @@
+{
+ "$schema": "../../schema/printer.schema.json",
+ "id": "bambu-p2s",
+ "name": "Bambu Lab P2S",
+ "short_name": "P2S",
+ "maker": "Bambu Lab",
+ "maker_short": "Bambu",
+ "status": "complete",
+ "covers": [
+  "P2S",
+  "AMS 2 Pro",
+  "AMS HT",
+  "filament buffer"
+ ],
+ "maintainers": [
+  {
+   "github": "olliehandr0"
+  }
+ ],
+ "content": {
+  "procedures": "content/procedures.json",
+  "families": "content/families.json",
+  "photos": "photos/",
+  "maintenance": {
+   "file": "content/maintenance.json",
+   "procedures": "content/procedures-maintenance.json"
+  },
+  "upgrades": {
+   "file": "content/upgrades.json",
+   "procedures": "content/procedures-upgrades.json"
+  },
+  "materials": {
+   "file": "content/materials.json",
+   "places": {
+    "yes": "ams-slots",
+    "limited": "ams-slots",
+    "no": "external-spool"
+   }
+  }
+ },
+ "home": {
+  "eyebrow": "P2S · AMS 2 Pro · AMS HT · filament buffer",
+  "headline": "Find the fix for your P2S.",
+  "lede": "Type the error code from the screen or describe what you see. Every fix is a numbered list of steps, and a 3D model shows where your hands go.",
+  "search_placeholder": "0700-2000-0002-0009 or \"extruder clicking\"",
+  "search_examples": [
+   "0700-8016",
+   "07008016",
+   "0700 2000 0002 0009"
+  ],
+  "search_stopwords": [
+   "p2s",
+   "printer"
+  ],
+  "common": [
+   "diagnose-no-extrusion",
+   "ams-slot-reseat",
+   "nozzle-cold-pull-wizard",
+   "cutter-stuck-triage",
+   "bed-leveling-clean-recheck",
+   "ams-spool-free",
+   "build-plate-seat",
+   "wifi-reconnect"
+  ],
+  "feature": {
+   "procedure": "case-inlet-plug",
+   "kicker": "Case study",
+   "title": "Plug in the hotend inlet: three filaments failed, one cause",
+   "text": "Two AMS slots, four error codes and a clicking extruder all traced back to a small PLA plug in the cool top of the hotend. See how it was found and which fix moved it.",
+   "button": "Read the case study",
+   "photo": "photos/case-inlet-plug/red-plug-on-hotend-inlet.jpg"
+  },
+  "subsystems": [
+   {
+    "id": "case-study",
+    "title": "Case studies",
+    "blurb": "Real failures, start to finish."
+   },
+   {
+    "id": "diagnostics",
+    "title": "Diagnosis",
+    "blurb": "Work out the cause from what you hear and see."
+   },
+   {
+    "id": "ams",
+    "title": "AMS 2 Pro",
+    "blurb": "Loading, feeding, drying, RFID and electrics."
+   },
+   {
+    "id": "ams-ht",
+    "title": "AMS HT",
+    "blurb": "The single-slot heated unit."
+   },
+   {
+    "id": "feed-path",
+    "title": "Tubes and filament buffer",
+    "blurb": "PTFE tubes, the rear buffer and the bracket."
+   },
+   {
+    "id": "external-spool",
+    "title": "External spool",
+    "blurb": "Feeding from the holder at the back."
+   },
+   {
+    "id": "extruder",
+    "title": "Extruder",
+    "blurb": "Gears, motor and filament stuck in the head."
+   },
+   {
+    "id": "hotend",
+    "title": "Hotend and nozzle",
+    "blurb": "Clogs, heating, the sock and seating."
+   },
+   {
+    "id": "toolhead",
+    "title": "Toolhead",
+    "blurb": "Cutter, fans, front cover and eddy sensor."
+   },
+   {
+    "id": "bed-plate",
+    "title": "Heatbed and build plate",
+    "blurb": "Levelling, plate detection, heating and wiping."
+   },
+   {
+    "id": "motion",
+    "title": "Motion: XY and Z",
+    "blurb": "Belts, rods, homing and motors."
+   },
+   {
+    "id": "chamber-airflow",
+    "title": "Chamber, door and airflow",
+    "blurb": "Temperature, filters, fans and accessories."
+   },
+   {
+    "id": "sensors-camera",
+    "title": "Camera and sensors",
+    "blurb": "Live View, AI alerts and the chamber sensor."
+   },
+   {
+    "id": "electronics",
+    "title": "Power and electronics",
+    "blurb": "Mains, boards and the screen."
+   },
+   {
+    "id": "system-firmware",
+    "title": "Firmware, network and software",
+    "blurb": "Updates, Wi-Fi, cloud, slicer and storage."
+   },
+   {
+    "id": "not-p2s",
+    "title": "Hardware the P2S doesn't have",
+    "blurb": "Codes that belong to other printers."
+   }
+  ]
+ },
+ "model": {
+  "scripts": [
+   "model/chassis.js",
+   "model/toolhead.js",
+   "../../parts/ams.js",
+   "../../parts/amsht.js",
+   "model/accessories.js",
+   "model/assemble.js",
+   "model/camera.js"
+  ],
+  "modules": [
+   "chassis",
+   "toolhead",
+   "ams",
+   "amsht",
+   "accessories",
+   "tubes"
+  ],
+  "show_check_modules": [
+   "chassis",
+   "toolhead",
+   "ams"
+  ],
+  "module_visibility": {
+   "ams": {
+    "key": "ams",
+    "value": "ams2pro"
+   },
+   "amsht": {
+    "key": "ams",
+    "value": "amsht"
+   }
+  },
+  "triangle_budget": 400000,
+  "note": "The model is built in code from published dimensions and Bambu's public wiki pages. Bambu Lab publishes no CAD file for the P2S, so the shapes are close but not exact. It carries no Bambu logos or artwork.",
+  "forbidden_text": "(?i:bambu)|AMS\\s*2\\s*PRO\\b|\\bFCC\\b|\\bCE\\b|\\bRoHS\\b|\\bBL\\b",
+  "camera": {
+   "default": "overview",
+   "presets": {
+    "overview": {
+     "t": [
+      0,
+      425,
+      0
+     ],
+     "d": [
+      0.62,
+      0.36,
+      1
+     ],
+     "r": 1480
+    },
+    "ams": {
+     "t": [
+      0,
+      572,
+      40
+     ],
+     "d": [
+      0.22,
+      0.66,
+      1
+     ],
+     "r": 720
+    },
+    "screen": {
+     "t": "chassis.screenCentre",
+     "d": [
+      0.05,
+      0.2,
+      1
+     ],
+     "r": 200
+    },
+    "testOverview": {
+     "t": [
+      0,
+      390,
+      -10
+     ],
+     "d": [
+      0.25,
+      0.1,
+      1
+     ],
+     "r": 1400
+    },
+    "toolheadWide": {
+     "t": "head",
+     "off": [
+      0,
+      50,
+      0
+     ],
+     "d": [
+      0.62,
+      0.16,
+      1
+     ],
+     "r": 820
+    },
+    "toolheadClose": {
+     "t": "head",
+     "off": [
+      3,
+      66,
+      0
+     ],
+     "d": [
+      0.62,
+      0.14,
+      0.8
+     ],
+     "r": 165,
+     "fov": 55
+    },
+    "rear": {
+     "t": [
+      -15,
+      420,
+      -190
+     ],
+     "d": [
+      -0.42,
+      0.3,
+      -1
+     ],
+     "r": 1020
+    },
+    "front": {
+     "t": [
+      0,
+      330,
+      40
+     ],
+     "d": [
+      0,
+      0.14,
+      1
+     ],
+     "r": 1380
+    },
+    "chamber": {
+     "t": [
+      0,
+      320,
+      0
+     ],
+     "d": [
+      0.18,
+      0.3,
+      1
+     ],
+     "r": 820
+    },
+    "bed": {
+     "t": "chassis.bedCentre",
+     "d": [
+      0.2,
+      0.7,
+      1
+     ],
+     "r": 640
+    },
+    "toolheadTop": {
+     "t": "toolhead.collar",
+     "off": [
+      0,
+      -40,
+      0
+     ],
+     "d": [
+      -0.5,
+      -0.3,
+      0.83
+     ],
+     "r": 140,
+     "fov": 50
+    },
+    "toolheadRear": {
+     "t": "head",
+     "off": [
+      8,
+      66,
+      -50
+     ],
+     "d": [
+      -0.45,
+      0.3,
+      -0.85
+     ],
+     "r": 130,
+     "fov": 50
+    },
+    "nozzle": {
+     "t": "head",
+     "off": [
+      0,
+      8,
+      0
+     ],
+     "d": [
+      0.5,
+      0.05,
+      1
+     ],
+     "r": 120,
+     "fov": 50
+    },
+    "amsRear": {
+     "t": "ams.outlet",
+     "d": [
+      0.32,
+      0.22,
+      -1
+     ],
+     "r": 480
+    },
+    "buffer": {
+     "t": [
+      25,
+      295,
+      -217
+     ],
+     "d": [
+      0.22,
+      0.2,
+      -1
+     ],
+     "r": 460
+    },
+    "left": {
+     "t": [
+      -196,
+      260,
+      0
+     ],
+     "d": [
+      -1,
+      0.25,
+      0.3
+     ],
+     "r": 1150
+    },
+    "right": {
+     "t": [
+      196,
+      260,
+      0
+     ],
+     "d": [
+      1,
+      0.25,
+      0.3
+     ],
+     "r": 1150
+    },
+    "top": {
+     "t": [
+      0,
+      480,
+      0
+     ],
+     "d": [
+      0.15,
+      1,
+      0.45
+     ],
+     "r": 1250
+    },
+    "underside": {
+     "t": [
+      0,
+      0,
+      0
+     ],
+     "d": [
+      0.3,
+      -1,
+      0.35
+     ],
+     "r": 1000
+    },
+    "usb": {
+     "t": [
+      -118,
+      480,
+      186
+     ],
+     "d": [
+      -0.6,
+      0.8,
+      0.35
+     ],
+     "r": 320
+    },
+    "leftSide": {
+     "t": [
+      -120,
+      300,
+      0
+     ],
+     "d": [
+      -1,
+      0.32,
+      0.4
+     ],
+     "r": 1300
+    }
+   },
+   "ring_parts": {
+    "ams.spool1": {},
+    "ams.spool2": {},
+    "ams.spool3": {},
+    "ams.spool4": {},
+    "toolhead.collar": {},
+    "toolhead.internalTube": {
+     "at": "toolhead.tubeTop",
+     "d": 24,
+     "skipWith": "toolhead.collar"
+    },
+    "toolhead.stub": {
+     "skipWith": "toolhead.collar"
+    },
+    "chassis.rearBracket": {},
+    "chassis.rearBracketClip": {},
+    "ams.releaseButton": {}
+   }
+  },
+  "places": {
+   "printer": {
+    "title": "The whole printer",
+    "view": {
+     "cam": {
+      "t": [
+       0,
+       345,
+       0
+      ],
+      "d": [
+       0.62,
+       0.3,
+       1
+      ],
+      "r": 1380
+     }
+    }
+   },
+   "ams": {
+    "title": "AMS 2 Pro",
+    "view": {
+     "cam": "ams",
+     "info": [
+      "ams.lid"
+     ]
+    }
+   },
+   "ams-slots": {
+    "title": "AMS 2 Pro slots",
+    "view": {
+     "cam": "ams",
+     "state": {
+      "amsLid": "open"
+     },
+     "info": [
+      "ams.funnel1",
+      "ams.funnel2",
+      "ams.funnel3",
+      "ams.funnel4"
+     ]
+    }
+   },
+   "ams-desiccant": {
+    "title": "AMS 2 Pro desiccant",
+    "view": {
+     "cam": "ams",
+     "state": {
+      "amsLid": "open"
+     },
+     "info": [
+      "ams.desiccant"
+     ]
+    }
+   },
+   "ams-feeders": {
+    "title": "AMS 2 Pro feeders",
+    "view": {
+     "cam": "ams",
+     "state": {
+      "amsLid": "open"
+     },
+     "info": [
+      "ams.feeder1",
+      "ams.feeder2",
+      "ams.feeder3",
+      "ams.feeder4"
+     ]
+    }
+   },
+   "ams-hub": {
+    "title": "AMS 2 Pro hub",
+    "view": {
+     "cam": {
+      "t": "ams.hub",
+      "d": [
+       0.35,
+       0.55,
+       -1
+      ],
+      "r": 520
+     },
+     "info": [
+      "ams.hub"
+     ]
+    }
+   },
+   "ams-power": {
+    "title": "AMS 2 Pro power input",
+    "view": {
+     "cam": "amsRear",
+     "show": [
+      "ams.powerAdapter"
+     ],
+     "info": [
+      "ams.powerAdapter",
+      "ams.dcJack"
+     ]
+    }
+   },
+   "ams-ht": {
+    "title": "AMS HT",
+    "view": {
+     "cam": "ams",
+     "state": {
+      "ams": "amsht"
+     },
+     "info": [
+      "amsht.lid",
+      "amsht.lidHandle"
+     ]
+    }
+   },
+   "amsht-desiccant": {
+    "title": "AMS HT desiccant",
+    "view": {
+     "cam": {
+      "t": "amsht.desiccant",
+      "d": [
+       0.3,
+       0.75,
+       1
+      ],
+      "r": 520
+     },
+     "state": {
+      "ams": "amsht",
+      "amsLid": "open"
+     },
+     "hide": [
+      "amsht.spool",
+      "amsht.strand"
+     ],
+     "info": [
+      "amsht.desiccant"
+     ],
+     "labels": [
+      {
+       "at": "amsht.desiccant",
+       "text": "desiccant"
+      }
+     ]
+    }
+   },
+   "feed-path": {
+    "title": "Tubes and buffer",
+    "view": {
+     "cam": "rear",
+     "info": [
+      "tubes.tubeAmsBuffer",
+      "tubes.tubeBufferBracket",
+      "chassis.rearBuffer"
+     ]
+    }
+   },
+   "buffer": {
+    "title": "Filament buffer",
+    "view": {
+     "cam": "buffer",
+     "info": [
+      "chassis.rearBuffer"
+     ]
+    }
+   },
+   "external-spool": {
+    "title": "External spool",
+    "view": {
+     "cam": "rear",
+     "state": {
+      "externalSpool": "on"
+     },
+     "info": [
+      "accessories.spoolHolder",
+      "accessories.externalSpool",
+      "accessories.externalTube"
+     ]
+    }
+   },
+   "toolhead": {
+    "title": "Toolhead",
+    "view": {
+     "cam": "toolheadWide",
+     "state": {
+      "head": "front",
+      "door": "open"
+     },
+     "info": [
+      "toolhead.frontCover"
+     ]
+    }
+   },
+   "extruder": {
+    "title": "Extruder",
+    "view": {
+     "cam": "toolhead.extruderBlock",
+     "state": {
+      "head": "front",
+      "door": "open",
+      "frontCover": "off"
+     },
+     "info": [
+      "toolhead.extruderBlock"
+     ]
+    }
+   },
+   "hotend": {
+    "title": "Hotend and nozzle",
+    "view": {
+     "cam": "toolhead.hotend",
+     "state": {
+      "head": "front",
+      "door": "open",
+      "frontCover": "off"
+     },
+     "info": [
+      "toolhead.hotend",
+      "toolhead.nozzle"
+     ]
+    }
+   },
+   "nozzle": {
+    "title": "Nozzle and heater block",
+    "view": {
+     "cam": "nozzle",
+     "state": {
+      "head": "front",
+      "door": "open",
+      "frontCover": "off"
+     },
+     "info": [
+      "toolhead.nozzle",
+      "toolhead.sock"
+     ]
+    }
+   },
+   "cutter": {
+    "title": "Filament cutter",
+    "view": {
+     "cam": {
+      "t": "toolhead.cutterLever",
+      "d": [
+       -0.45,
+       0.05,
+       1
+      ],
+      "r": 290,
+      "fov": 45
+     },
+     "state": {
+      "door": "open"
+     },
+     "info": [
+      "toolhead.cutterLever"
+     ],
+     "labels": [
+      {
+       "at": "toolhead.cutterLever",
+       "text": "cutter lever"
+      }
+     ]
+    }
+   },
+   "toolhead-fans": {
+    "title": "Toolhead fans",
+    "view": {
+     "cam": {
+      "t": "toolhead.fan",
+      "d": [
+       0.7,
+       0.2,
+       1
+      ],
+      "r": 330,
+      "fov": 45
+     },
+     "state": {
+      "head": "front",
+      "door": "open"
+     },
+     "info": [
+      "toolhead.fan",
+      "toolhead.hotendFan"
+     ]
+    }
+   },
+   "wiper": {
+    "title": "Wiper and purge chute",
+    "view": {
+     "cam": {
+      "t": "chassis.wiper",
+      "d": [
+       0.3,
+       0.12,
+       1
+      ],
+      "r": 600
+     },
+     "state": {
+      "door": "open",
+      "head": [
+       256,
+       15
+      ]
+     },
+     "info": [
+      "chassis.wiper",
+      "chassis.purgeChute"
+     ],
+     "labels": [
+      {
+       "at": "chassis.wiper",
+       "text": "wiper"
+      }
+     ]
+    }
+   },
+   "purge-chute": {
+    "title": "Purge chute",
+    "view": {
+     "cam": "chassis.purgeChute",
+     "info": [
+      "chassis.purgeChute"
+     ]
+    }
+   },
+   "bed-plate": {
+    "title": "Heatbed and plate",
+    "view": {
+     "cam": "bed",
+     "info": [
+      "chassis.plate"
+     ]
+    }
+   },
+   "motion": {
+    "title": "Motion system",
+    "view": {
+     "cam": "overview",
+     "state": {
+      "door": "open"
+     },
+     "info": [
+      "chassis.xGantry",
+      "chassis.yRails",
+      "chassis.zRods"
+     ]
+    }
+   },
+   "xy-rods": {
+    "title": "X and Y rods",
+    "view": {
+     "cam": {
+      "t": [
+       0,
+       395,
+       0
+      ],
+      "d": [
+       0.45,
+       0.05,
+       1
+      ],
+      "r": 900
+     },
+     "state": {
+      "door": "open"
+     },
+     "info": [
+      "chassis.xGantry",
+      "chassis.yRails"
+     ]
+    }
+   },
+   "z-axis": {
+    "title": "Z lead screws",
+    "view": {
+     "cam": "rear",
+     "state": {
+      "rearPanel": "off"
+     },
+     "info": [
+      "chassis.zRods"
+     ]
+    }
+   },
+   "xy-idlers": {
+    "title": "XY idlers",
+    "view": {
+     "cam": {
+      "t": [
+       0,
+       384,
+       -20
+      ],
+      "d": [
+       0.25,
+       -0.1,
+       1
+      ],
+      "r": 800
+     },
+     "state": {
+      "door": "open"
+     },
+     "info": [
+      "chassis.xyIdlers",
+      "chassis.xyMotors"
+     ]
+    }
+   },
+   "xy-belts": {
+    "title": "XY belt tensioners",
+    "view": {
+     "cam": "rear",
+     "state": {
+      "head": "front",
+      "rearPanel": "off"
+     },
+     "info": [
+      "chassis.xyTensioners"
+     ]
+    }
+   },
+   "chamber-airflow": {
+    "title": "Chamber and airflow",
+    "view": {
+     "cam": "overview",
+     "state": {
+      "door": "open"
+     },
+     "info": [
+      "chassis.door",
+      "chassis.airflowDuct"
+     ]
+    }
+   },
+   "carbon-filter": {
+    "title": "Carbon filter",
+    "view": {
+     "cam": "chassis.carbonFilter",
+     "state": {
+      "door": "open",
+      "bed": "low"
+     },
+     "info": [
+      "chassis.airFilterCover",
+      "chassis.carbonFilter"
+     ]
+    }
+   },
+   "e1": {
+    "title": "Air purifier",
+    "view": {
+     "cam": {
+      "t": [
+       -220,
+       300,
+       -140
+      ],
+      "d": [
+       -0.35,
+       0.3,
+       -1
+      ],
+      "r": 1400
+     },
+     "state": {
+      "e1": "on"
+     },
+     "info": [
+      "accessories.e1"
+     ]
+    }
+   },
+   "exhaust-fan": {
+    "title": "Exhaust fan",
+    "view": {
+     "cam": {
+      "t": [
+       -70,
+       320,
+       -200
+      ],
+      "d": [
+       -0.42,
+       0.3,
+       -1
+      ],
+      "r": 1000
+     },
+     "state": {
+      "exhaustFan": "on"
+     },
+     "info": [
+      "accessories.exhaustFan"
+     ]
+    }
+   },
+   "sensors-camera": {
+    "title": "Camera and sensors",
+    "view": {
+     "cam": {
+      "t": [
+       -60,
+       390,
+       140
+      ],
+      "d": [
+       0.4,
+       -0.25,
+       1
+      ],
+      "r": 560
+     },
+     "state": {
+      "door": "open",
+      "head": "park"
+     },
+     "info": [
+      "chassis.chamberCamera",
+      "chassis.chamberTempSensor"
+     ],
+     "labels": [
+      {
+       "at": "chassis.chamberCamera",
+       "text": "camera"
+      },
+      {
+       "at": "chassis.chamberTempSensor",
+       "text": "temperature sensor"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "title": "Chamber camera",
+    "view": {
+     "cam": {
+      "t": "chassis.chamberCamera",
+      "d": [
+       0.7,
+       0.15,
+       1
+      ],
+      "r": 420
+     },
+     "state": {
+      "door": "open",
+      "head": "park"
+     },
+     "info": [
+      "chassis.chamberCamera"
+     ]
+    }
+   },
+   "electronics": {
+    "title": "Power and electronics",
+    "view": {
+     "cam": {
+      "t": "chassis.mcBoard",
+      "d": [
+       -0.3,
+       0.15,
+       -1
+      ],
+      "r": 900
+     },
+     "state": {
+      "rearPanel": "off"
+     },
+     "info": [
+      "chassis.psu",
+      "chassis.mcBoard",
+      "chassis.powerSocket"
+     ]
+    }
+   },
+   "system-firmware": {
+    "title": "Touchscreen",
+    "view": {
+     "cam": "screen",
+     "info": [
+      "chassis.screen"
+     ]
+    }
+   }
+  },
+  "state": {
+   "power": {
+    "type": "enum",
+    "values": [
+     "on",
+     "off"
+    ]
+   },
+   "door": {
+    "type": "enum",
+    "values": [
+     "closed",
+     "open"
+    ]
+   },
+   "topLid": {
+    "type": "enum",
+    "values": [
+     "on",
+     "off"
+    ]
+   },
+   "rearPanel": {
+    "type": "enum",
+    "values": [
+     "on",
+     "off"
+    ]
+   },
+   "sidePanel": {
+    "type": "enum",
+    "values": [
+     "on",
+     "off"
+    ]
+   },
+   "printerPose": {
+    "type": "enum",
+    "values": [
+     "upright",
+     "side"
+    ]
+   },
+   "plate": {
+    "type": "enum",
+    "values": [
+     "on",
+     "off"
+    ]
+   },
+   "frontCover": {
+    "type": "enum",
+    "values": [
+     "on",
+     "off",
+     "hanging"
+    ]
+   },
+   "housing": {
+    "type": "enum",
+    "values": [
+     "on",
+     "off"
+    ]
+   },
+   "hotend": {
+    "type": "enum",
+    "values": [
+     "in",
+     "out",
+     "unlatched"
+    ]
+   },
+   "sock": {
+    "type": "enum",
+    "values": [
+     "on",
+     "off"
+    ]
+   },
+   "smallCover": {
+    "type": "enum",
+    "values": [
+     "on",
+     "off"
+    ]
+   },
+   "toolheadTube": {
+    "type": "enum",
+    "values": [
+     "in",
+     "out"
+    ]
+   },
+   "cutter": {
+    "type": "enum",
+    "values": [
+     "rest",
+     "pressed",
+     "swung"
+    ]
+   },
+   "extruder": {
+    "type": "enum",
+    "values": [
+     "on",
+     "off",
+     "open"
+    ]
+   },
+   "amsLid": {
+    "type": "enum",
+    "values": [
+     "closed",
+     "open"
+    ]
+   },
+   "ams": {
+    "type": "enum",
+    "values": [
+     "ams2pro",
+     "amsht",
+     "none"
+    ]
+   },
+   "externalSpool": {
+    "type": "enum",
+    "values": [
+     "off",
+     "on"
+    ]
+   },
+   "usbDrive": {
+    "type": "enum",
+    "values": [
+     "in",
+     "out"
+    ]
+   },
+   "e1": {
+    "type": "enum",
+    "values": [
+     "off",
+     "on"
+    ]
+   },
+   "exhaustFan": {
+    "type": "enum",
+    "values": [
+     "off",
+     "on"
+    ]
+   },
+   "head": {
+    "type": "position",
+    "names": "model",
+    "range": [
+     0,
+     256
+    ]
+   },
+   "bed": {
+    "type": "height",
+    "names": [
+     "low",
+     "mid",
+     "high"
+    ],
+    "range": [
+     70,
+     320
+    ]
+   },
+   "screen": {
+    "type": "screen",
+    "names": [
+     "off",
+     "home"
+    ]
+   }
+  }
+ },
+ "codes": {
+  "format": {
+   "lengths": [
+    16,
+    8
+   ],
+   "group": 4,
+   "strip_prefixes": [
+    "HMS",
+    "0x"
+   ],
+   "kinds": {
+    "16": "HMS error code",
+    "8": "Short error code"
+   },
+   "example": "0700-2000-0002-0009"
+  },
+  "index": "data/code-index.json",
+  "messages": {
+   "file": "data/bambustudio-hms/hms_en_22E.json",
+   "parser": {
+    "type": "lists",
+    "lists": [
+     "data.device_hms.en",
+     "data.device_error.en"
+    ],
+    "code": "ecode",
+    "text": "intro"
+   },
+   "label": "Bambu Lab message",
+   "name": "Bambu Studio message table",
+   "as_of": "October 2025",
+   "licence": "AGPL-3.0",
+   "licence_file": "data/bambustudio-hms/LICENSE",
+   "source_file": "data/bambustudio-hms/SOURCE.md",
+   "source": "https://github.com/bambulab/BambuStudio (resources/hms/hms_en_22E.json, commit 67050fc0)"
+  },
+  "lookup": {
+   "16": {
+    "url": "https://wiki.bambulab.com/en/hms/home",
+    "hint": "Choose P2S in its Printer menu, then enter the code."
+   },
+   "8": {
+    "url": "https://wiki.bambulab.com/en/hms/error-code",
+    "hint": "Enter the code in the search box."
+   },
+   "label": "Look it up on Bambu's HMS page"
+  },
+  "links": {
+   "device_pattern": "wiki\\.bambulab\\.com/en/([^/]+)/",
+   "own_device": "p2s",
+   "code_page_pattern": "/hmscode/",
+   "devices": {
+    "p2s": "P2S",
+    "x1": "X1",
+    "h2": "H2",
+    "h2c": "H2C",
+    "h2d": "H2D",
+    "h2s": "H2S",
+    "p1": "P1",
+    "a1": "A1",
+    "ams": "AMS",
+    "ams-2-pro": "AMS 2 Pro",
+    "ams-ht": "AMS HT"
+   }
+  }
+ },
+ "sources": {
+  "official_hosts": [
+   "bambulab.com"
+  ],
+  "community_hosts": [
+   "forum.bambulab.com"
+  ],
+  "official_page_hosts": [
+   "wiki.bambulab.com"
+  ],
+  "uppercase_words": [
+   "p2s",
+   "p1s",
+   "p1p",
+   "x1c",
+   "x1e",
+   "x1",
+   "h2d",
+   "h2s",
+   "h2c",
+   "a1",
+   "ams",
+   "ht",
+   "hms",
+   "ptfe",
+   "ac",
+   "ap",
+   "mc",
+   "th",
+   "usb",
+   "ai",
+   "rfid",
+   "faq",
+   "led",
+   "lcd"
+  ],
+  "forbidden_hosts": [
+   "bblmw\\.com",
+   "bblcdn\\.com",
+   "bambulab\\.com/[^\\s\"'<>)]*\\.(png|jpe?g|webp|gif|svg)"
+  ],
+  "case_study_family": "case-study"
+ },
+ "disclaimer": "Bambu Lab, P2S, AMS, AMS 2 Pro, AMS HT, Bambu Studio and related names are trademarks of their owners. They appear here only to name the products this guide covers. Bambu Lab has not made, endorsed, sponsored or approved this guide. Error codes and short error messages are quoted from Bambu Lab materials so you can identify them. They belong to Bambu Lab and this project's licences do not cover them. For official instructions, follow the linked Bambu Lab Wiki pages or contact Bambu Lab support.",
+ "build": {
+  "codes": {
+   "taxonomy": "build/families.raw.json",
+   "overrides": "build/manual_overrides.json",
+   "links": "build/code-links.json"
+  }
+ }
+}
