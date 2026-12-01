@@ -27,6 +27,13 @@
   var G = typeof window !== 'undefined' ? window : globalThis;
   var COLORS = [0xE2312B, 0xF2F2F2, 0x1A1A1A, 0x2F6FC0];   // AMS slots A1..A4, as in parts/ams.js
   var COLOR_NAMES = ['red', 'white', 'black', 'blue'];
+  // the print's geometry is lifted LIFT mm inside its group (which sits 0.02 mm up; engine/vibe.js lifts it off from
+  // there), so the first layer's bottom face is 0.2 mm over the plate top instead of in its plane, where the two
+  // flicker against each other (z-fighting)
+  var LIFT = 0.18;
+  // the clip that shows the print up to the height reached never sits within CLEAR mm of a solid's top or bottom
+  // face: a face exactly in the cut plane is cut by rounding, pixel by pixel, and speckles as the camera moves
+  var CLEAR = 0.04;
 
   function clamp(x, a, b) { return x < a ? a : (x > b ? b : x); }
   function ease(x) { return x * x * (3 - 2 * x); }
@@ -94,7 +101,7 @@
     var group = null, plane = new THREE.Plane(), up = new THREE.Vector3(), pt = new THREE.Vector3();
     var solids = [], H = 0, lh = 1.5, zs = [], layerLen = [], total = 1, speed = 100, cur = null;
     var off = [0, 0], reveal = 0, phaseT = 0, move = null, after = null, untick = null, unlink = null;
-    var xy = [0, 0];
+    var xy = [0, 0], levels = [];
 
     function setPhase(p) { sim.phase = p; phaseT = 0; if (sim.onPhase) sim.onPhase(p, sim); }
     // print frame (mm, plate centre) -> G-code XY
@@ -140,8 +147,13 @@
       var mats = {};
       solids.forEach(function (sd) {
         var ci = sd.color != null ? sd.color : base;
+        // no polygonOffset: the 0.2 mm lift (LIFT) keeps the first layer clear of the plate, and an offset would pull
+        // internal caps through the walls at stacked joints
         if (!mats[ci]) mats[ci] = new THREE.MeshStandardMaterial({ color: COLORS[ci], roughness: 0.55, metalness: 0, side: THREE.DoubleSide, clippingPlanes: [plane] });
-        var m = new THREE.Mesh(sd.geometry(THREE), mats[ci]);
+        var geo = sd.geometry(THREE);
+        geo.translate(0, 0, LIFT);
+        levels.push(sd.z0, sd.z1);
+        var m = new THREE.Mesh(geo, mats[ci]);
         m.name = 'print_' + def.id;
         m.userData.noEdges = true;
         m.userData.noGhost = true;
@@ -172,9 +184,14 @@
       if (!group || !group.parent) return;
       // in the print's own frame (z up), so the cut moves and scales with the print when it is lifted off
       up.set(0, 0, 1).transformDirection(group.matrixWorld);
-      pt.set(0, 0, reveal);
+      pt.set(0, 0, LIFT + cut(reveal));
       group.localToWorld(pt);
       plane.setFromNormalAndCoplanarPoint(up.negate(), pt);
+    }
+    // reveal, moved just above any solid's top or bottom face it is within CLEAR of (that face then shows whole)
+    function cut(z) {
+      for (var i = 0; i < levels.length; i++) if (Math.abs(z - levels[i]) < CLEAR) return levels[i] + CLEAR;
+      return z;
     }
     function clear() {
       if (group) {
@@ -186,7 +203,7 @@
         });
       }
       if (unlink) { unlink(); unlink = null; }
-      group = null; solids = []; sim.def = null; reveal = 0; sim.layer = 0; sim.layers = 0; cur = null; move = null;
+      group = null; solids = []; levels = []; sim.def = null; reveal = 0; sim.layer = 0; sim.layers = 0; cur = null; move = null;
       setPhase('idle');
     }
     function startLayer(i) {

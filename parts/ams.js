@@ -356,7 +356,7 @@
       add(g, 'base_airVentMesh', new THREE.CircleGeometry(4.8, 24), P(C.grille, { map: TEX.grille }), V(-124, 494, rz - 0.3), [0, PI, 0]);
       add(g, 'base_hingeRod', cylX(2.4, 344, 16), C.steel, L.hinge.clone());
       // bottom intake opening under the intake valve (seen from below)
-      add(g, 'base_intakeGrille', new THREE.CircleGeometry(11, 24), P(C.grille, { map: TEX.grille }), V(60, L.shellY - 0.05, -62), [HALF, 0, 0]);
+      add(g, 'base_intakeGrille', new THREE.CircleGeometry(11, 24), P(C.grille, { map: TEX.grille }), V(60, L.shellY - 0.35, -62), [HALF, 0, 0]);   // 0.35 below the pan (no z-fighting)
 
       // rubber feet
       [[-160, -118], [160, -118], [-160, 118], [160, 118]].forEach(function (q, i) {
@@ -414,15 +414,15 @@
       var ic = V(60, L.panFloor, -62);
       add(iv, 'intakeValve', cylY(10, 2.4, 24), C.black, V(ic.x, ic.y + 1.2, ic.z));
       add(iv, 'intakeValve_flap', cylY(7, 0.6, 20), C.frameDark, V(ic.x, ic.y + 2.6, ic.z));
-      add(iv, 'intakeValve_solenoid', rbox(9, 2.6, 6, 0.5), C.frameDark, V(ic.x + 13, ic.y + 1.3, ic.z));
+      add(iv, 'intakeValve_solenoid', rbox(9, 2.6, 6, 0.5), C.frameDark, V(ic.x + 13, ic.y + 1.7, ic.z));   // 0.4 up: bottom clear of the valve's
       cable(iv, 'intakeValve_cable', [V(ic.x + 17, ic.y + 1.5, ic.z), V(30, L.panFloor + 1.2, -100), V(-18, L.panFloor + 1.2, -126), V(-20, 500, L.rearZ + L.wall + 4.5)]);
       anchors.intakeValve = V(ic.x, ic.y + 2.6, ic.z);
 
       var vv = part('ventValve', base);
       var vz = L.rearZ + L.wall + 2;                      // just inside the rear wall
-      add(vv, 'ventValve', cylZ(9, 4, 24), C.black, V(-124, 494, vz));
+      add(vv, 'ventValve', cylZ(9, 4, 24), C.black, V(-124, 494, vz + 0.8));   // back face 0.8 clear of the wall / solenoid planes
       add(vv, 'ventValve_solenoid', rbox(7, 7, 6, 0.6), C.frameDark, V(-124, 505, vz + 1));
-      cable(vv, 'ventValve_cable', [V(-124, 509, vz + 1), V(-80, 506, vz + 4), V(-24.5, 500, vz + 3.2)]);
+      cable(vv, 'ventValve_cable', [V(-124, 509, vz + 1), V(-80, 506, vz + 1.5), V(-24.5, 500, vz + 3.2)]);
       anchors.ventValve = V(-124, 494, vz + 2.2);
       return { intake: iv, vent: vv };
     }
@@ -442,10 +442,11 @@
     // internal tubes, hub, humidity sensor, heating units, mainboard, RFID coils.
     function buildMainFrameFloor(mf) {
       var hw = L.hw, hd = L.hd, r = L.cornerR, t = L.wall, n = 8;
-      add(mf, 'mainFrame_floor', extrudeY(shapeOf(rrPts(hw - t, hd - t, r - t, 0, 0, n)), L.panTop, L.floorY), C.frame);
+      // 0.4 mm clearance all round inside the bottom cover's lower ring (coincident faces z-fought)
+      add(mf, 'mainFrame_floor', extrudeY(shapeOf(rrPts(hw - t - 0.4, hd - t - 0.4, r - t - 0.4, 0, 0, n)), L.panTop, L.floorY), C.frame);
       [[-150, 48, 30, 56], [150, 48, 30, 56], [-150, -66, 30, 48], [150, -66, 30, 48]].forEach(function (q, i) {
         var pg = new THREE.PlaneGeometry(q[2], q[3]); pg.rotateX(-HALF);
-        add(mf, 'mainFrame_grille' + (i + 1), pg, P(C.grille, { map: TEX.grille }), V(q[0], L.floorY + 0.15, q[1]));
+        add(mf, 'mainFrame_grille' + (i + 1), pg, P(C.grille, { map: TEX.grille }), V(q[0], L.floorY + 0.4, q[1]));   // 0.4 proud of the floor
       });
     }
 
@@ -469,8 +470,8 @@
           add(sg, key + 'Shaft' + n, cylX(2.6, 80, 6), C.steel, V(s, L.rollerY, z));
           add(sg, key + 'SleeveL' + n, latheX(sleeve, 28), C.rubber, V(s - 27.75, L.rollerY, z));
           add(sg, key + 'SleeveR' + n, latheX(sleeve, 28), C.rubber, V(s + 27.75, L.rollerY, z));
-          add(sg, key + 'BearingL' + n, latheX(bearing, 20), C.steel, V(s - 36.4, L.rollerY, z));
-          add(sg, key + 'BearingR' + n, latheX(bearing, 20), C.steel, V(s + 36.4, L.rollerY, z));
+          add(sg, key + 'BearingL' + n, latheX(bearing, 20), C.steel, V(s - 36.9, L.rollerY, z));   // seated 0.5 into the holder
+          add(sg, key + 'BearingR' + n, latheX(bearing, 20), C.steel, V(s + 36.9, L.rollerY, z));
           anchors[rz[0] + n] = V(s, L.rollerY + L.sleeveR, z);
         });
         // black drive gear on the active (front) shaft, meshing with the feeder
@@ -485,11 +486,12 @@
       // rear centre holder stands on the internal hub (the hub sits under the rear roller line)
       var rzc = L.rearRollerZ;
       add(g, 'rollers_rearCentreHolder', extrudeX(roundedPoly([V2(rzc - 6, L.floorY + 9), V2(rzc + 6, L.floorY + 9), V2(rzc + 6, 545), V2(rzc + 3.2, 545),
-        V2(rzc + 3.2, L.rollerY - 2), V2(rzc - 3.2, L.rollerY - 2), V2(rzc - 3.2, 545), V2(rzc - 6, 545)], [0.8, 0.8, 1.2, 0.6, 1.5, 1.5, 0.6, 1.2]), -3.5, 3.5, 0.5, 4), C.frameDark);
+        V2(rzc + 3.2, L.rollerY - 2), V2(rzc - 3.2, L.rollerY - 2), V2(rzc - 3.2, 545), V2(rzc - 6, 545)], [0.8, 0.8, 1.2, 0.6, 1.5, 1.5, 0.6, 1.2]), -4, 4, 0.5, 4), C.frameDark);   // 8 wide: the slot 2/3 bearings seat 0.5 into it
       // front & rear support rails along the floor
-      add(g, 'rollers_frontRail', rbox(362, 6, 12, 1.5), C.frameDark, V(0, L.floorY + 3, L.frontRollerZ));
-      add(g, 'rollers_rearRailL', rbox(150, 6, 12, 1.5), C.frameDark, V(-106, L.floorY + 3, L.rearRollerZ));
-      add(g, 'rollers_rearRailR', rbox(150, 6, 12, 1.5), C.frameDark, V(106, L.floorY + 3, L.rearRollerZ));
+      // (sunk 0.4 into the floor and 0.6 thinner than the holders: their faces were coplanar)
+      add(g, 'rollers_frontRail', rbox(362, 6.4, 11.4, 1.5), C.frameDark, V(0, L.floorY + 2.8, L.frontRollerZ));
+      add(g, 'rollers_rearRailL', rbox(150, 6.4, 11.4, 1.5), C.frameDark, V(-106, L.floorY + 2.8, L.rearRollerZ));
+      add(g, 'rollers_rearRailR', rbox(150, 6.4, 11.4, 1.5), C.frameDark, V(106, L.floorY + 2.8, L.rearRollerZ));
       return g;
     }
 
@@ -497,8 +499,9 @@
       var g = part('dividers', parent);
       [-83.5, 83.5].forEach(function (x, i) {
         var nz = notchZ[i];
-        var pts = [V2(72, L.floorY), V2(72, 541), V2(56, 566), V2(22, 598), V2(-24, 605), V2(-62, 586), V2(-97, 541), V2(-99, L.floorY),
-          V2(nz - 9, L.floorY), V2(nz - 9, L.floorY + 8), V2(nz + 9, L.floorY + 8), V2(nz + 9, L.floorY)];
+        var fy = L.floorY - 0.4;                          // foot sunk 0.4 into the floor (clear of the holders' bottoms)
+        var pts = [V2(72, fy), V2(72, 541), V2(56, 566), V2(22, 598), V2(-24, 605), V2(-62, 586), V2(-97, 541), V2(-99, fy),
+          V2(nz - 9, fy), V2(nz - 9, L.floorY + 8), V2(nz + 9, L.floorY + 8), V2(nz + 9, fy)];
         var rad = [0, 6, 10, 14, 18, 12, 6, 0, 0, 2, 2, 0];
         var shape = roundedPoly(pts, rad);
         var slot = swapXY(stadiumPts(30, 5.5, 6)).map(function (q) { // tilted window slot
@@ -629,7 +632,7 @@
       var flange = [[L.boreR, -t / 2], [R - 1, -t / 2], [R, -t / 2 + 0.8], [R, t / 2 - 0.8], [R - 1, t / 2], [L.boreR, t / 2], [L.boreR, -t / 2]];
       add(g, key + '_flangeL', latheX(flange, 72), flangeP, V(-half + t / 2, 0, 0));
       add(g, key + '_flangeR', latheX(flange, 72), flangeP, V(half - t / 2, 0, 0));
-      add(g, key + '_core', latheX([[L.boreR, -inner], [L.boreR + 3, -inner], [L.boreR + 3, inner], [L.boreR, inner], [L.boreR, -inner]], 48), flangeP);
+      add(g, key + '_core', latheX([[L.boreR, -inner], [L.boreR + 2.6, -inner], [L.boreR + 2.6, inner], [L.boreR, inner], [L.boreR, -inner]], 48), flangeP);   // 0.4 inside the filament bore
       add(g, key + '_filament', latheX([[L.boreR + 3, -inner], [fr - 1.2, -inner], [fr, -inner + 1.2], [fr, inner - 1.2], [fr - 1.2, inner], [L.boreR + 3, inner], [L.boreR + 3, -inner]], 72),
         { color: COL.filament[i], rough: i === 2 ? 0.5 : 0.42, metal: 0, map: TEX.filament });
       if (cardboard) {          // printed hub disc on cardboard flanges
@@ -778,10 +781,10 @@
     function buildHumiditySensor(parent) {
       var g = part('humiditySensor', parent);
       var z = L.frontRollerZ;
-      add(g, 'humiditySensor', extrudeX(roundedPoly([V2(z - 6.5, L.floorY), V2(z + 6.5, L.floorY), V2(z + 6.5, 553), V2(z - 6.5, 553)], [0, 0, 1.5, 1.5]), -3.6, 3.6, 0.8, 4),
+      add(g, 'humiditySensor', extrudeX(roundedPoly([V2(z - 6.5, L.floorY), V2(z + 6.5, L.floorY), V2(z + 6.5, 553), V2(z - 6.5, 553)], [0, 0, 1.5, 1.5]), -4, 4, 0.8, 4),   // 8 wide: bearings seat into it
         { color: 0x121315, rough: 0.5 });
       add(g, 'humiditySensor_window', rbox(3.0, 15, 0.8, 0.4), { color: 0x050506, rough: 0.2, metal: 0.3 }, V(0, 524, z - 6.7));
-      add(g, 'humiditySensor_label', new THREE.PlaneGeometry(6, 6), P(C.label, { map: TEX.qr }), V(0, 503, z - 6.65), [0, PI, 0]);
+      add(g, 'humiditySensor_label', new THREE.PlaneGeometry(6, 6), P(C.label, { map: TEX.qr }), V(0, 503, z - 6.9), [0, PI, 0]);   // 0.4 off the face
       add(g, 'humiditySensor_vent', rbox(6, 1.2, 4, 0.4), { color: 0x2a2c2f, rough: 0.6 }, V(0, 553.4, z));
       anchors.humiditySensor = V(0, 528, z - 7.2);
       return g;
@@ -855,8 +858,8 @@
 
       var o = part('outlet');
       add(o, 'outlet', new THREE.TorusGeometry(4.2, 1.0, 10, 28), { color: 0x2a2c2f, rough: 0.45, metal: 0.3 }, V(0, L.outletY, rz - 2.3));
-      add(o, 'outlet_hole', new THREE.CircleGeometry(3.4, 24), C.hole, V(0, L.outletY, rz - 2.1), [0, PI, 0]);
-      add(o, 'outlet_ptfeEnd', new THREE.RingGeometry(1.25, 2.0, 20), C.ptfe, V(0, L.outletY, rz - 2.2), [0, PI, 0]);
+      add(o, 'outlet_hole', new THREE.CircleGeometry(3.4, 24), C.hole, V(0, L.outletY, rz - 2.4), [0, PI, 0]);   // 0.4 off the button face
+      add(o, 'outlet_ptfeEnd', new THREE.RingGeometry(1.25, 2.0, 20), C.ptfe, V(0, L.outletY, rz - 2.8), [0, PI, 0]);   // 0.4 in front of the hole
       anchors.outlet = V(0, L.outletY, rz - 3.0);
       anchors.outletDir = V(0, 0, -1);
       return { button: b, outlet: o };
@@ -902,7 +905,7 @@
       var g = part('powerAdapter');
       var bc = V(-96, 478 + 16, -172);
       add(g, 'powerAdapter', rbox(112, 31, 50, 5), C.brick, bc);
-      add(g, 'powerAdapter_label', new THREE.PlaneGeometry(40, 18), { color: 0x9a9da1, rough: 0.7 }, V(bc.x, bc.y + 15.6, bc.z), [-HALF, 0, 0]);
+      add(g, 'powerAdapter_label', new THREE.PlaneGeometry(40, 18), { color: 0x9a9da1, rough: 0.7 }, V(bc.x, bc.y + 15.9, bc.z), [-HALF, 0, 0]);   // 0.4 above the top
       var dj = anchors.dcJack;
       cable(g, 'powerAdapter_lead', [V(bc.x + 56, bc.y - 6, bc.z + 6), V(-26, 481, -166), V(-8, 482, -156), V(0, dj.y - 2, dj.z - 13), V(0, dj.y, dj.z - 8)], 1.8);
       add(g, 'powerAdapter_plug', cylZ(4.2, 9, 18), C.brick, V(0, dj.y, dj.z - 5));
@@ -929,11 +932,12 @@
       var fo = rrPts(179.5, 132, 16, 0, -4, 8), fi = rrPts(174.5, 127, 11, 0, -4, 8);
       add(body, 'lid_frame', extrudeY(withHoles(shapeOf(fo), [fi]), L.lidFrameY0, L.lidFrameY1, 0.8), C.lidFrame);
 
-      // clear dome: thin arch extruded along X + flat end caps
-      var outer = domeOutline(0), inner = domeOutline(th);
-      var arch = [V2(zf, y0)].concat(outer).concat([V2(zr, y0), V2(zr + th, y0)]).concat(inner.slice().reverse()).concat([V2(zf - th, y0)]);
-      add(body, 'lid_dome', extrudeX(shapeOf(arch), -L.domeHalfX, L.domeHalfX, 0, 48), C.dome);
-      var cap = [V2(zf, y0)].concat(outer).concat([V2(zr, y0)]);
+      // clear dome: thin arch extruded along X + flat end caps. Dome and caps stand 0.5 down inside the frame, and the
+      // arch stops 0.35 short of each cap, so no dome face lies in the plane of a frame or cap face (z-fighting)
+      var outer = domeOutline(0), inner = domeOutline(th), ys = y0 - 0.5, dx = L.domeHalfX - 0.35;
+      var arch = [V2(zf, ys)].concat(outer).concat([V2(zr, ys), V2(zr + th, ys)]).concat(inner.slice().reverse()).concat([V2(zf - th, ys)]);
+      add(body, 'lid_dome', extrudeX(shapeOf(arch), -dx, dx, 0, 48), C.dome);
+      var cap = [V2(zf, ys)].concat(outer).concat([V2(zr, ys)]);
       add(body, 'lid_endCapL', extrudeX(shapeOf(cap), -L.domeHalfX - 2.6, -L.domeHalfX, 0, 48), C.domeEdge);
       add(body, 'lid_endCapR', extrudeX(shapeOf(cap), L.domeHalfX, L.domeHalfX + 2.6, 0, 48), C.domeEdge);
 
@@ -941,8 +945,9 @@
       add(body, 'lid_frontKnob', cylY(7, 4, 32), { color: 0xc9ced3, rough: 0.3, metal: 0.4 }, V(0, y0 + 2, 133));
       add(body, 'lid_frontKnobInset', cylY(3, 0.6, 20), { color: 0x2b2e32, rough: 0.5 }, V(0, y0 + 4.1, 133));
       [-130, -42, 42, 130].forEach(function (x, i) {
-        add(body, 'lid_hingeBracket' + (i + 1), rbox(16, 6.5, 8, 1.2), C.black, V(x, L.hinge.y + 1.5, L.hinge.z + 4.5));
-        add(body, 'lid_hingeKnuckle' + (i + 1), cylX(3.3, 16, 16), C.black, L.hinge.clone());
+        // bracket 0.4 behind the dome's rear face; each knuckle on the rod under its own bracket, 0.4 narrower
+        add(body, 'lid_hingeBracket' + (i + 1), rbox(16, 6.5, 8, 1.2), C.black, V(x, L.hinge.y + 1.5, L.hinge.z + 4.1));
+        add(body, 'lid_hingeKnuckle' + (i + 1), cylX(3.3, 15.2, 16), C.black, V(x, L.hinge.y, L.hinge.z));
       });
       anchors.lidFront = V(0, y0 + 4.2, 133);
       anchors.lidHinge = L.hinge.clone();

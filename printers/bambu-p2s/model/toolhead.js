@@ -103,6 +103,13 @@
       return new THREE.MeshStandardMaterial(p);
     }
     function ALU() { return M(C.alu, 0.36, 0.75); }
+    // depth bias for thin details sitting on (or a hair above) another surface: they win the depth test
+    // instead of flickering against it (z-fighting)
+    function PO(extra) {
+      var p = { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 };
+      if (extra) { for (var k in extra) { if (Object.prototype.hasOwnProperty.call(extra, k)) p[k] = extra[k]; } }
+      return p;
+    }
 
     /* ======================================================== mesh helpers */
     function mk(geom, mat, name, parent, x, y, z) {
@@ -346,7 +353,7 @@
       mk(orient(head, axis), M(color, 0.35, metal === undefined ? 0.85 : metal), name + '_head', s);
       var sock = new THREE.CylinderGeometry(r * 0.42, r * 0.42, h * 0.6, 6);
       sock.translate(0, h - h * 0.3 + 0.03, 0);
-      mk(orient(sock, axis), M(C.socket, 0.9, 0), name + '_socket', s);
+      mk(orient(sock, axis), M(C.socket, 0.9, 0, PO()), name + '_socket', s);
       return s;
     }
 
@@ -418,7 +425,7 @@
     var fcMag = part('frontCoverMagnets', grp('frontCoverMagnets', fc));
     [-19.6, 35.6].forEach(function (mx, si) {
       [40, 58, 76, 94].forEach(function (my, i) {
-        mk(orient(lathe(ringPts(0, 2.3, 0, 0.7), 20), 'z-'), M(C.magnet, 0.3, 0.9),
+        mk(orient(lathe(ringPts(0, 2.3, 0, 1.0), 20), 'z-'), M(C.magnet, 0.3, 0.9),
           'frontCoverMagnets_' + (si ? 'R' : 'L') + (i + 1), fcMag, mx, my, 3.6);
       });
     });
@@ -427,11 +434,11 @@
     // four mounting screws and its short cable to the grommet (approximate; [HO] says the blower is
     // part of the front cover assembly).
     var pfb = part('partFanBack', grp('partFanBack', fc));
-    mk(new THREE.CircleGeometry(23.6, 40).rotateY(PI), M(0x2a2d30, 0.7, 0.05), 'partFanBack_plate', pfb, L.fan.x, L.fan.y, 3.5);
+    mk(new THREE.CircleGeometry(23.6, 40).rotateY(PI), M(0x2a2d30, 0.7, 0.05), 'partFanBack_plate', pfb, L.fan.x, L.fan.y, 3.2);
     [[-17.5, -17.5], [17.5, -17.5], [17.5, 17.5], [-17.5, 17.5]].forEach(function (o, i) {
-      screw(pfb, 'partFanBack_screw' + (i + 1), V(L.fan.x + o[0], L.fan.y + o[1], 3.5), 'z-', 1.3, 0.8, C.black, 0.5);
+      screw(pfb, 'partFanBack_screw' + (i + 1), V(L.fan.x + o[0], L.fan.y + o[1], 3.2), 'z-', 1.3, 0.8, C.black, 0.5);
     });
-    mk(tubeGeo([V(L.fan.x + 21, L.fan.y + 10, 3.2), V(27, 85, 3.0), V(31.5, 97, 3.0), V(33, 102.4, 3.1)], 0.7, 5),
+    mk(tubeGeo([V(L.fan.x + 21, L.fan.y + 10, 2.9), V(27, 85, 2.7), V(31.5, 97, 2.7), V(33, 102.4, 2.8)], 0.7, 5),
       M(C.wire, 0.5, 0), 'partFanBack_cable', pfb);
 
     /* ---- part-cooling blower (5815) seen through the round opening ---- */
@@ -452,7 +459,7 @@
       }
       mk(mergeGeo(list), M(C.blade, 0.55, 0.05), 'fan_blades', fan);
     })();
-    var hub = lathe([[0, 35.2], [6, 35.05], [10.5, 34.6], [13.6, 33.8], [14.9, 32.6], [15.2, 31.2], [15.2, 21], [0, 21]], 48);
+    var hub = lathe([[0, 35.2], [6, 35.05], [10.5, 34.6], [13.6, 33.8], [14.9, 32.6], [15.2, 31.2], [15.2, 20.6], [0, 20.6]], 48);
     mk(orient(hub, 'z+'), M(C.hub, 0.45, 0.1), 'fan_hub', fan);
     mk(new THREE.CircleGeometry(0.55, 12), M(0x0a0a0a, 0.9, 0), 'fan_hubDot1', fan, -1.6, 3.2, 35.22);
     mk(new THREE.CircleGeometry(0.55, 12), M(0x0a0a0a, 0.9, 0), 'fan_hubDot2', fan, 0.4, -1.7, 35.22);
@@ -462,10 +469,10 @@
     // smooth rounded "chin": large bottom-front fillet on the sides, soft (bevelled) edges everywhere
     var BEV = { bevelThickness: 1.1, bevelSegments: 3 };
     var bandSide = [[-4, 6]].concat(arcPts(31.3, 13, 7, -HALF, 0, 8))
-      .concat([[38.3, 29.4], [18, 29.4], [12, 23.4], [-4, 23.4]]);
+      .concat([[38.3, 19.6], [38.0, 19.9], [38.0, 29.4], [18, 29.4], [12, 23.4], [-4, 23.4]]);
     mk(ext('zy', bandSide, null, -23.3, -20.8, 1.8, BEV), M(C.band, 0.65, 0.05), 'logoBand_sideL', band);
     mk(ext('zy', bandSide, null, 36.8, 39.3, 1.8, BEV), M(C.band, 0.65, 0.05), 'logoBand_sideR', band);
-    mk(ext('xy', rrPts(-23.0, 19.4, 39.0, 29.4, 0.3, 2), null, 35.3, 38.3, 1.6, BEV), M(C.band, 0.65, 0.05), 'logoBand_frontUpper', band);
+    mk(ext('xy', rrPts(-23.0, 19.4, 39.0, 29.2, 0.3, 2), null, 35.3, 38.3, 1.6, BEV), M(C.band, 0.65, 0.05), 'logoBand_frontUpper', band);
     var bandLow = [[-23.0, 19.4]].concat(arcPts(-20.0, 9, 3, PI, 1.5 * PI, 4))
       .concat([[-11.6, 6]]).concat(arcPts(-9.1, 12.6, 2.5, PI, HALF, 4))
       .concat(arcPts(6.4, 12.6, 2.5, HALF, 0, 4)).concat([[8.9, 6], [19.7, 6]])
@@ -478,7 +485,7 @@
 
     /* ---- angular air-duct outlet (dark cavities behind the notches) ---- */
     var duct = part('ductSlot', grp('ductSlot', fc));
-    var dmat = function () { return M(C.duct, 0.85, 0, { side: THREE.DoubleSide }); };
+    var dmat = function () { return M(C.duct, 0.85, 0, PO({ side: THREE.DoubleSide })); };
     // second notch: ramp + back wall + side walls
     mk(quad(V(19.8, 15.0, 35.1), V(26.4, 15.0, 35.1), V(26.4, 19.2, 24), V(19.8, 19.2, 24)), dmat(), 'ductSlot_ramp2', duct);
     mk(quad(V(19.8, 7.4, 24), V(26.4, 7.4, 24), V(26.4, 19.2, 24), V(19.8, 19.2, 24)), dmat(), 'ductSlot_back2', duct);
@@ -512,7 +519,7 @@
     mk(rbox(L.win.x0, L.win.x1, 104, 113.6, -9.2, -8, 0.2), M(C.frame, 0.6, 0.05), 'middleFrame_ribWall', mf);
     mk(ext('xz', [[L.win.x0, -8], [15, -8], [15, -3.6], [L.win.x0, -3.6]], null, 107, 108, 0), M(C.frame, 0.6, 0.05), 'middleFrame_ribLedge', mf);
     [-10, -4.5, 1, 6.5, 12].forEach(function (rx, i) {
-      mk(ext('zy', [[-8, 115.6], [-8, 108], [-3.6, 108]], null, rx - 0.55, rx + 0.55, 0), M(C.frame, 0.55, 0.05), 'middleFrame_rib' + (i + 1), mf);
+      mk(ext('zy', [[-8.3, 115.6], [-8.3, 108], [-3.6, 108]], null, rx - 0.55, rx + 0.55, 0), M(C.frame, 0.55, 0.05), 'middleFrame_rib' + (i + 1), mf);
     });
     // side plates with half-round cut-outs where the X rods pass (rear edge)
     // the light-grey side panels run down to y ~20 (photos), hiding the dark carriage behind them
@@ -527,8 +534,8 @@
     mk(ext('zy', mfSide, vents, L.xr - 2.5, L.xr, 0.5, { bevelSegments: 1 }), M(C.frame, 0.55, 0.05), 'middleFrame_sideR', mf);
     // front corner bosses + screws (visible only with the front cover off, as in the wiki photos)
     [[-17.9, 110.6], [33.9, 110.6]].forEach(function (b, i) {
-      mk(orient(lathe(ringPts(0, 3.1, L.win.z1 - 8, L.win.z1), 24), 'z+'), M(C.frame, 0.55, 0.05), 'middleFrame_boss' + (i + 1), mf, b[0], b[1], 0);
-      screw(mf, 'middleFrame_screwFront' + (i + 1), V(b[0], b[1], L.win.z1), 'z+', 2.1, 1.1, C.steel);
+      mk(orient(lathe(ringPts(0, 3.1, L.win.z1 - 8, L.win.z1 - 0.3), 24), 'z+'), M(C.frame, 0.55, 0.05), 'middleFrame_boss' + (i + 1), mf, b[0], b[1], 0);
+      screw(mf, 'middleFrame_screwFront' + (i + 1), V(b[0], b[1], L.win.z1 - 0.3), 'z+', 2.1, 1.1, C.steel);
     });
     // two screw heads low on each side, just above the panel's bottom edge (photos 230301 / 230048), + the top pair
     [[-16, 25], [-32, 25], [-18, 103]].forEach(function (s, i) {
@@ -540,8 +547,8 @@
     var frMag = part('frameMagnets', grp('frameMagnets', mf));
     [-21.75, 37.75].forEach(function (mx, si) {
       [40, 58, 76, 94].forEach(function (my, i) {
-        mk(orient(lathe(ringPts(0, 1.0, 0, 0.25), 14), 'z+'), M(C.magnet, 0.3, 0.9),
-          'frameMagnets_' + (si ? 'R' : 'L') + (i + 1), frMag, mx, my, 3.85);
+        mk(orient(lathe(ringPts(0, 1.0, 0, 0.75), 14), 'z+'), M(C.magnet, 0.3, 0.9),
+          'frameMagnets_' + (si ? 'R' : 'L') + (i + 1), frMag, mx, my, 3.6);
       });
     });
 
@@ -549,7 +556,7 @@
     var topOpening = part('topOpening', grp('topOpening', group));
     var rim = [[L.win.x0 - 1.2, L.win.z1], [L.win.x0 - 1.2, L.win.z0 - 1.2], [L.win.x1 + 1.2, L.win.z0 - 1.2],
       [L.win.x1 + 1.2, L.win.z1], [L.win.x1, L.win.z1], [L.win.x1, L.win.z0], [L.win.x0, L.win.z0], [L.win.x0, L.win.z1]];
-    mk(ext('xz', rim, null, L.yt, L.yt + 0.12, 0), M(C.frame, 0.5, 0.05), 'topOpening_rim', topOpening);
+    mk(ext('xz', rim, null, L.yt, L.yt + 0.12, 0), M(C.frame, 0.5, 0.05, PO()), 'topOpening_rim', topOpening);
     mk(rbox(L.win.x0, L.win.x0 + 0.6, 108.5, L.yt, L.win.z0, L.win.z1, 0.1), M(C.frame, 0.6, 0.05), 'topOpening_wallL', topOpening);
     mk(rbox(L.win.x1 - 0.6, L.win.x1, 108.5, L.yt, L.win.z0, L.win.z1, 0.1), M(C.frame, 0.6, 0.05), 'topOpening_wallR', topOpening);
     mk(rbox(L.win.x0 + 0.6, L.win.x1 - 0.6, 113.4, L.yt, L.win.z0, L.win.z0 + 0.6, 0.1), M(C.frame, 0.6, 0.05), 'topOpening_wallRear', topOpening);
@@ -557,22 +564,22 @@
     /* ---- cable-chain mount (grommet in the round hole at the rear-left of the top) ---- */
     var chainMount = part('chainMount', grp('chainMount', group));
     mk(lathe([[4.6, 109], [6.3, 109], [6.3, 116.25], [5.8, 116.5], [4.6, 116.5], [4.6, 109]], 32), M(C.black, 0.7, 0), 'chainMount_grommet', chainMount, L.chain.x, 0, L.chain.z);
-    mk(lathe(ringPts(0, 4.7, 109, 109.6), 24), M(0x0c0c0c, 0.9, 0), 'chainMount_floor', chainMount, L.chain.x, 0, L.chain.z);
+    mk(lathe(ringPts(0, 4.7, 109.3, 109.6), 24), M(0x0c0c0c, 0.9, 0), 'chainMount_floor', chainMount, L.chain.x, 0, L.chain.z);
 
     /* ============================================================= REAR COVER */
     var rc = part('rearCover', grp('rearCover', group));
     var zRT = -51;  // where the rounded top-rear edge starts
-    mk(ext('xy', shoulderL, null, zRT, L.zRod, 0.35), M(C.rear, 0.6, 0.05), 'rearCover_shoulderL', rc);
-    mk(ext('xy', shoulderR, null, zRT, L.zRod, 0.35), M(C.rear, 0.6, 0.05), 'rearCover_shoulderR', rc);
+    mk(ext('xy', shoulderL, null, zRT, L.zRod + 0.3, 0.35), M(C.rear, 0.6, 0.05), 'rearCover_shoulderL', rc);
+    mk(ext('xy', shoulderR, null, zRT, L.zRod + 0.3, 0.35), M(C.rear, 0.6, 0.05), 'rearCover_shoulderR', rc);
     mk(ext('xz', [[-16, zRT], [32, zRT], [32, L.zRod], [-16, L.zRod]], null, 113.5, L.yt, 0.3), M(C.rear, 0.6, 0.05), 'rearCover_top', rc);
     mk(ext('zy', annSectorPts(zRT, 109, 4.5, 7, HALF, PI, 10), null, -16, 32, 0), M(C.rear, 0.6, 0.05), 'rearCover_roundEdge', rc);
     [[-16, -HALF], [32, PI]].forEach(function (o, i) {
       mk(new THREE.SphereGeometry(7, 12, 8, o[1], HALF, 0, HALF), M(C.rear, 0.6, 0.05), 'rearCover_corner' + (i + 1), rc, o[0], 109, zRT);
     });
-    var rcSide = [[-55.5, 20], [L.zRod, 20]]
+    var rcSide = [[-55.8, 20], [L.zRod, 20]]
       .concat(arcPts(L.zRod, L.yRodLo, L.rodCut, -HALF, -1.5 * PI, 12))
       .concat(arcPts(L.zRod, L.yRodHi, L.rodCut, -HALF, -1.5 * PI, 12))
-      .concat([[L.zRod, 109], [-55.5, 109]]);
+      .concat([[L.zRod, 109], [-55.8, 109]]);
     mk(ext('zy', rcSide, null, L.xl, L.xl + 2.5, 0.5), M(C.rear, 0.6, 0.05), 'rearCover_sideL', rc);
     mk(ext('zy', rcSide, null, L.xr - 2.5, L.xr, 0.5), M(C.rear, 0.6, 0.05), 'rearCover_sideR', rc);
     var grid = [];
@@ -612,12 +619,12 @@
      * Position APPROXIMATE (pinion meshes with the yellow drive gear). */
     var mot = part('extruderMotor', grp('extruderMotor', group));
     var MOT = V(6.2, 75.5, 0);
-    mk(orient(lathe([[0, -30], [15, -30], [15, -12.6], [14.4, -11.95], [0, -11.95]], 40), 'z+'),
+    mk(orient(lathe([[0, -30], [15, -30], [15, -12.25], [14.4, -11.6], [0, -11.6]], 40), 'z+'),
       M(0x2e3134, 0.45, 0.35), 'extruderMotor_body', mot, MOT.x, MOT.y, 0);
-    mk(orient(lathe(ringPts(10.6, 11.4, -11.96, -11.9), 40), 'z+'), M(0x111214, 0.7, 0.1), 'extruderMotor_ring', mot, MOT.x, MOT.y, 0);
-    mk(orient(new THREE.CylinderGeometry(2.4, 2.4, 11.2, 12).translate(0, -6.3, 0), 'z+'), M(C.steel, 0.35, 0.85), 'extruderMotor_pinion', mot, MOT.x, MOT.y, 0);
+    mk(orient(lathe(ringPts(10.6, 11.4, -12.8, -11.3), 40), 'z+'), M(0x111214, 0.7, 0.1), 'extruderMotor_ring', mot, MOT.x, MOT.y, 0);
+    mk(orient(new THREE.CylinderGeometry(2.4, 2.4, 12.3, 12).translate(0, -6.85, 0), 'z+'), M(C.steel, 0.35, 0.85), 'extruderMotor_pinion', mot, MOT.x, MOT.y, 0);
     [[-9.6, 8.2], [9.6, -8.2]].forEach(function (o, i) {
-      screw(mot, 'extruderMotor_screw' + (i + 1), V(MOT.x + o[0], MOT.y + o[1], -11.95), 'z+', 1.7, 0.8, C.black, 0.5);
+      screw(mot, 'extruderMotor_screw' + (i + 1), V(MOT.x + o[0], MOT.y + o[1], -11.6), 'z+', 1.7, 0.8, C.black, 0.5);
     });
     mk(tubeGeo([V(MOT.x - 14.8, MOT.y + 2, -20), V(-12, 79, -21), V(-17.6, 80, -22)], 1.1, 6), M(C.wire, 0.5, 0), 'extruderMotor_cable', mot);
 
@@ -626,8 +633,8 @@
      * [EX] "2 bearings ... on the Extruder Unit Front Cover and the Toolhead Carriage", [EC]. */
     var dbr = part('driveBearing', grp('driveBearing', group));
     parts.extruderBearing = dbr;
-    mk(orient(lathe(ringPts(1.25, 3.0, 0, 1.4), 24), 'z+'), M(C.steel, 0.28, 0.9), 'driveBearing_ring', dbr, -5.7, 73.3, -11.9);
-    mk(orient(lathe(ringPts(1.6, 2.5, 1.38, 1.46), 24), 'z+'), M(0x3a3d40, 0.6, 0.2), 'driveBearing_seal', dbr, -5.7, 73.3, -11.9);
+    mk(orient(lathe(ringPts(1.25, 3.0, 0, 1.4), 24), 'z+'), M(C.steel, 0.28, 0.9), 'driveBearing_ring', dbr, -5.7, 73.3, -11.6);
+    mk(orient(lathe(ringPts(1.6, 2.5, 1.38, 1.46), 24), 'z+'), M(0x3a3d40, 0.6, 0.2, PO()), 'driveBearing_seal', dbr, -5.7, 73.3, -11.6);
 
     /* ---- hotend fan (black block right of the hotend) + its air duct on the left [HA][ES] ----
      * The v2 block is split at its seam: left = hotendFanDuct (two BT2x5 screws, screw post the heater
@@ -635,16 +642,16 @@
     var hf = part('hotendFan', grp('hotendFan', group));
     var hfd = part('hotendFanDuct', grp('hotendFanDuct', hf));
     parts.hotendAirDuct = hfd;
-    mk(ext('xy', [[9.4, 26.8], [20.4, 26.8], [20.4, 57.4], [14.6, 57.4], [9.4, 52.2]], null, -10, 9.6, 0.6),
+    mk(ext('xy', [[9.4, 26.8], [20.4, 26.8], [20.4, 57.4], [14.6, 57.4], [9.4, 52.2]], null, -10, 9.1, 0.6),
       M(C.black, 0.55, 0.05), 'hotendFanDuct_body', hfd);
-    screw(hfd, 'hotendFanDuct_screw1', V(15.0, 30.4, 9.6), 'z+', 1.3, 0.8, C.black, 0.5);
-    screw(hfd, 'hotendFanDuct_screw2', V(17.4, 53.6, 9.6), 'z+', 1.3, 0.8, C.black, 0.5);
+    screw(hfd, 'hotendFanDuct_screw1', V(15.0, 30.4, 9.1), 'z+', 1.3, 0.8, C.black, 0.5);
+    screw(hfd, 'hotendFanDuct_screw2', V(17.4, 53.6, 9.1), 'z+', 1.3, 0.8, C.black, 0.5);
     mk(new THREE.CylinderGeometry(1.1, 1.1, 4.6, 12).translate(12.4, 24.6, 7.4), M(C.black, 0.5, 0.05), 'hotendFanDuct_post', hfd);
-    mk(ext('xy', [[20.9, 26.8], [32.4, 26.8], [32.4, 57.4], [20.9, 57.4]], null, -10, 9.6, 0.6),
+    mk(ext('xy', [[20.9, 26.8], [32.4, 26.8], [32.4, 57.4], [20.9, 57.4]], null, -10, 9.1, 0.6),
       M(C.black, 0.55, 0.05), 'hotendFan_body', hf);
-    mk(bx(20.3, 21.0, 27.2, 57.0, -9.6, 9.4), M(0x0a0a0a, 0.9, 0), 'hotendFan_gap', hf);
-    mk(rbox(20.4, 20.9, 27.2, 57.0, 9.4, 9.75, 0.1), M(0x0a0a0a, 0.9, 0), 'hotendFan_seam', hf);
-    screw(hf, 'hotendFan_screw', V(29.4, 54.0, 9.6), 'z+', 1.3, 0.8, C.black, 0.5);
+    mk(bx(20.3, 21.0, 27.2, 57.0, -9.6, 8.9), M(0x0a0a0a, 0.9, 0), 'hotendFan_gap', hf);
+    mk(rbox(20.4, 20.9, 27.2, 57.0, 8.9, 9.25, 0.1), M(0x0a0a0a, 0.9, 0), 'hotendFan_seam', hf);
+    screw(hf, 'hotendFan_screw', V(29.4, 54.0, 9.1), 'z+', 1.3, 0.8, C.black, 0.5);
 
     /* ============================================================ EXTRUDER
      * parts.extruder = the whole unit that lifts off the carriage (state extruder 'off' / 'open'):
@@ -654,7 +661,7 @@
     var ex = part('extruderBlock', grp('extruderBlock', exAssy));
     // small-cover window in the body (behind the small cover) onto the filament channel [EC] 3.1
     var WIN = { x0: -9.6, x1: 1.6, y0: 58.9, y1: 69.1 };
-    mk(ext('xy', rrPts(-12.5, 57.6, 30.3, L.extTop, 1, 3), [rrPts(WIN.x0, WIN.y0, WIN.x1, WIN.y1, 0.8, 2)], -12, 6.2, 0.6),
+    mk(ext('xy', rrPts(-12.5, 57.6, 30.3, L.extTop, 1, 3), [rrPts(WIN.x0, WIN.y0, WIN.x1, WIN.y1, 0.8, 2)], -12.3, 6.2, 0.6),
       M(C.black, 0.55, 0.05), 'extruderBlock_body', ex);
     mk(ext('xy', rrPts(-14.4, 69.9, 6.8, L.extTop, 0.8, 3), null, 6, 8, 0.35), M(C.black, 0.5, 0.05), 'extruderBlock_frontPlateL', ex);
     mk(ext('xy', [[13.9, L.extTop], [34.3, L.extTop], [34.3, 83.2], [30.3, 83.2], [30.3, 62.8], [13.9, 62.8]], null, 6, 8, 0.35),
@@ -704,7 +711,7 @@
     mk(bx(-2.3, -1.15, WIN.y0, WIN.y1, -5.6, 1.4), M(0x464a4f, 0.65, 0.05), 'filamentChannel_railL', chn);
     mk(bx(1.15, 2.3, WIN.y0, WIN.y1, -5.6, 1.4), M(0x464a4f, 0.65, 0.05), 'filamentChannel_railR', chn);
     // channelFilament: a filament piece in the channel (visible only through the open window)
-    var chf = part('channelFilament', mk(rod(V(0, 57.7, 0), V(0, 71.5, 0), 0.875, 12), M(C.pla, 0.5, 0), 'channelFilament', exAssy));
+    var chf = part('channelFilament', mk(rod(V(0, 58.0, 0), V(0, 71.5, 0), 0.875, 12), M(C.pla, 0.5, 0), 'channelFilament', exAssy));
 
     /* ---- yellow drive gear (inside the extruder; teeth peek out on the left) ---- */
     var DG = V(-5.7, 73.3, 0);
@@ -721,7 +728,7 @@
       }
       mk(ext('xy', pts, [circlePts(0, 0, 1.25, 12)], -4.6, -0.4, 0.2, { crease: 30 }), M(C.gear, 0.45, 0.05), 'driveGear_teeth', dg);
       mk(orient(lathe(ringPts(1.25, 3.2, -0.4, 1.0), 24), 'z+'), M(C.gear, 0.45, 0.05), 'driveGear_hub', dg);
-      mk(orient(lathe(ringPts(0, 1.25, -6, 8), 16), 'z+'), M(C.steel, 0.3, 0.9), 'driveGear_shaft', dg);
+      mk(orient(lathe(ringPts(0, 1.25, -6, 7.7), 16), 'z+'), M(C.steel, 0.3, 0.9), 'driveGear_shaft', dg);
       // hobbed drive wheel right on the filament path
       mk(orient(lathe(ringPts(1.25, 4.75, 1.2, 4.4), 24), 'z+'), M(C.steel, 0.35, 0.9), 'driveGear_hobbedWheel', dg);
     })();
@@ -763,10 +770,10 @@
     var fs = part('filamentSensor', grp('filamentSensor', sensorLift));
     mk(ext('xy', rrPts(-6, 86, 6, 97.9, 0.8, 3), null, -6.5, 6.5, 0.35), M(C.blackSoft, 0.5, 0.05), 'filamentSensor_block', fs);
     mk(rbox(-7.5, -6.2, 86.5, 98.3, -6, 6.8, 0.2), M(C.pcb, 0.5, 0.1), 'filamentSensor_pcb', fs);
-    mk(rbox(-7.55, -6.15, 98.0, 98.35, -2, 4.5, 0.05), M(C.gold, 0.35, 0.9), 'filamentSensor_pads', fs);
+    mk(rbox(-7.55, -6.15, 98.0, 98.35, -2, 4.5, 0.05), M(C.gold, 0.35, 0.9, PO()), 'filamentSensor_pads', fs);
     var seat = new THREE.RingGeometry(3.75, 5.5, 40);
     seat.rotateX(-HALF);
-    mk(seat, M(0x080808, 0.95, 0), 'filamentSensor_seatShadow', fs, 0, 97.93, 0);
+    mk(seat, M(0x080808, 0.95, 0, PO()), 'filamentSensor_seatShadow', fs, 0, 97.93, 0);
     // filamentSensorScrews: the two black BT2-5 screws (H1.5) on the sensor block [EX][EC]; position APPROXIMATE
     var fss = part('filamentSensorScrews', grp('filamentSensorScrews', fs));
     [[-4.6, -4.8], [4.6, -4.8]].forEach(function (p, i) {
@@ -776,20 +783,20 @@
     // over into the white lidded connector on the interface board [TH][EX] (v2 strip + new loop).
     var fsr = part('filamentSensorRibbon', grp('filamentSensorRibbon', fs));
     parts.sensorFpc = fsr;
-    mk(rbox(3, 7.5, 97.0, 103.5, -7.35, -7.12, 0.05), M(0x111111, 0.6, 0), 'filamentSensor_fpc', fsr);
-    mk(ribbonGeo([V(5.25, 102.8, -7.15), V(5.3, 105.6, -7.0), V(6.8, 107.3, -6.9), V(9.4, 107.4, -6.8), V(10.9, 106.1, -6.6), V(10.9, 104.7, -6.5)],
+    mk(rbox(3, 7.5, 98.0, 103.5, -6.7, -6.4, 0.05), M(0x111111, 0.6, 0), 'filamentSensor_fpc', fsr);
+    mk(ribbonGeo([V(5.25, 103.5, -6.55), V(5.3, 105.6, -6.55), V(6.8, 107.3, -6.55), V(9.4, 107.4, -6.55), V(10.9, 106.1, -6.55), V(10.9, 103.9, -6.55)],
       3.6, 0.22, { normal: V(0, 0, 1) }), M(0x111111, 0.6, 0, { side: THREE.DoubleSide }), 'filamentSensorRibbon_loop', fsr);
 
     /* ================================================================ COLLAR
      * Black push-to-connect fitting: a body ring plus the collet LIP you press DOWN.
      */
     var collar = part('collar', grp('collar', sensorLift));
-    mk(lathe([[2.05, 97.5], [3.75, 97.5], [3.75, 99.95], [2.05, 99.95], [2.05, 97.5]], 48), M(C.collar, 0.55, 0.05), 'collar_body', collar);
-    mk(lathe([[2.05, 99.95], [4.8, 99.95], [5.05, 100.2], [5.1, 100.5], [5.1, 101.2], [4.95, 101.5],
-      [4.6, L.collarTop], [2.7, L.collarTop], [2.3, 101.55], [2.05, 101.3], [2.05, 99.95]], 48),
+    mk(lathe([[2.3, 97.5], [3.75, 97.5], [3.75, 99.95], [2.3, 99.95], [2.3, 97.5]], 48), M(C.collar, 0.55, 0.05), 'collar_body', collar);
+    mk(lathe([[2.3, 99.95], [4.8, 99.95], [5.05, 100.2], [5.1, 100.5], [5.1, 101.2], [4.95, 101.5],
+      [4.6, L.collarTop], [2.7, L.collarTop], [2.45, 101.55], [2.3, 101.3], [2.3, 99.95]], 48),
     M(C.collarLip, 0.32, 0.1), 'collar_lip', collar);
     // fine grip ridge on top of the lip
-    mk(lathe(ringPts(3.45, 3.75, L.collarTop - 0.01, L.collarTop + 0.12), 48), M(0x1d1e20, 0.4, 0.1), 'collar_ridge', collar);
+    mk(lathe(ringPts(3.45, 3.75, L.collarTop - 0.01, L.collarTop + 0.12), 48), M(0x1d1e20, 0.4, 0.1, PO()), 'collar_ridge', collar);
 
     /* ======================================================= PRESSURE SCREW */
     var PS = V(10.3, 0, -1.5);
@@ -798,15 +805,15 @@
     mk(lathe([[0, 97.6], [3.0, 97.6], [3.0, 100.05], [2.7, 100.5], [0, 100.5]], 32), M(C.black, 0.35, 0.6), 'pressureScrew_head', ps);
     var hex = new THREE.CylinderGeometry(1.3, 1.3, 1.5, 6);
     hex.translate(0, 99.8, 0);
-    mk(hex, M(C.socket, 0.9, 0), 'pressureScrew_socket', ps);
+    mk(hex, M(C.socket, 0.9, 0, PO()), 'pressureScrew_socket', ps);
     mk(new THREE.CylinderGeometry(1.0, 1.0, 3.2, 10).translate(0, 96.0, 0), M(C.steel, 0.35, 0.85), 'pressureScrew_thread', ps);
 
     /* ===================================================== INTERFACE BOARD */
     var ib = part('interfaceBoard', grp('interfaceBoard', group));
     // dark: Bambu's cover-off photos show black parts here, no green board in view
-    mk(rbox(-14, 32, 96, 108, -8.6, -7.4, 0.3), M(0x1c1f21, 0.5, 0.1), 'interfaceBoard_pcb', ib);
+    mk(rbox(-13.6, 32, 96, 107.6, -8.6, -7.4, 0.3), M(0x1c1f21, 0.5, 0.1), 'interfaceBoard_pcb', ib);
     var fpcConn = part('fpcConnector', mk(rbox(8.5, 13.3, 101.8, 104.6, -7.4, -5.6, 0.2), M(C.white, 0.6, 0), 'interfaceBoard_fpcConnector', ib));
-    [[-9, 104.5], [-1, 105.6], [-11, 100.2], [3.5, 100.6]].forEach(function (q, i) {
+    [[-9, 104.5], [-1, 105.6], [-11, 100.2], [0.6, 100.6]].forEach(function (q, i) {
       mk(rbox(q[0] - 1.2, q[0] + 1.2, q[1] - 0.8, q[1] + 0.8, -7.4, -6.9, 0.1), M(0x111214, 0.5, 0.2), 'interfaceBoard_ic' + (i + 1), ib);
     });
     // fpcLatch: the small black hinged cover on the white connector that holds the sensor flex cable
@@ -882,11 +889,11 @@
     var levIn = levPiv.inner;
     var handle = [[3, 58], [16, 58]].concat(arcPts(9.5, 95, 6.5, 0, PI, 10));
     mk(ext('zy', handle, null, -30.2, -23.5, 0.9), M(C.lever, 0.5, 0.05), 'cutterLever_handle', levIn);
-    mk(ext('zy', stadiumPts(9.5, 80, 26, 3.4, HALF, 5), null, -30.45, -30.0, 0), M(C.leverGroove, 0.7, 0.05), 'cutterLever_grip', levIn);
+    mk(ext('zy', stadiumPts(9.5, 80, 26, 3.4, HALF, 5), null, -30.45, -30.0, 0), M(C.leverGroove, 0.7, 0.05, PO()), 'cutterLever_grip', levIn);
     mk(ext('xy', capsulePts(-26.8, 58.5, -16.8, 38.5, 3.3, 8), null, 11.6, 15, 0.5), M(C.lever, 0.5, 0.05), 'cutterLever_arm', levIn);
     mk(orient(lathe(ringPts(0, 1.25, 0, 1.0), 16), 'z+'), M(C.steel, 0.3, 0.9), 'cutterLever_pin', levIn, -15.4, 46.6, 15);
     // blade holder tab: carries the blade's two pins in open-ended slots [CL] step 3
-    mk(rbox(-24.8, -16.2, 59.35, 60.6, -2.6, 4.2, 0.4), M(C.lever, 0.5, 0.05), 'cutterLever_bladeHolder', levIn);
+    mk(rbox(-24.8, -16.2, 59.35, 60.6, -2.6, 4.4, 0.4), M(C.lever, 0.5, 0.05), 'cutterLever_bladeHolder', levIn);
     // cutterMagnet: small round magnet in the upper handle, on the face toward the filament sensor
     // (approximate position, from the content request; the sensor reads the lever through it)
     var cmag = part('cutterMagnet', grp('cutterMagnet', levIn));
@@ -896,7 +903,7 @@
     // (own pivot group with the lever's pivot, so highlighting the lever does not light the blade)
     var bladePiv = pivotGroup('cutterBladePivot', group, PIV);
     var blade = part('cutterBlade', grp('cutterBlade', bladePiv.inner));
-    mk(ext('xz', [[-24.0, -1.8], [-3.2, -1.8], [-0.9, 0.6], [-0.9, 3.6], [-24.0, 3.6]], null, 58.75, 59.3, 0),
+    mk(ext('xz', [[-24.0, -1.8], [-3.2, -1.8], [-0.9, 0.6], [-0.9, 3.2], [-24.0, 3.2]], null, 58.75, 59.3, 0),
       M(C.blade2, 0.22, 0.95), 'cutterBlade_plate', blade);
     [-21.8, -17.6].forEach(function (x, i) {
       mk(rod(V(x, 58.1, 0.9), V(x, 60.3, 0.9), 0.55, 10), M(C.steel, 0.3, 0.9), 'cutterBlade_pin' + (i + 1), blade);
@@ -921,18 +928,18 @@
      */
     var hb = part('heatingBlock', grp('heatingBlock', group));
     parts.heatingBase = hb; parts.heatingAssembly = hb;
-    mk(rbox(-8, 8, 8, 55.8, -11.6, -9.4, 0.5), ALU(), 'heatingBlock_backPlate', hb);
+    mk(rbox(-8, 8, 8, 55.5, -11.3, -9.4, 0.5), ALU(), 'heatingBlock_backPlate', hb);
     mk(ext('xz', [[-12, -11.6], [9.3, -11.6], [9.3, 8.6], [7.4, 8.6], [7.4, -8.0], [-8.2, -8.0], [-8.2, 8.6], [-12, 8.6]], null, 53.5, 55.8, 0.25),
       ALU(), 'heatingBlock_flange', hb);
     mk(rbox(-12, -10.85, 36, 53.5, -11.6, -6.6, 0.3), ALU(), 'heatingBlock_cheekL', hb);
     mk(rbox(7.6, 9.3, 36, 53.5, -11.6, -8.9, 0.3), ALU(), 'heatingBlock_cheekR', hb);
     mk(rbox(8.0, 9.3, 42.4, 49.6, 8.6, 10.8, 0.25), ALU(), 'heatingBlock_bailMount', hb);
-    mk(rbox(8.0, 9.3, 49.4, 53.6, 7.4, 9.6, 0.25), ALU(), 'heatingBlock_bailStrut', hb);
+    mk(rbox(8.0, 9.55, 49.4, 53.6, 7.4, 9.6, 0.25), ALU(), 'heatingBlock_bailStrut', hb);
     mk(rod(V(-11.1, 36.6, -6.3), V(-11.1, 51.4, -6.3), 0.55, 10), M(C.steel, 0.3, 0.9), 'heatingBlock_hingePin', hb);
     // heaterCeramic: the ceramic heater with its NTC sensor at the bottom of the assembly
     var hcer = part('heaterCeramic', grp('heaterCeramic', hb));
     mk(rbox(-6, 6, 8, 21, -9.4, -3.1, 0.6), ALU(), 'heaterCeramic_frame', hcer);
-    mk(rbox(-4.2, 4.2, 9.4, 19.6, -3.2, -2.9, 0.3), M(C.ceramic, 0.8, 0), 'heaterCeramic_face', hcer);
+    mk(rbox(-4.2, 4.2, 9.4, 19.6, -3.2, -2.9, 0.3), M(C.ceramic, 0.8, 0, PO()), 'heaterCeramic_face', hcer);
     mk(new THREE.SphereGeometry(0.65, 10, 8), M(0x0b0b0b, 0.3, 0.1), 'heaterCeramic_ntc', hcer, 4.9, 10.0, -2.85);
     // heatingBaseScrews: the three M2.5x5 (H2.0) screws on the base plate, just above the clip
     var hbs = part('heatingBaseScrews', grp('heatingBaseScrews', hb));
@@ -978,7 +985,7 @@
      */
     var ed = part('eddySensor', grp('eddySensor', group));
     mk(ext('xz', rrPts(-9, -8.8, 7, 3.6, 1.2, 3), [circlePts(0, 0, 4.0, 24)], 55.9, 57.5, 0.25), M(0x141517, 0.5, 0.1), 'eddySensor_plate', ed);
-    mk(lathe(ringPts(4.4, 6.9, 55.84, 55.9), 32), M(C.copper, 0.35, 0.8), 'eddySensor_coil', ed);
+    mk(lathe(ringPts(4.4, 6.9, 55.4, 55.9), 32), M(C.copper, 0.35, 0.8), 'eddySensor_coil', ed);
     var eds = part('eddySensorScrews', grp('eddySensorScrews', ed));
     screw(eds, 'eddySensorScrews_1', V(-6.6, 55.9, -6.9), 'y-', 1.05, 0.6, C.black, 0.5);
     screw(eds, 'eddySensorScrews_2', V(5.2, 55.9, -6.9), 'y-', 1.05, 0.6, C.black, 0.5);
@@ -1036,7 +1043,7 @@
     // thFoam: foam pad + tape over connectors 1, 4 and 5
     var thf = part('thFoam', grp('thFoam', thb));
     mk(rbox(-3, 28, 38.5, 47.5, -55.0, -53.7, 1.0), M(C.foam, 1, 0), 'thFoam_pad', thf);
-    mk(bx(-4, 29, 39.2, 46.8, -55.2, -55.0), M(0xd9a441, 0.5, 0, { transparent: true, opacity: 0.55 }), 'thFoam_tape', thf);
+    mk(bx(-4, 29, 39.2, 46.8, -55.2, -55.0), M(0xd9a441, 0.5, 0, PO({ transparent: true, opacity: 0.55 })), 'thFoam_tape', thf);
 
     // thFpc: the TH board FPC cable, from connector 2 over the top of the carriage to the back of the
     // extrusion interface board [TH] "connector on the back of the extrusion interface board".
@@ -1069,7 +1076,7 @@
       var hx0 = b[0] === 'L' ? b[3] : b[2], hx1 = b[0] === 'L' ? b[1] : b[3];   // holder on the outer face
       [[58.4, 65.6], [72.4, 79.6]].forEach(function (yy, i) {
         mk(bx(hx0, hx1, yy[0], yy[1], -51.4, -47.6), M(0x4a4d50, 0.5, 0.1), 'beltClamp' + b[0] + '_holder' + (i + 1), g);
-        mk(bx(Math.min(b[3], b[4]), Math.max(b[3], b[4]), yy[0] + 0.1, yy[1] - 0.1, -50.2, -48.8), M(0x101010, 0.8, 0), 'beltClamp' + b[0] + '_belt' + (i + 1), g);
+        mk(bx(b[0] === 'L' ? b[4] : b[3] - 0.4, b[0] === 'L' ? b[3] + 0.4 : b[4], yy[0] + 0.4, yy[1] - 0.4, -50.2, -48.8), M(0x101010, 0.8, 0), 'beltClamp' + b[0] + '_belt' + (i + 1), g);
       });
     });
 
@@ -1083,7 +1090,7 @@
     var he = part('hotend', grp('hotend', carrier));
     // inlet boss on top of the heatsink with its bore and a small chamfer (the "hotend inlet")
     mk(lathe([[1.15, 53], [3.5, 53], [3.5, 57.6], [3.2, 58], [2.0, 58], [1.15, 57.2], [1.15, 53]], 24), M(C.heatsink, 0.4, 0.5), 'hotend_neck', he);
-    mk(new THREE.CircleGeometry(1.15, 16).rotateX(-HALF), M(0x050505, 0.95, 0), 'hotend_bore', he, 0, 53.05, 0);
+    mk(new THREE.CircleGeometry(1.15, 16).rotateX(-HALF), M(0x050505, 0.95, 0, PO()), 'hotend_bore', he, 0, 53.05, 0);
     mk(rbox(-7.5, 6.7, 41.6, 53, -7.6, 7.6, 0.6), M(C.heatsink, 0.45, 0.5), 'hotend_heatsinkCore', he);
     for (var fi = 0; fi < 7; fi++) {
       var fy = 42.3 + fi * 1.62;
@@ -1121,7 +1128,7 @@
     // sockMarkers: the three small orange marker dots on the sock's front face (v2 sock_led meshes)
     var smk = part('sockMarkers', grp('sockMarkers', sock));
     [-2.7, -0.4, 1.9].forEach(function (lx, i) {
-      mk(rbox(lx - 1.0, lx + 1.0, 8.65, 9.95, 8.2, 8.75, 0.3), M(C.led, 0.4, 0, { emissive: C.led, emissiveIntensity: 0.55 }), 'sock_led' + (i + 1), smk);
+      mk(rbox(lx - 1.0, lx + 1.0, 8.65, 9.95, 8.2, 8.75, 0.3), M(C.led, 0.4, 0, PO({ emissive: C.led, emissiveIntensity: 0.55 })), 'sock_led' + (i + 1), smk);
     });
 
     /* =============================================================== NOZZLE */
@@ -1131,8 +1138,8 @@
     // nozzleBody: nozzle body that the ceramic heater presses on, plus the heat break up to the heatsink
     // (inside the sock; shows with the sock off or the hotend out). Own part so 'nozzle' stays the tip.
     var nzb = part('nozzleBody', grp('nozzleBody', carrier));
-    mk(lathe([[0, 4.85], [2.6, 4.85], [2.6, 26], [1.6, 28.2], [1.6, 31.4], [0, 31.4]], 20), M(C.brass, 0.32, 0.85), 'nozzleBody_body', nzb);
-    mk(lathe(ringPts(0, 1.6, 31.2, 35.4), 16), M(C.steel, 0.3, 0.85), 'nozzleBody_heatBreak', nzb);
+    mk(lathe([[0, 4.85], [2.6, 4.85], [2.6, 26], [1.6, 28.2], [1.6, 31.0], [0, 31.0]], 20), M(C.brass, 0.32, 0.85), 'nozzleBody_body', nzb);
+    mk(lathe(ringPts(0, 1.55, 30.8, 35.4), 16), M(C.steel, 0.3, 0.85), 'nozzleBody_heatBreak', nzb);
 
     /* ============================================================ TOOLS (hidden by default)
      * Generic hand tools, approximate shapes, carried with the hotend so they stay on it in both

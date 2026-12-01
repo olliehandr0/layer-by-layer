@@ -938,10 +938,17 @@
       lastRender = now;
       var ex = exApply();
       updateHighlights(t);
+      fitDepth();
       renderer.render(scene, camera);
       // labels stay hidden from the first frame of an explode (when nothing has moved yet) until the collapse ends
       if (ex) exRestore(); else if (!(EX.to > 0)) updateLabels();
       dirty = false;
+    }
+    // the near plane follows the orbit distance: depth precision depends on it, and a fixed 2 mm near plane
+    // seen from a metre away leaves faces a fraction of a millimetre apart to flicker against each other
+    function fitDepth() {
+      var d = camera.position.distanceTo(target), near = Math.min(40, Math.max(2, d * 0.04));
+      if (Math.abs(near - camera.near) > camera.near * 0.1) { camera.near = near; camera.updateProjectionMatrix(); }
     }
     function frame(now) {
       if (!running) return;

@@ -102,7 +102,8 @@ schema/                  JSON Schemas (draft 2020-12) for site.json, printers/in
                          printer-materials)
 tools/                   validate.py, new_printer.py, build_codes.py, prerender_home.py, make_standalone.py,
                          dump_registry.js, check_prints.js (checks the printable objects), fit_chain.js (fits the
-                         P2S cable chain), make_vibe_loop.py (makes a gapless loop file for the Vibe room)
+                         P2S cable chain), find_coplanar.js (finds faces that z-fight), make_vibe_loop.py (makes a gapless loop file
+                         for the Vibe room)
 docs/                    CONTRACT.md (data formats), GENERATE_WITH_AI.md, img/ (screenshots)
 .github/                 issue and pull request templates, CODEOWNERS, validate and Pages workflows
 ```
@@ -127,7 +128,7 @@ python3 -I tools/validate.py --warn                     # every printer, must pr
 python3 -I tools/validate.py --printer bambu-p2s        # one printer
 ```
 
-The validator checks every printer folder against the JSON Schemas and, for printers with a model, builds the 3D model in Node.js (`tools/dump_registry.js`) to check that every camera, highlight, label and state in the steps exists and is visible. It also checks sources, ids and photos, and scans the whole tree for vendor image links, image metadata (EXIF, GPS), personal data and external scripts. A GitHub workflow runs it on every pull request and every push to `main`. Each push to `main` also rebuilds the live site with the Pages workflow.
+The validator checks every printer folder against the JSON Schemas and, for printers with a model, builds the 3D model in Node.js (`tools/dump_registry.js`) to check that every camera, highlight, label and state in the steps exists and is visible. It also checks that no two faces of the model lie in the same plane and overlap (they would flicker), checks sources, ids and photos, and scans the whole tree for vendor image links, image metadata (EXIF, GPS), personal data and external scripts. A GitHub workflow runs it on every pull request and every push to `main`. Each push to `main` also rebuilds the live site with the Pages workflow.
 
 ## Contributing
 

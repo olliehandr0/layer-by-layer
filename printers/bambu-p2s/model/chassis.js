@@ -205,6 +205,23 @@
       g.translate(0, 0, -(d - 2 * b) / 2);
       return g;
     }
+    // remove the upward-facing cap triangles lying at height y (an extrusion whose top face another mesh covers)
+    function dropTopCap(g, y) {
+      if (g.index) g = g.toNonIndexed();
+      var names = Object.keys(g.attributes), p = g.attributes.position.array, keep = [], t, k;
+      for (t = 0; t < p.length / 9; t++) {
+        var i = t * 9, flat = Math.abs(p[i + 1] - y) < 1e-4 && Math.abs(p[i + 4] - y) < 1e-4 && Math.abs(p[i + 7] - y) < 1e-4;
+        var ny = (p[i + 5] - p[i + 2]) * (p[i + 6] - p[i]) - (p[i + 3] - p[i]) * (p[i + 8] - p[i + 2]);
+        if (!(flat && ny > 0)) keep.push(t);
+      }
+      var out = new THREE.BufferGeometry();
+      names.forEach(function (n) {
+        var a = g.attributes[n], sz = a.itemSize, arr = new Float32Array(keep.length * 3 * sz);
+        keep.forEach(function (tt, j) { for (k = 0; k < 3 * sz; k++) arr[j * 3 * sz + k] = a.array[tt * 3 * sz + k]; });
+        out.setAttribute(n, new THREE.BufferAttribute(arr, sz));
+      });
+      return out;
+    }
     function rbox(parent, mat, name, cx, cy, cz, w, h, d, r, b) {
       return add(parent, rboxG(w, h, d, r, b), mat, name, cx, cy, cz);
     }
@@ -429,27 +446,32 @@
         [[P, -Z + t]].concat(arc(X - R, -Z + R, ri, 1.5 * PI, 2 * PI), arc(X - R, Z - R, ri, 0, PI / 2), [[P, Z - t]]), 'shell_wrapR');
 
       // top rim: rounded top edges, opening for the glass lid
-      var rim = rrShape(2 * X - 8, 2 * Z - 8, R - 4);
+      // (0.3 mm inside the outer skin, so the rim's sides never share a plane with the walls and panels below it)
+      var rim = rrShape(2 * X - 8.6, 2 * Z - 8.6, R - 4.3);
       rim.holes.push(rrHole(368, 359, 18, 0, 12.5));
       add(shell, extrudeUp(rim, 462, L.topY, 4, 8), mShell, 'shell_topRim');
       // black gasket around the lid opening
       var gk = rrShape(366, 357, 17, 0, 12.5); gk.holes.push(rrHole(350, 341, 9, 0, 12.5));
-      add(shell, extrudeUp(gk, 470, 473.2), M('shell', 'gasket', 0x111213, 0.9, 0), 'shell_lidGasket');
+      add(shell, extrudeUp(gk, 470, 472.9), M('shell', 'gasket', 0x111213, 0.9, 0), 'shell_lidGasket');   // just under the lid's border (473.2)
       // base plate
-      add(shell, extrudeUp(rrShape(2 * X - 2, 2 * Z - 2, R - 1), L.footH, 9), mShell, 'shell_base');
+      // (inset 0.3 mm inside the walls, so its underside does not share the walls' bottom faces)
+      add(shell, extrudeUp(rrShape(2 * X - 2 * t - 0.6, 2 * Z - 2 * t - 0.6, R - t - 0.3), L.footH, 9), mShell, 'shell_base');
       // front cover (top band between the pillars; "dark grey panel ... with 'P2S' printed on it",
       // Bambu "Replace the P2S Front Cover") and the bottom band
       var mFC = M('frontCover', 'body', COL.shell, 0.74, 0.22);
       boxAt(frontCover, mFC, 'frontCover', -P, P, L.bandY, 474, Z - t, Z);
       boxAt(shell, mShell, 'shell_bottomBand', -P, P, L.footH, L.bottomBandY, Z - t, Z);
       // seams where the front cover meets the side panels, and rear panel joints
+      // (each reaches 0.3 mm past the wall's end face, so the two never share that face)
       [-P - 0.3, P + 0.3].forEach(function (x) {
-        boxAt(shell, mShellDark, 'shell_seam', x - 0.4, x + 0.4, L.bandY, 477, Z - 0.2, Z + 0.25);
-        boxAt(shell, mShellDark, 'shell_seam', x - 0.4, x + 0.4, 10, 472, -Z - 0.85, -Z + 0.2);
+        var x0 = x < 0 ? x - 0.4 : x - 0.6, x1 = x < 0 ? x + 0.6 : x + 0.4;
+        boxAt(shell, mShellDark, 'shell_seam', x0, x1, L.bandY, 477, Z - 0.2, Z + 0.25);
+        boxAt(shell, mShellDark, 'shell_seam', x0, x1, 10, 472, -Z - 0.85, -Z + 0.2);
       });
-      boxAt(frontCover, M('frontCover', 'seam', 0x24272a, 0.8, 0.1), 'frontCover_seam', -P, P, L.bandY - 0.4, L.bandY + 0.4, Z - 0.2, Z + 0.25);
+      boxAt(frontCover, M('frontCover', 'seam', 0x24272a, 0.8, 0.1), 'frontCover_seam', -P + 0.3, P - 0.3, L.bandY - 0.4, L.bandY + 0.4, Z - 0.2, Z + 0.25);
       // black frame lip around the front opening (seen when the door is open)
-      var lip = rrShape(384, 457, 10, 0, 237.5); lip.holes.push(rrHole(320, 381, 6, 0, 226.5));
+      // (the opening's bottom edge 0.6 mm below the door glass's, so the two faces never meet in one plane)
+      var lip = rrShape(384, 457, 10, 0, 237.5); lip.holes.push(rrHole(320, 381.6, 6, 0, 226.2));
       add(shell, extrudeZ(lip, 194, 200), M('shell', 'frameLip', 0x17181a, 0.6, 0.1), 'shell_frameLip');
 
       // rear panel: flat grey metal sheet between the rounded rear corners, 14 screws. Bambu's "Replace the
@@ -507,9 +529,9 @@
     (function () {
       var mS = M('usbPort', 'slot', 0x121314, 0.6, 0.1);
       rbox(usbPort, mS, 'usbPort_slot', -118, L.topY + 0.1, 186, 14, 6, 1.6, 1, 0.2).rotation.x = -PI / 2;
-      boxAt(usbPort, M('usbPort', 'tongue', 0xc9ccd0, 0.3, 0.8), 'usbPort_tongue', -123, -113, L.topY + 0.3, L.topY + 0.8, 185, 187);
+      boxAt(usbPort, M('usbPort', 'tongue', 0xc9ccd0, 0.3, 0.8), 'usbPort_tongue', -123, -113, L.topY + 0.4, L.topY + 1.2, 185, 187);
       // socket body under the rim (hidden by the shell; shows when highlighted as x-ray)
-      boxAt(usbPort, M('usbPort', 'shield', 0xb9bdc1, 0.35, 0.7), 'usbPort_body', -125, -111, 462, 477.5, 182.5, 189.5);
+      boxAt(usbPort, M('usbPort', 'shield', 0xb9bdc1, 0.35, 0.7), 'usbPort_body', -125, -111, 461.7, 477.5, 182.5, 189.5);
       // small socket board with two screws and a short ribbon to AP board socket 5
       var mPcb = M('usbPortBoard', 'pcb', 0x1f5f3a, 0.6, 0.1);
       boxAt(usbBoard, mPcb, 'usbPortBoard', -132, -104, 459, 461.6, 178, 194);
@@ -532,10 +554,12 @@
       boxAt(ledFront, lampM('ledFront', 'lamp', 0xfff6e6, 0x55585c), 'ledFront_lamp', -150, 150, 423, 427, 191, 193.6);
       cableAt(ledFront, M('ledFront', 'cable', 0x1b1c1e, 0.6, 0.1), 'ledFront_cable',
         [[-150, 425, 192.5], [-162, 432, 190], [-171, 446, 172], [-172.5, 450, 154]], 0.9);
-      boxAt(wifi, M('wifiAntenna', 'strip', 0xd9d4c4, 0.6, 0.1), 'wifiAntenna', 40, 110, 446, 458, 200.05, 200.6);
-      boxAt(wifi, M('wifiAntenna', 'copper', 0xb87333, 0.4, 0.6), 'wifiAntenna_element', 46, 104, 449, 455, 200.6, 200.75);
+      // (strip, element and lead stay 0.3 mm or more off the cover's inner face (z 200, where the frame lip ends) and
+      // inside the cover, as before; the lead runs inside it and dives into the chamber at the left end)
+      boxAt(wifi, M('wifiAntenna', 'strip', 0xd9d4c4, 0.6, 0.1), 'wifiAntenna', 40, 110, 446, 458, 200.35, 200.9);
+      boxAt(wifi, M('wifiAntenna', 'copper', 0xb87333, 0.4, 0.6), 'wifiAntenna_element', 46, 104, 449, 455, 200.9, 201.2);
       cableAt(wifi, M('wifiAntenna', 'lead', 0x2a2a2a, 0.6, 0.1), 'wifiAntenna_lead',
-        [[40, 452, 200.3], [-100, 452, 199], [-160, 450, 192], [-171, 452, 160], [-172.5, 452, 143]], 0.8);
+        [[40, 452, 201.0], [-100, 452, 201.0], [-130, 451.5, 201.0], [-150, 451, 200.6], [-160, 450, 192], [-171, 452, 160], [-172.5, 452, 143]], 0.8);
     })();
 
     /* ================================================================ FEET */
@@ -567,8 +591,10 @@
         boxAt(chamber, mUp, 'chamber_sideUpper', x0, x1, L.linerTopY, L.ceilY, B, F);
         // front columns and top beams (the left beam carries the chamber camera)
         // 9 mm deep from the side walls, so the toolhead's sides clear them at X 0 and X 256 with Y 0
-        boxAt(chamber, mBlk, 'chamber_frontColumn', s < 0 ? -X : 169, s < 0 ? -169 : X, L.floorY, L.ceilY, 118, 150);
-        boxAt(chamber, mBlk, 'chamber_beam', s < 0 ? -X : 172, s < 0 ? -172 : X, 336, 358, B, 118);
+        // (both reach 0.3 mm into the side wall, and the columns stop 0.3 mm under the ceiling, so their faces never
+        // share a plane with the brackets, mounts and covers fixed against the wall)
+        boxAt(chamber, mBlk, 'chamber_frontColumn', s < 0 ? -X - 0.3 : 169, s < 0 ? -169 : X + 0.3, L.floorY - 0.3, L.ceilY - 0.3, 118, 150);
+        boxAt(chamber, mBlk, 'chamber_beam', s < 0 ? -X - 0.3 : 172, s < 0 ? -172 : X + 0.3, 336, 358, B - 0.3, 118);
       });
       boxAt(chamber, mUp, 'chamber_rearUpper', -X, X, L.shelfY, L.ceilY, B - 4, B);
       // two dark horizontal bands across the upper rear wall (rear top cross-beam), light wall between them
@@ -588,7 +614,7 @@
       rbox(lining, mLin, 'innerLining_shelf', 0, 322, B + 8.5, 2 * X, 8, 25, 1, 1.5);
       // front top cross beam above the door opening, behind the front cover (holds the chamber temperature
       // sensor: "installed on the inside of the printer's front beam"); approximate section
-      boxAt(chamber, mBlk, 'chamber_frontBeam', -X, X, 428, 446, 180, 194);
+      boxAt(chamber, mBlk, 'chamber_frontBeam', -X - 0.3, X + 0.3, 428, 446, 180, 193.7);   // ends seated 0.3 mm into the side walls
       add(chamber, cylY(9, 3, 24), M('chamber', 'pad', 0x2a2c2f, 0.6, 0.2), 'chamber_pad', 44, L.shelfY + 1.5, -172);
       rbox(chamber, M('chamber', 'slotPlate', 0x55595e, 0.5, 0.4), 'chamber_slotPlate', -2, L.shelfY + 0.6, -176, 62, 14, 1.2, 3, 0.3).rotation.x = -PI / 2;
       // chain anchor block (AP board cover end) at the rear-left top
@@ -603,12 +629,13 @@
       var mVoid = M('rearWallOpening', 'void', 0x0d0e0f, 0.95, 0);
       // slot x[0,48] (photo-measured: unprojected slot edges land at x ~ +1..+49 on the liner plane)
       // shallow recess: grey back panel (seen under the wires in the photos) hides the rear lead screw behind it
-      boxAt(rwo, M('rearWallOpening', 'backPanel', 0x5d6165, 0.7, 0.2), 'rearWallOpening_back', 0, 48, 150, 318, B - 8, B - 6);
-      boxAt(rwo, mVoid, 'rearWallOpening_cap', -2, 50, 318, 320, B - 16, B - 4);
-      boxAt(rwo, mVoid, 'rearWallOpening_cap', -2, 50, 148, 150, B - 16, B);
+      // (the pieces overlap by 0.3 mm or more where they meet, so no two of them share a face)
+      boxAt(rwo, M('rearWallOpening', 'backPanel', 0x5d6165, 0.7, 0.2), 'rearWallOpening_back', 0, 48, 149.4, 318, B - 8, B - 6);
+      boxAt(rwo, mVoid, 'rearWallOpening_cap', -1.7, 49.7, 318, 320, B - 16, B - 4);
+      boxAt(rwo, mVoid, 'rearWallOpening_cap', -2, 50, 148, 149.7, B - 15.7, B - 0.3);
       var mEdge = M('rearWallOpening', 'edge', 0xb9bec3, 0.35, 0.4);
-      boxAt(rwo, mEdge, 'rearWallOpening_frame', -2, 1, 150, 318, B - 14, B + 0.6);
-      boxAt(rwo, mEdge, 'rearWallOpening_frame', 47, 50, 150, 318, B - 14, B + 0.6);
+      boxAt(rwo, mEdge, 'rearWallOpening_frame', -2, 1, 149.7, 318.3, B - 14, B + 0.6);
+      boxAt(rwo, mEdge, 'rearWallOpening_frame', 47, 50, 149.7, 318.3, B - 14, B + 0.6);
       var pt = perfTex('#6b6f73', '#151617');
       var mPerf = pt ? M('rearWallOpening', 'perf', 0xffffff, 0.6, 0.4, { map: pt }) : M('rearWallOpening', 'perf', 0x4a4d51, 0.6, 0.4);
       if (pt) pt.repeat.set(3, 6);
@@ -639,13 +666,15 @@
       boxAt(flt, mTab, 'carbonFilter_pullTab', 105, 121, 124, 130, B + 0.2, B + 1.4);
       var cov = newPart('airFilterCover', flt);
       var mFS = M('airFilterCover', 'slat', 0x34373b, 0.7, 0.15);
-      boxAt(cov, mFS, 'airFilterCover_frame', 79, 147, 286, 290, B, B + 4.5);
-      boxAt(cov, mFS, 'airFilterCover_frame', 79, 147, 130, 134, B, B + 4.5);
-      boxAt(cov, mFS, 'airFilterCover_frame', 79, 83, 134, 286, B, B + 4.5);
-      boxAt(cov, mFS, 'airFilterCover_frame', 143, 147, 134, 286, B, B + 4.5);
+      // (frame seated 0.3 mm into the wall, behind the filter pad's back face)
+      boxAt(cov, mFS, 'airFilterCover_frame', 79, 147, 286, 290, B - 0.3, B + 4.5);
+      boxAt(cov, mFS, 'airFilterCover_frame', 79, 147, 130, 134, B - 0.3, B + 4.5);
+      boxAt(cov, mFS, 'airFilterCover_frame', 79, 83, 134, 286, B - 0.3, B + 4.5);
+      boxAt(cov, mFS, 'airFilterCover_frame', 143, 147, 134, 286, B - 0.3, B + 4.5);
       var slat = new THREE.BoxGeometry(1.6, 152, 3);
       for (var i = 0; i < 15; i++) add(cov, slat, mFS, 'airFilterCover_slat', 85.5 + i * 3.93, 210, B + 2.6);
-      [172, 210, 248].forEach(function (y) { boxAt(cov, mFS, 'airFilterCover_bar', 83, 143, y - 1, y + 1, B + 1, B + 4.2); });
+      // cross bars 0.3-0.4 mm proud of the slats on both faces
+      [172, 210, 248].forEach(function (y) { boxAt(cov, mFS, 'airFilterCover_bar', 83, 143, y - 1, y + 1, B + 0.7, B + 4.4); });
       var mClip = M('airFilterCover', 'clip', 0x1d1e20, 0.5, 0.1);
       boxAt(cov, mClip, 'airFilterCover_clip', 75.5, 79, 202, 218, B + 0.5, B + 5.5);
       [168, 252].forEach(function (y) { boxAt(cov, mClip, 'airFilterCover_tab', 147, 150, y - 5, y + 5, B + 0.5, B + 3); });
@@ -656,7 +685,7 @@
       for (var k = 1; k < 6; k++) boxAt(vents, mVentSlat, 'ventGrilles_ductVentBar', 148, 149.6, 318.5, 330.5, -73 + k * 21.2 - 1.3, -73 + k * 21.2 + 1.3);
       // small vertical-slot grille at mid height on the duct
       boxAt(vents, mVentDark, 'ventGrilles_ductSmall', 148.6, 150.2, 178, 214, -62, -36);
-      for (var j = 1; j < 7; j++) boxAt(vents, mVentSlat, 'ventGrilles_ductSmallBar', 148.3, 149.8, 178, 214, -62 + j * 3.7 - 0.7, -62 + j * 3.7 + 0.7);
+      for (var j = 1; j < 7; j++) boxAt(vents, mVentSlat, 'ventGrilles_ductSmallBar', 148.3, 149.8, 178.3, 213.7, -62 + j * 3.7 - 0.7, -62 + j * 3.7 + 0.7);
       // rear exhaust: perforated plate next to the purge-chute exit (printer's left)
       var pt = perfTex('#3c3f43', '#0b0c0d');
       if (pt) pt.repeat.set(1 / 12, 1 / 12);   // extrude UVs are in mm: one 4x4-hole tile per 12 mm
@@ -724,7 +753,7 @@
         rbox(motors, mBody, 'xyMotors_body', x, yc, z, 42, 40, 42, 4, 1.5);
         add(motors, cylY(6.5, 16, 20), mPul, 'xyMotors_pulley', x, yc + 28, z);
         add(motors, cylY(9, 1.5, 24), mPul, 'xyMotors_flange', x, yc + 35.5, z);
-        rbox(motors, M('xyMotors', 'bracket', 0x151617, 0.6, 0.1), 'xyMotors_bracket', x, yc + 14, z - 18, 50, 68, 6, 3, 1);
+        rbox(motors, M('xyMotors', 'bracket', 0x151617, 0.6, 0.1), 'xyMotors_bracket', x, yc + 13.7, z - 18.3, 50, 68, 6, 3, 1);   // back and bottom 0.3 mm beyond the motor's
         boxAt(motors, mW, 'xyMotors_label', x - 13, x + 13, yc - 18, yc + 6, zf + 0.1, zf + 0.4);
         add(motors, new THREE.ShapeGeometry(triShape(12)), mY, 'xyMotors_sticker', x, yc - 6, zf + 0.6);
       });
@@ -750,7 +779,7 @@
       // hidden behind the liner (above the slot top / below the slot bottom)
       var thrR = threadG(4, 322 - y0, 2, 12);
       add(zr, thrR, mScrew, 'zRods_leadScrewRear', RR.x, y0, RR.z);
-      boxAt(zr, mB, 'zRods_bottomBlock', RR.x - 12, RR.x + 12, L.floorY, L.floorY + 12, L.backZ - 14, L.backZ - 2);
+      boxAt(zr, mB, 'zRods_bottomBlock', RR.x - 12, RR.x + 12, L.floorY - 0.3, L.floorY + 12, L.backZ - 14, L.backZ - 2);
       boxAt(zr, mB, 'zRods_rearTopBlock', RR.x - 14, RR.x + 14, 322, 332, L.backZ - 14, L.backZ - 2);
     })();
 
@@ -812,7 +841,8 @@
       var loc = newPart('plateLocators', bed);
       alias('plateBlocks', loc);
       var mLoc = M('plateLocators', 'silver', 0xd0d3d6, 0.3, 0.45);
-      [-62, 62].forEach(function (x) { boxAt(loc, mLoc, 'plateLocators', x - 8, x + 8, -7, 1.2, -146, -137.5); });
+      // (front face 0.3 mm ahead of the wiping plate's, which it sits beside)
+      [-62, 62].forEach(function (x) { boxAt(loc, mLoc, 'plateLocators', x - 8, x + 8, -7, 1.2, -146, -137.2); });
       bedAnchor('plateLocatorL', -62, 1.2, -141.75);
       bedAnchor('plateLocatorR', 62, 1.2, -141.75);
       // small steel nozzle-wiping plate on the heatbed's rear edge, right of centre, an H2.0 bolt in the
@@ -826,11 +856,18 @@
       // heatbed levelling screws: flush round heads near the corners (rear-right one locked), only seen with
       // the plate off (approximate)
       var lv = newPart('bedLevelScrews', bed);
+      // flat discs 0.3 mm above the heatbed (under the plate when it is on); the head is a ring around the socket
+      // rather than a disc under it, so the two lie side by side in one plane instead of on top of each other
       var mLv = M('bedLevelScrews', 'head', 0x9ea3a8, 0.35, 0.6), mLvK = M('bedLevelScrews', 'socket', 0x1a1b1d, 0.6, 0.2);
       var mLock = M('bedLevelScrews', 'lock', 0xc8252a, 0.5, 0.1);
+      var headS = new THREE.Shape(), sockH = new THREE.Path(), hs;
+      for (hs = 0; hs < 14; hs++) headS[hs ? 'lineTo' : 'moveTo'](4.2 * Math.cos(hs / 14 * 2 * PI), 4.2 * Math.sin(hs / 14 * 2 * PI));
+      for (hs = 0; hs < 6; hs++) sockH[hs ? 'lineTo' : 'moveTo'](1.6 * Math.cos(hs / 6 * 2 * PI), 1.6 * Math.sin(hs / 6 * 2 * PI));
+      headS.holes.push(sockH);
+      var headG = new THREE.ShapeGeometry(headS), sockG = new THREE.CircleGeometry(1.6, 6);   // same hexagon as the hole
       [[-118, 121], [118, 121], [-118, -121], [118, -121]].forEach(function (p, i) {
-        var d = add(lv, new THREE.CircleGeometry(4.2, 14), i === 3 ? mLock : mLv, 'bedLevelScrews', p[0], -0.97, p[1]); d.rotation.x = -PI / 2;
-        var k = add(lv, new THREE.CircleGeometry(1.6, 6), mLvK, 'bedLevelScrews_socket', p[0], -0.95, p[1]); k.rotation.x = -PI / 2;
+        var d = add(lv, headG, i === 3 ? mLock : mLv, 'bedLevelScrews', p[0], -0.7, p[1]); d.rotation.x = -PI / 2;
+        var k = add(lv, sockG, mLvK, 'bedLevelScrews_socket', p[0], -0.7, p[1]); k.rotation.x = -PI / 2;
       });
       bedAnchor('bedLevelScrewLocked', 118, -0.9, -121);
       // calibration markers on the heatbed surface: four small 2 x 2 chequered squares, visible with the
@@ -839,15 +876,16 @@
       var mMB = M('bedMarkers', 'black', 0x0c0c0d, 0.8, 0), mMW = M('bedMarkers', 'white', 0xf2f2ee, 0.8, 0);
       var cell = new THREE.PlaneGeometry(4.5, 4.5); cell.rotateX(-PI / 2);
       [[-100, 108], [100, 108], [-100, -108], [100, -108]].forEach(function (p) {
-        for (var c = 0; c < 4; c++) add(bm, cell, (c === 0 || c === 3) ? mMB : mMW, 'bedMarkers', p[0] + (c % 2 ? 2.25 : -2.25), -0.96, p[1] + (c < 2 ? -2.25 : 2.25));
+        for (var c = 0; c < 4; c++) add(bm, cell, (c === 0 || c === 3) ? mMB : mMW, 'bedMarkers', p[0] + (c % 2 ? 2.25 : -2.25), -0.7, p[1] + (c < 2 ? -2.25 : 2.25));   // 0.3 mm above the heatbed
       });
       // right-side cable cover with a yellow warning sticker (seen beyond the plate in the photos)
       rbox(bed, M('bed', 'cover', 0xcfd3d6, 0.5, 0.3), 'bed_sideCover', 139.5, -2.3, 18, 16, 7.5, 80, 3, 1.2);
-      var tri = add(bed, new THREE.ShapeGeometry(triShape(7)), M('bed', 'sticker', 0xf2c21b, 0.5, 0, { side: THREE.DoubleSide }), 'bed_sticker', 139.5, 1.5, -14);
+      var tri = add(bed, new THREE.ShapeGeometry(triShape(7)), M('bed', 'sticker', 0xf2c21b, 0.5, 0, { side: THREE.DoubleSide }), 'bed_sticker', 139.5, 1.8, -14);
       tri.rotation.x = -PI / 2;
 
       // plate: edge body + textured top face (UVs mapped through texture repeat/offset)
-      add(plate, extrudeUp(rrShape(L.plateW, L.plateD, 9), -1, -0.05), M('plate', 'edge', 0x262624, 0.6, 0.5), 'plate_edge');
+      // (sides and underside only: plate_top is its top face, so the edge body has no top cap of its own to fight it)
+      add(plate, dropTopCap(extrudeUp(rrShape(L.plateW, L.plateD, 9), -1, 0), 0), M('plate', 'edge', 0x262624, 0.6, 0.5), 'plate_edge');
       var tex = plateTexture();
       var mTop = tex ? M('plate', 'top', 0xffffff, 0.85, 0.15, { map: tex }) : M('plate', 'top', 0x2b2a28, 0.85, 0.15);
       if (tex) { tex.repeat.set(1 / L.plateW, 1 / L.plateD); tex.offset.set(0.5, 0.5); }
@@ -857,10 +895,24 @@
       // (approximate pattern: a dark bar with a row of light cells)
       var pm = newPart('plateMarker', plate);
       alias('plateMarkers', pm);
+      // (0.3 mm above the plate top; the bar has a hole where each cell is, so bar and cells lie side by side in one
+      // plane instead of on top of each other. The last cell hangs over the bar's end, so the bar is notched there.)
       var mPD = M('plateMarker', 'dark', 0x141414, 0.85, 0), mPL = M('plateMarker', 'light', 0xe6e2d6, 0.85, 0);
-      var bar = add(pm, new THREE.PlaneGeometry(40, 8), mPD, 'plateMarker', 0, 0.04, 129.5); bar.rotation.x = -PI / 2;
+      var cells = [], q;
+      for (q = 0; q < 12; q++) cells.push([-16.5 + (q % 6) * 6.6 + (q > 5 ? 3.3 : 0), 127.6 + (q > 5 ? 3.6 : 0)]);
+      // bar outline in the mesh's own frame (x, 129.5 - z), cells' squares +-1.3
+      var last = cells[11], bs = new THREE.Shape(), mz = function (z) { return 129.5 - z; };
+      bs.moveTo(-20, mz(125.5)); bs.lineTo(-20, mz(133.5)); bs.lineTo(20, mz(133.5)); bs.lineTo(20, mz(last[1] + 1.3));
+      bs.lineTo(last[0] - 1.3, mz(last[1] + 1.3)); bs.lineTo(last[0] - 1.3, mz(last[1] - 1.3)); bs.lineTo(20, mz(last[1] - 1.3));
+      bs.lineTo(20, mz(125.5));
+      for (q = 0; q < 11; q++) {
+        var c = cells[q], hp = new THREE.Path();
+        hp.moveTo(c[0] - 1.3, mz(c[1] - 1.3)); hp.lineTo(c[0] + 1.3, mz(c[1] - 1.3)); hp.lineTo(c[0] + 1.3, mz(c[1] + 1.3)); hp.lineTo(c[0] - 1.3, mz(c[1] + 1.3));
+        bs.holes.push(hp);
+      }
+      var bar = add(pm, new THREE.ShapeGeometry(bs), mPD, 'plateMarker', 0, 0.3, 129.5); bar.rotation.x = -PI / 2;
       var pc = new THREE.PlaneGeometry(2.6, 2.6); pc.rotateX(-PI / 2);
-      for (var q = 0; q < 12; q++) add(pm, pc, mPL, 'plateMarker_cell', -16.5 + (q % 6) * 6.6 + (q > 5 ? 3.3 : 0), 0.08, 127.6 + (q > 5 ? 3.6 : 0));
+      for (q = 0; q < 12; q++) add(pm, pc, mPL, 'plateMarker_cell', cells[q][0], 0.3, cells[q][1]);
       // leftover print on the plate (a small box), hidden unless setExtra('printLeftover', true)
       var lo = newPart('printLeftover', plate);
       rbox(lo, M('printLeftover', 'pla', 0xe2581f, 0.55, 0.02), 'printLeftover', 34, 9, 18, 36, 18, 28, 2, 0.8);
@@ -905,7 +957,7 @@
       [L.rodLowY, L.rodHighY].forEach(function (y) {
         add(gantry, cylX(L.rodR, rodLen, 28), mRod, 'xGantry_rod', 0, y, 0);
         [-1, 1].forEach(function (s) {   // hollow-tube end bores
-          var c = add(gantry, new THREE.CircleGeometry(L.rodR * 0.62, 16), mEnd, 'xGantry_rodBore', s * (rodLen / 2 + 0.05), y, 0);
+          var c = add(gantry, new THREE.CircleGeometry(L.rodR * 0.62, 16), mEnd, 'xGantry_rodBore', s * (rodLen / 2 + 0.35), y, 0);
           c.rotation.y = s * PI / 2;
         });
       });
@@ -931,7 +983,7 @@
       var z0 = -183, z1 = 152;
       [-1, 1].forEach(function (s) {
         add(yr, cylZ(4, z1 - z0, 20), mRod, 'yRails_rod', s * L.yRodX, L.yRodY, (z0 + z1) / 2);
-        rbox(yr, mB, 'yRails_rearMount', s * 171, L.yRodY, -180, 14, 24, 10, 3, 1);
+        rbox(yr, mB, 'yRails_rearMount', s * 171, L.yRodY, -180.15, 14, 24, 10.3, 3, 1);   // seated 0.3 mm into the rear wall
         rbox(yr, mB, 'yRails_frontMount', s * 171, L.yRodY, 150, 14, 24, 10, 3, 1);
         [384, 413].forEach(function (y) {
           var b = add(yr, new THREE.BoxGeometry(z1 - z0 - 12, 6, 1.6), mBelt, 'yRails_belt', s * 162.5, y, (z0 + z1) / 2);
@@ -956,12 +1008,12 @@
       g.translate(0, -320, -(L.backZ - 1));
       add(chuteFlap, g, mC, 'purgeChute_flap');
       // exit opening through the rear panel
-      rbox(chute, M('purgeChute', 'exit', 0x080909, 0.9, 0), 'purgeChute_rearExit', -63.5, 207, -L.shellZ - 0.7, 57, 96, 1.2, 8, 0.3);
+      rbox(chute, M('purgeChute', 'exit', 0x080909, 0.9, 0), 'purgeChute_rearExit', -63.5, 207, -L.shellZ - 0.8, 57, 96, 1.0, 8, 0.3);
       rbox(chute, M('purgeChute', 'exitRim', 0x34373b, 0.6, 0.3), 'purgeChute_rearExitRim', -63.5, 207, -L.shellZ - 0.4, 62, 101, 0.8, 10, 0.2);
       // v3: the chute's run down through the rear electronics bay to that exit (seen with the rear panel off;
       // it partly covers the MC board, and Bambu removes it, four BT2x5 screws, before the MC heatsink)
       var mBay = M('purgeChute', 'bay', 0x2b2d30, 0.8, 0.05);
-      boxAt(chute, mBay, 'purgeChute_bayDuct', -90, -37, 160, 300, -202.2, -189.2);
+      boxAt(chute, mBay, 'purgeChute_bayDuct', -90, -37, 160, 300.3, -202.2, -189.2);
       var mCS = M('purgeChute', 'screw', 0x8f9499, 0.4, 0.6);
       [[-86, 296], [-41, 296], [-86, 164], [-41, 164]].forEach(function (p) { screwAt(chute, mCS, 'purgeChute_screw', p[0], p[1], -202.6, 'z', 1.8, 0.8); });
       anchors.purgeChuteScrews = [[-86, 296], [-41, 296], [-86, 164], [-41, 164]].map(function (p) { return new THREE.Vector3(p[0], p[1], -203); });
@@ -985,7 +1037,7 @@
       var mWS = M('wiperCoverScrews', 'screw', 0x8f9499, 0.4, 0.6);
       [[-81, -177], [-33, -177], [-81, -156.5], [-33, -156.5]].forEach(function (p) { screwAt(wcs, mWS, 'wiperCoverScrews', p[0], 342.3, p[1], 'y', 1.6, 0.8); });
       var bl = newPart('wiperBlade', wiper);
-      boxAt(bl, M('wiperBlade', 'steel', 0xc9cdd1, 0.25, 0.8), 'wiperBlade', -80, -34, 330, 337, -151.6, -150.9);
+      boxAt(bl, M('wiperBlade', 'steel', 0xc9cdd1, 0.25, 0.8), 'wiperBlade', -80, -34, 330, 337, -151.6, -150.7);
       var mBS = M('wiperBlade', 'screw', 0x2a2c2f, 0.4, 0.6);
       [-72, -42].forEach(function (x) { screwAt(bl, mBS, 'wiperBlade_screw', x, 333.5, -150.4, 'z', 1.5, 0.8); });
       var wms = newPart('wiperMountScrews', wiper);
@@ -1054,7 +1106,7 @@
       anchors.bufferPort2 = new THREE.Vector3(12, B.cy + B.h / 2 + 0.8, zc);   // spare (accessories)
       anchors.bufferPorts = anchors.bufferPort1;
       var ac = newPart('amsCable', buf);
-      boxAt(ac, M('amsCable', 'plug', 0x111213, 0.6, 0.1), 'amsCable_plug', 33, 45, B.cy + B.h / 2, B.cy + B.h / 2 + 11, zc - 4.5, zc + 4.5);
+      boxAt(ac, M('amsCable', 'plug', 0x111213, 0.6, 0.1), 'amsCable_plug', 32.7, 45.3, B.cy + B.h / 2, B.cy + B.h / 2 + 11, zc - 4.5, zc + 4.5);
       cableAt(ac, M('amsCable', 'cable', 0x151515, 0.6, 0.1), 'amsCable',
         [[39, B.cy + B.h / 2 + 10, zc], [39, 400, zc - 1.5], [40, 468, -214], [36, 490, -198], [28, 502, -162]], 2.6, 48);
       anchors.amsCable = new THREE.Vector3(39, 440, zc - 1);
@@ -1135,7 +1187,7 @@
     var lid = partGroup('topLid');
     (function () {
       var ring = rrShape(358, 349, 13, 0, 12.5); ring.holes.push(rrHole(332, 323, 7, 0, 12.5));
-      add(lid, extrudeUp(ring, 472.4, 473.2), M('topLid', 'frit', 0x0b0b0c, 0.6, 0), 'topLid_border');
+      add(lid, extrudeUp(ring, 472.4, 473.2), M('topLid', 'frit', 0x0b0b0c, 0.6, 0), 'topLid_border');   // (the shell's gasket stops at 472.9)
       add(lid, extrudeUp(rrShape(358, 349, 13, 0, 12.5), 473.3, 477.8), M('topLid', 'glass', 0x1a1f23, 0.06, 0.2,
         { transparent: true, opacity: 0.45, depthWrite: false }), 'topLid');
     })();
@@ -1150,22 +1202,23 @@
       add(doorGlass, extrudeZ(rrShape(gw, gh, 3, gx, gy), -5, 0), M('doorGlass', 'glass', 0x1b2125, 0.05, 0.25,
         { transparent: true, opacity: 0.36, depthWrite: false, side: THREE.DoubleSide }), 'doorGlass');
       var frit = rrShape(gw, gh, 3, gx, gy); frit.holes.push(rrHole(gw - 18, gh - 18, 2, gx, gy));
-      add(door, extrudeZ(frit, -5.6, -5.1), M('door', 'frit', 0x0a0a0b, 0.7, 0), 'door_frit');
+      add(door, extrudeZ(frit, -5.9, -5.4), M('door', 'frit', 0x0a0a0b, 0.7, 0), 'door_frit');   // 0.4 mm behind the glass
       var mH = M('door', 'hinge', 0x151617, 0.5, 0.3);
       // v3: the four glass-door screws with their silicone pads are their own part (doorGlassScrews), on the
       // door leaves of the upper and lower hinge (Bambu "Replace the P2S Front Glass Door"); same caps as v2
       var dgs = newPart('doorGlassScrews', door);
       var mDS = M('doorGlassScrews', 'cap', 0x151617, 0.5, 0.3);
       var mPad = M('doorGlassScrews', 'pad', 0x8c9196, 0.85, 0, { transparent: true, opacity: 0.55 });
-      var capG = cylZ(4, 1.2, 18), padG = cylZ(5.4, 0.5, 18);
+      // (cap and pad reach into the glass, ends 0.3 mm apart, so neither shares a plane with the glass or each other)
+      var capG = cylZ(4, 1.8, 18), padG = cylZ(5.4, 0.7, 18);
       [405, 49].forEach(function (y) {
-        rbox(door, mH, 'door_hinge', -1, y, -3, 10, 26, 10, 3, 1);
+        rbox(door, mH, 'door_hinge', -1.3, y, -3, 9.4, 26, 10, 3, 1);   // inner edge 0.6 mm short of the frame opening's
         [14, 34].forEach(function (x) {
-          add(dgs, capG, mDS, 'doorGlassScrews', x, y, 0.6);
-          add(dgs, padG, mPad, 'doorGlassScrews_pad', x, y, 0.1);
+          add(dgs, capG, mDS, 'doorGlassScrews', x, y, 0.3);
+          add(dgs, padG, mPad, 'doorGlassScrews_pad', x, y, 0.05);
         });
       });
-      rbox(doorHandle, M('doorHandle', 'pill', 0xc9cdd1, 0.32, 0.6), 'doorHandle', 318, 247, 4.5, 44, 13, 9, 6.4, 2);
+      rbox(doorHandle, M('doorHandle', 'pill', 0xc9cdd1, 0.32, 0.6), 'doorHandle', 318, 247, 4.2, 44, 13, 9.6, 6.4, 2);   // back face 0.6 mm into the glass
       // square magnet inside the handle, facing the door sensor on the right-hand frame
       // (Bambu "Replace the P2S Door Sensor": check the magnet in the front glass door handle)
       var mag = newPart('doorMagnet', doorHandle);
@@ -1187,7 +1240,7 @@
       add(screen, cylX(7, 70, 24), mG, 'screen_hingeBarrel', 0, 0, 0);
       rbox(screen, mG, 'screen_hingeArm', 0, -3, -4, 60, 14, 8, 3, 1);
       rbox(screen, mG, 'screen_body', 0, 18, 7.5, 128, 72, 11, 8, 2.5);
-      rbox(screen, M('screen', 'glass', 0x070809, 0.12, 0.3), 'screen_glass', 0, 18, 13.1, 124.5, 68.5, 1, 6.5, 0.3);
+      rbox(screen, M('screen', 'glass', 0x070809, 0.12, 0.3), 'screen_glass', 0, 18, 12.85, 124.5, 68.5, 1, 6.5, 0.3);   // 0.4 mm under the display face
       if (HAS_DOC) {
         try {
           var c = document.createElement('canvas');
@@ -1451,18 +1504,20 @@
       var plateG = rboxG(P * 0.78, 15, 1.6, 3.5, 0.5); plateG.rotateX(PI / 2);
       var barG = new THREE.BoxGeometry(P * 0.55, 9, 1.5);
       var pinG = cylY(2.1, 0.8, 10);
-      var cableG = new THREE.BoxGeometry(P * 1.02, 7, 10);
+      // the cable block of every other link is 0.6 mm smaller, so neighbouring blocks (which overlap a little at the
+      // joints) never share a face plane
+      var cableG = new THREE.BoxGeometry(P * 1.02, 7, 10), cableG2 = new THREE.BoxGeometry(P * 1.02, 6.4, 9.4);
       for (var i = 0; i < L.chainLinks; i++) {
         var lg = new THREE.Group();
         lg.name = 'cableChain_link' + (i < 10 ? '0' : '') + i;
         chain.add(lg);
         add(lg, plateG, mB, 'cableChain_plate', 0, 5.3, 0);
-        add(lg, plateG, mB, 'cableChain_plate', 0, -5.3, 0);
+        add(lg, plateG, mB, 'cableChain_plate', 0, -5.6, 0);   // underside at y 445.6, clear of the toolhead's top faces at 446
         add(lg, barG, mB, 'cableChain_bar', 0, 0, 6.9);
         add(lg, barG, mB, 'cableChain_bar', 0, 0, -6.9);
         add(lg, pinG, mB, 'cableChain_pin', P * 0.36, 6.4, 4.5);
         add(lg, pinG, mB, 'cableChain_pin', P * 0.36, 6.4, -4.5);
-        add(lg, cableG, mO, 'cableChain_cable', 0, 0, 0);
+        add(lg, i % 2 ? cableG2 : cableG, mO, 'cableChain_cable', 0, 0, 0);
         links.push(lg);
       }
       // black PTFE clip on the 12th link from the toolhead; tube passes through its ring on the outer side
@@ -1571,7 +1626,8 @@
     (function () {
       var mC = M('apBoardCover', 'body', 0x2b2d30, 0.6, 0.1);
       // main channel along the wall (clear of the gantry carriage below y 438), rear end to the chain mount
-      rbox(apCover, mC, 'apBoardCover', -169, 453, 34, 18, 26, 268, 3, 1.2);
+      // (its outer side seated 0.6 mm into the wall, so neither the flipped-down access end nor the front column shares that face)
+      rbox(apCover, mC, 'apBoardCover', -169.3, 453, 34, 18.6, 26, 268, 3, 1.2);
       rbox(apCover, mC, 'apBoardCover_bridge', -169, 460, -125, 18, 12, 54, 2, 0.8);   // over the cutter stopper
       // rear end beside the chain mount; its underside at 448.5 like the mount's, so the toolhead passes under it, and
       // its front face at z -152.5, clear of the chain's last link with the head in the rear-left corner
@@ -1582,7 +1638,7 @@
       apAccess.add(apAccessPivot);
       var mA = M('apCoverAccessEnd', 'body', 0x2b2d30, 0.6, 0.1);
       rbox(apAccessPivot, mA, 'apCoverAccessEnd', -155, -11, 12, 46, 22, 24, 4, 1.2);
-      boxAt(apAccessPivot, M('apCoverAccessEnd', 'clip', 0x17181a, 0.5, 0.1), 'apCoverAccessEnd_clip', -136, -132, -18, -8, 18, 24);
+      boxAt(apAccessPivot, M('apCoverAccessEnd', 'clip', 0x17181a, 0.5, 0.1), 'apCoverAccessEnd_clip', -136, -131.7, -18, -8, 18, 24.3);
       apAccess.userData.pivot = apAccessPivot;
       objAnchor('apCoverAccess', apAccessPivot, -155, -22, 12);
       // LED Light - Left: strip under a clear lamp cover on the channel's chamber-side face
@@ -1596,7 +1652,7 @@
       var mSk = M('apBoard', 'socket', 0xf1efe8, 0.6, 0.05), mZif = M('apBoard', 'zif', 0x2a2a2a, 0.6, 0.1);
       Object.keys(AP_SOCKETS).forEach(function (n) {
         var z = AP_SOCKETS[n], ribbon = n === '1' || n === '10', half = ribbon ? 7 : (n === '7' ? 2 : 4);
-        boxAt(apBoard, ribbon ? mZif : mSk, 'apBoard_socket' + n, -176.2, -172.6, ribbon ? 449 : 450, ribbon ? 457 : 458, z - half, z + half);
+        boxAt(apBoard, ribbon ? mZif : mSk, 'apBoard_socket' + n, -176.5, -172.6, ribbon ? 449 : 450, ribbon ? 457 : 458, z - half, z + half);   // seated 0.3 mm into the board
         anchors['apSocket' + n] = new THREE.Vector3(-172.4, 454, z);
       });
       anchors.apSocketCamera = anchors.apSocket10; anchors.apSocketScreen = anchors.apSocket1;
@@ -1641,9 +1697,10 @@
       // MC-AP cable pack (2-in-1): sockets 2/3 on the MC board, up the rear-left corner inside the wall and
       // forward under the AP cover to AP sockets 9 (power) and 8 (communication)
       var mK = M('mcApCables', 'cable', 0x151617, 0.6, 0.1);
-      [[230, 76, 0], [212, 90, 2.6]].forEach(function (c) {
-        cableAt(mcAp, mK, 'mcApCables', [[-162, c[0], -197.6], [-174, c[0] + 4, -197.6], [-185 + c[2] * 0.3, 300, -195], [-185.5 + c[2] * 0.3, 400, -192],
-          [-185.5 + c[2] * 0.3, 446, -180], [-185.5 + c[2] * 0.3, 451, -120], [-185 + c[2] * 0.3, 452, 40], [-180, 453, c[1] - 8], [-173, 454, c[1]]], 1.3, 90);
+      // (side by side 3 mm apart, so the two cables never cut into each other's faces)
+      [[230, 76, 3], [212, 90, 0]].forEach(function (c) {
+        cableAt(mcAp, mK, 'mcApCables', [[-162, c[0], -197.6], [-174, c[0] + 4, -197.6], [-185 + c[2], 300, -195], [-185.5 + c[2], 400, -192],
+          [-185.5 + c[2], 446, -180], [-185.5 + c[2], 451, -120], [-185 + c[2], 452, 40], [-180, 453, c[1] - 8], [-173, 454, c[1]]], 1.3, 90);
       });
     })();
 
@@ -1670,8 +1727,9 @@
     var doorSensor = newPart('doorSensor');
     (function () {
       var mH = M('doorHinges', 'bracket', 0x17181a, 0.5, 0.3), mS = M('doorHinges', 'screw', 0x8f9499, 0.4, 0.6);
-      rbox(hinges, mH, 'doorHinges_upper', -176, 406, 202.8, 12, 20, 5.5, 1.5, 0.5);
-      rbox(hinges, mH, 'doorHinges_lower', -176, 49, 202.8, 12, 22, 5.5, 1.5, 0.5);
+      // (back faces 0.35 mm inside the wall, not on its inner face)
+      rbox(hinges, mH, 'doorHinges_upper', -176, 406, 202.95, 12, 20, 5.2, 1.5, 0.5);
+      rbox(hinges, mH, 'doorHinges_lower', -176, 49, 202.95, 12, 22, 5.2, 1.5, 0.5);
       [400, 412].forEach(function (y) { screwAt(hinges, mS, 'doorHinges_screw', -176, y, 205.8, 'z', 1.4, 0.8); });
       screwAt(hinges, mS, 'doorHinges_screw', -176, 49, 205.8, 'z', 2, 0.8);
       add(hinges, cylY(1.6, 6, 10), mS, 'doorHinges_pin', L.hingeX, 420.5, L.hingeZ);
@@ -1721,23 +1779,37 @@
       var mH = M('leftAuxFan', 'housing', 0x2b2d30, 0.6, 0.15), mG = M('leftAuxFan', 'grille', 0x111213, 0.8, 0.05);
       var mHub = M('leftAuxFan', 'hub', 0x3a3d41, 0.5, 0.2), mS = M('leftAuxFan', 'screw', 0x1b1c1e, 0.4, 0.6);
       rbox(auxFan, mH, 'leftAuxFan', -168, 270, -20, 20, 110, 116, 8, 2);
-      var disc = add(auxFan, new THREE.CircleGeometry(46, 32), mG, 'leftAuxFan_opening', -157.9, 270, -20); disc.rotation.y = PI / 2;
-      var hub = add(auxFan, new THREE.CircleGeometry(15, 20), mHub, 'leftAuxFan_hub', -157.7, 270, -20); hub.rotation.y = PI / 2;
+      // layered 0.3 mm apart, so none of the round faces share a plane: housing face x -158, opening -157.7,
+      // hub -157.4, spokes' face -157.1, screw heads -156.7. The six spokes are one mesh (they cross at the hub).
+      var disc = add(auxFan, new THREE.CircleGeometry(46, 32), mG, 'leftAuxFan_opening', -157.7, 270, -20); disc.rotation.y = PI / 2;
+      var hub = add(auxFan, new THREE.CircleGeometry(15, 20), mHub, 'leftAuxFan_hub', -157.4, 270, -20); hub.rotation.y = PI / 2;
+      var spokes = [];
       for (var k = 0; k < 6; k++) {
-        var bar = boxAt(auxFan, mH, 'leftAuxFan_bar', -158.6, -157.2, -1.4, 1.4, 0, 46);
-        bar.geometry.translate(0, 0, 23);   // spoke from the hub outwards
-        bar.position.set(-157.9, 270, -20);
-        bar.rotation.x = k * PI / 3;
+        var sg = new THREE.BoxGeometry(1.3, 2.8, 46).toNonIndexed();
+        sg.translate(0, 0, 23);   // spoke from the hub outwards
+        sg.rotateX(k * PI / 3);
+        spokes.push(sg);
       }
-      [[315, -68], [315, 28], [225, -20]].forEach(function (p) { screwAt(auxFan, mS, 'leftAuxFan_screw', -157.6, p[0], p[1], 'x', 2.4, 1.2); });
+      var sp = {}, spN = 0;
+      ['position', 'normal', 'uv'].forEach(function (n) {
+        var tot = 0; spokes.forEach(function (g) { tot += g.attributes[n].array.length; });
+        var arr = new Float32Array(tot), o = 0;
+        spokes.forEach(function (g) { arr.set(g.attributes[n].array, o); o += g.attributes[n].array.length; });
+        sp[n] = new THREE.BufferAttribute(arr, spokes[0].attributes[n].itemSize);
+      });
+      var spokeG = new THREE.BufferGeometry();
+      Object.keys(sp).forEach(function (n) { spokeG.setAttribute(n, sp[n]); });
+      add(auxFan, spokeG, mH, 'leftAuxFan_bar', -157.75, 270, -20);
+      [[315, -68], [315, 28], [225, -20]].forEach(function (p) { screwAt(auxFan, mS, 'leftAuxFan_screw', -157.3, p[0], p[1], 'x', 2.4, 1.2); });
       anchors.leftAuxFanScrews = [[315, -68], [315, 28], [225, -20]].map(function (p) { return new THREE.Vector3(-157, p[0], p[1]); });
       cableAt(auxFan, M('leftAuxFan', 'cable', 0x151617, 0.6, 0.1), 'leftAuxFan_cable',
         [[-178.5, 222, -70], [-185.5, 232, -120], [-185.5, 262, -186], [-150, 288, -197.6], [-112, 290, -197.6]], 1.2, 60);
       // bay: grille opening in the liner and three studs, plus the bottom intake under the left side
       var mBG = M('leftAuxFanBay', 'grille', 0x0d0e0f, 0.9, 0), mBS = M('leftAuxFanBay', 'slat', 0x3a3d41, 0.7, 0.15);
-      boxAt(auxBay, mBG, 'leftAuxFanBay', -178.4, -177.9, 225, 315, -68, 28);
-      for (var j = 1; j < 9; j++) boxAt(auxBay, mBS, 'leftAuxFanBay_slat', -178.2, -177.5, 225 + j * 10 - 1.2, 225 + j * 10 + 1.2, -66, 26);
-      [[315, -68], [315, 28], [225, -20]].forEach(function (p) { add(auxBay, cylX(2.5, 8, 10), mBS, 'leftAuxFanBay_stud', -174, p[0], p[1]); });
+      // (grille 0.4 mm proud of the liner, slats 0.3 mm proud of the grille, studs ending 0.3 mm off the fan's back)
+      boxAt(auxBay, mBG, 'leftAuxFanBay', -178.4, -177.6, 225, 315, -68, 28);
+      for (var j = 1; j < 9; j++) boxAt(auxBay, mBS, 'leftAuxFanBay_slat', -178.2, -177.3, 225 + j * 10 - 1.2, 225 + j * 10 + 1.2, -66, 26);
+      [[315, -68], [315, 28], [225, -20]].forEach(function (p) { add(auxBay, cylX(2.5, 7.7, 10), mBS, 'leftAuxFanBay_stud', -173.85, p[0], p[1]); });
       boxAt(auxBay, mBG, 'leftAuxFanBay_intake', -186, -154, 4.6, 5, -80, 40);
       for (var q = 0; q < 8; q++) boxAt(auxBay, mBS, 'leftAuxFanBay_intakeSlat', -185, -155, 4.2, 4.7, -77 + q * 14.5, -73 + q * 14.5);
       anchors.leftAuxFanIntake = new THREE.Vector3(-170, 4.2, -20);
@@ -1785,9 +1857,9 @@
       // flange bearings (with washer and two H1.5 screws) at each lead-screw bottom, inside the base
       var mB = M('zBearings', 'steel', 0xb9bdc1, 0.3, 0.7), mBS = M('zBearings', 'screw', 0x1b1c1e, 0.4, 0.6);
       [FL, FR, RR].forEach(function (p, i) {
-        add(zBear, cylY(7.5, 3, 16), mB, 'zBearings', p[0], 11.5, p[1]);
+        add(zBear, cylY(7.5, 2.6, 16), mB, 'zBearings', p[0], 11.7, p[1]);   // underside 0.4 mm above the rear panel's bottom edge
         add(zBear, cylY(11, 1, 16), mB, 'zBearings_flange', p[0], 13.5, p[1]);
-        [-9, 9].forEach(function (dx) { screwAt(zBear, mBS, 'zBearings_screw', p[0] + dx, 14.2, p[1], 'y', 1.3, 0.6); });
+        [-9, 9].forEach(function (dx) { screwAt(zBear, mBS, 'zBearings_screw', p[0] + dx, 14.0, p[1], 'y', 1.3, 0.6); });
         anchors[['zBearingFL', 'zBearingFR', 'zBearingRear'][i]] = new THREE.Vector3(p[0], 12, p[1]);
       });
       // tensioner: spring-loaded idler on a short rail, black H2.0 locking screw, torsion spring, cover
@@ -1850,8 +1922,8 @@
       boxAt(mcHs, mHs, 'mcHeatsink', -150, -98, 172, 262, -197, zF);
       for (var f = 0; f < 8; f++) boxAt(mcHs, mHs, 'mcHeatsink_fin', -148 + f * 6.6, -146.6 + f * 6.6, 174, 260, -201.4, -197);
       var mHS = M('mcHeatsink', 'screw', 0x2a2c2f, 0.4, 0.6);
-      [[-101, 178], [-101, 256]].forEach(function (p) { screwAt(mcHs, mHS, 'mcHeatsink_screwM2', p[0], p[1], -197.5, 'z', 1.4, 0.8); });
-      [[-147, 178], [-147, 256]].forEach(function (p) { screwAt(mcHs, mHS, 'mcHeatsink_screwST3', p[0], p[1], -197.5, 'z', 2, 0.8); });
+      [[-101, 178], [-101, 256]].forEach(function (p) { screwAt(mcHs, mHS, 'mcHeatsink_screwM2', p[0], p[1], -197.7, 'z', 1.4, 0.8); });
+      [[-147, 178], [-147, 256]].forEach(function (p) { screwAt(mcHs, mHS, 'mcHeatsink_screwST3', p[0], p[1], -197.7, 'z', 2, 0.8); });
       anchors.mcHeatsinkScrewsM2 = [new THREE.Vector3(-101, 178, -198), new THREE.Vector3(-101, 256, -198)];
       anchors.mcHeatsinkScrewsST3 = [new THREE.Vector3(-147, 178, -198), new THREE.Vector3(-147, 256, -198)];
 
@@ -1884,11 +1956,12 @@
       // power protection cover over the AC board and the power supply (the rear lead screw passes between)
       var mPC = M('powerCover', 'plastic', 0x3b3e42, 0.65, 0.05, { transparent: true, opacity: 0.92 });
       boxAt(pwrCov, mPC, 'powerCover', -46, 108, 22, 158, -202.45, -201.7);
-      [[-46, -44, 22, 158], [106, 108, 22, 158], [-46, 8, 22, 24], [40, 108, 22, 24], [-46, 8, 156, 158], [40, 108, 156, 158]].forEach(function (r) {
-        boxAt(pwrCov, mPC, 'powerCover_rim', r[0], r[1], r[2], r[3], -201.7, -191);
+      // (the rims butt against each other instead of overlapping, and stop 0.3 mm short of the rear-wall recess)
+      [[-46, -44, 22, 158], [106, 108, 22, 158], [-44, 8, 22, 24], [40, 106, 22, 24], [-44, 8, 156, 158], [40, 106, 156, 158]].forEach(function (r) {
+        boxAt(pwrCov, mPC, 'powerCover_rim', r[0], r[1], r[2], r[3], -201.7, -191.3);
       });
       var mCS = M('powerCover', 'screw', 0x8f9499, 0.4, 0.6);
-      [[-40, 30], [-40, 150], [102, 30], [102, 150], [60, 152]].forEach(function (p) { screwAt(pwrCov, mCS, 'powerCover_screw', p[0], p[1], -202.6, 'z', 1.6, 0.4); });
+      [[-40, 30], [-40, 150], [102, 30], [102, 150], [60, 152]].forEach(function (p) { screwAt(pwrCov, mCS, 'powerCover_screw', p[0], p[1], -202.5, 'z', 1.6, 0.6); });
       boxAt(pwrCov, M('powerCover', 'clamp', 0x1b1c1e, 0.6, 0.1), 'powerCover_wireClamp', -22, -6, 157, 163, -201, -195);
       anchors.powerCoverScrews = [[-40, 30], [-40, 150], [102, 30], [102, 150], [60, 152]].map(function (p) { return new THREE.Vector3(p[0], p[1], -203); });
       anchors.heatbedWireClamp = new THREE.Vector3(-14, 160, -201.2);
@@ -1934,7 +2007,7 @@
       anchors.xyIdlers = [];
       [[-1, 153, 146, 160], [1, 153, 146, 160], [-1, -181, -185, -177], [1, -181, -185, -177]].forEach(function (c) {
         var s = c[0], x = s * 157.5;
-        boxAt(xyIdl, mBlk2, 'xyIdlers_block', s < 0 ? -165 : 150, s < 0 ? -150 : 165, 378, 420, c[2], c[3]);
+        boxAt(xyIdl, mBlk2, 'xyIdlers_block', s < 0 ? -165 : 150, s < 0 ? -150 : 165, 378, 420, c[2] < -180 ? c[2] - 0.3 : c[2], c[3]);   // rear ones seated 0.3 mm into the wall
         [384, 413].forEach(function (y) { add(xyIdl, ig, mI, 'xyIdlers', x - s * 0.2, y, c[1]); anchors.xyIdlers.push(new THREE.Vector3(x, y, c[1])); });
       });
       anchors.xyIdlerFL = anchors.xyIdlers[0]; anchors.xyIdlerFR = anchors.xyIdlers[2];
@@ -1950,7 +2023,7 @@
         }), 0.6, 24, 5), mSp, 'xyTensioners_spring');
         sp.userData.noEdges = true;
         [400, 420].forEach(function (y) {
-          screwAt(xyTen, mS, 'xyTensionScrews', s * 158, y, -203.2, 'z', 2.3, 1.4);
+          screwAt(xyTen, mS, 'xyTensionScrews', s * 158, y, -203.35, 'z', 2.3, 1.1);   // inner end 0.3 mm short of the rear panel's inner face
           anchors.xyTensionScrews.push(new THREE.Vector3(s * 158, y, -204.2));
         });
       });

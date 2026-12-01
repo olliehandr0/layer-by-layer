@@ -1667,6 +1667,14 @@ def main():
         if not any(l.startswith('ERROR') for l in (cp.stdout + cp.stderr).splitlines()):
             err('check_prints.js failed: ' + (cp.stdout + cp.stderr).strip()[-300:])
     check_vibe(root)
+    # z-fighting: faces of different meshes in (nearly) the same plane, overlapping, flicker as the camera moves
+    if os.path.isfile(os.path.join(root, 'printers', 'bambu-p2s', 'printer.json')):
+        fc = subprocess.run(['node', os.path.join(root, 'tools', 'find_coplanar.js'), root], capture_output=True, text=True)
+        if fc.returncode != 0:
+            err('find_coplanar.js failed: ' + (fc.stdout + fc.stderr).strip()[-300:])
+        else:
+            for line in fc.stdout.strip().splitlines()[:20]:
+                err('coplanar overlapping faces (z-fighting): ' + ' '.join(line.split()))
     ph = subprocess.run([sys.executable, '-I', os.path.join(root, 'tools', 'prerender_home.py'), '--check', '--root', root],
                         capture_output=True, text=True)
     if ph.returncode != 0:

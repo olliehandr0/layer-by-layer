@@ -246,7 +246,7 @@
     (function () {
       var g = part('display', bc), z = L.frontZ;
       add(g, 'display_panel', rbox(76, 40, 2.4, 3), { color: 0x1b1d20, rough: 0.35 }, V(0, 520, z));
-      add(g, 'display', new THREE.PlaneGeometry(54, 20), TEX.display ? { color: 0xffffff, rough: 0.3, map: TEX.display } : C.screen, V(0, 521, z + 1.25));
+      add(g, 'display', new THREE.PlaneGeometry(54, 20), TEX.display ? { color: 0xffffff, rough: 0.3, map: TEX.display } : C.screen, V(0, 521, z + 1.6));   // 0.4 off the panel face
       anchors.display = V(0, 521, z + 1.3);
     })();
 
@@ -256,7 +256,7 @@
       var rz = L.rearZ;
       add(outlet, 'outlet', new THREE.TorusGeometry(4.2, 1.0, 10, 24), { color: 0x2a2c2f, rough: 0.45, metal: 0.3 }, V(0, L.outletY, rz - 1.3));
       add(outlet, 'outlet_hole', new THREE.CircleGeometry(3.4, 20), C.hole, V(0, L.outletY, rz - 1.1), [0, PI, 0]);
-      add(outlet, 'outlet_ptfeEnd', new THREE.RingGeometry(1.25, 2.0, 16), C.ptfe, V(0, L.outletY, rz - 1.2), [0, PI, 0]);
+      add(outlet, 'outlet_ptfeEnd', new THREE.RingGeometry(1.25, 2.0, 16), C.ptfe, V(0, L.outletY, rz - 1.5), [0, PI, 0]);   // 0.4 in front of the hole
       anchors.outlet = V(0, L.outletY, rz - 3);
       anchors.outletDir = V(0, 0, -1);
     })();
@@ -280,7 +280,7 @@
     add(ev, 'exhaustVent', new THREE.CircleGeometry(8, 20), P(C.grille, { map: TEX.grille }), V(-24, 566, L.rearZ - 0.3), [0, PI, 0]);
     anchors.exhaustVent = V(-24, 566, L.rearZ - 1);
     var iv0 = part('intakeVent', bc);               // bottom intake vent opening (faces down)
-    add(iv0, 'intakeVent', new THREE.CircleGeometry(12, 20), P(C.grille, { map: TEX.grille }), V(0, L.shellY - 0.05, 62), [HALF, 0, 0]);
+    add(iv0, 'intakeVent', new THREE.CircleGeometry(12, 20), P(C.grille, { map: TEX.grille }), V(0, L.shellY - 0.35, 62), [HALF, 0, 0]);   // 0.35 below the pan
     anchors.intakeVent = V(0, L.shellY - 0.1, 62);
 
     // power board: inside the rear wall, 14-pin (signal) + 2-pin (power) cables up to the frame, valve ports #1/#2
@@ -289,8 +289,9 @@
       var z = L.rearZ + L.wall + 1;
       var x0 = L.busPortX;                         // board sits right behind the 6-pin socket
       add(pb, 'powerBoard', box(36, 22, 1.6), C.pcb, V(x0 - 2, 497, z));
-      add(pb, 'powerBoard_plug14', box(12, 4, 4), C.plug, V(x0 - 8, 510, z + 1.6));
-      add(pb, 'powerBoard_plug2', box(5, 4, 4), C.plug, V(x0 + 6, 510, z + 1.6));
+      // plugs 0.4 forward of the board so their backs are clear of the tray's rear face
+      add(pb, 'powerBoard_plug14', box(12, 4, 4), C.plug, V(x0 - 8, 510, z + 2.0));
+      add(pb, 'powerBoard_plug2', box(5, 4, 4), C.plug, V(x0 + 6, 510, z + 2.0));
       [1, 2].forEach(function (n) {
         add(pb, 'powerBoard_valvePort' + n, box(4, 3, 3), C.plug, V(x0 + 13, 492 + n * 6, z + 1.6));
         anchors['powerBoardValvePort' + n] = V(x0 + 13, 492 + n * 6, z + 3);
@@ -306,12 +307,13 @@
     var ivv = part('intakeValve', bc);
     add(ivv, 'intakeValve', cylY(11, 3, 20), C.black, V(0, L.panFloor + 1.5, 62));
     add(ivv, 'intakeValve_flap', cylY(8, 0.6, 18), C.frameDark, V(0, L.panFloor + 3.3, 62));
-    add(ivv, 'intakeValve_solenoid', box(8, 6, 7), C.frameDark, V(14, L.panFloor + 3, 62));
+    add(ivv, 'intakeValve_solenoid', box(8, 6, 7), C.frameDark, V(14, L.panFloor + 3.4, 62));   // bottom 0.4 above the valve's
     cable(ivv, 'intakeValve_cable', [V(18, L.panFloor + 3, 62), V(46, L.panFloor + 2, 40), V(48, L.panFloor + 2, -90), V(L.busPortX + 14, 498, L.rearZ + 6), V(L.busPortX + 13, 498, L.rearZ + L.wall + 2.6)]);
     anchors.intakeValve = V(0, L.panFloor + 3.6, 62);
     var exv = part('exhaustValve', bc);
-    add(exv, 'exhaustValve', cylZ(10, 5, 20), C.black, V(-24, 566, L.rearZ + L.wall + 2.5));
-    add(exv, 'exhaustValve_solenoid', box(7, 7, 6), C.frameDark, V(-24, 553, L.rearZ + L.wall + 3));
+    // backs 0.4 / 0.8 in from the wall's inside face (were in its plane, and in each other's)
+    add(exv, 'exhaustValve', cylZ(10, 5, 20), C.black, V(-24, 566, L.rearZ + L.wall + 2.9));
+    add(exv, 'exhaustValve_solenoid', box(7, 7, 6), C.frameDark, V(-24, 553, L.rearZ + L.wall + 3.8));
     cable(exv, 'exhaustValve_cable', [V(-24, 549, L.rearZ + L.wall + 3), V(0, 520, L.rearZ + L.wall + 6), V(L.busPortX + 13, 504, L.rearZ + L.wall + 2.6)]);
     anchors.exhaustValve = V(-24, 566, L.rearZ + L.wall + 5);
 
@@ -321,7 +323,7 @@
     (function () {
       var t = L.wall;
       add(mf, 'mainFrame_tray', extrudeY(shapeOf(rrPts(L.hw - t - 0.5, L.hd - t - 0.5, L.cornerR - t, 0, 0, 6)), L.trayY0, L.trayY1), C.frame);
-      add(mf, 'mainFrame_vent', new THREE.CircleGeometry(17, 24), P(C.grille, { map: TEX.grille }), V(0, L.trayY1 + 0.1, -10), [-HALF, 0, 0]);
+      add(mf, 'mainFrame_vent', new THREE.CircleGeometry(17, 24), P(C.grille, { map: TEX.grille }), V(0, L.trayY1 + 0.4, -10), [-HALF, 0, 0]);   // 0.4 proud of the tray
       [-1, 1].forEach(function (s) {
         var prof = shapeOf(rrPts(96, 21, 8, -14, 535, 4));      // (z, y) rounded plate holding the shaft bearings
         add(mf, 'mainFrame_plate' + (s < 0 ? 'L' : 'R'), extrudeX(prof, s * L.plateX - 1.5, s * L.plateX + 1.5, 0.5, 4), C.frame);
@@ -370,7 +372,7 @@
       var hs = new THREE.Shape();
       hs.moveTo(z0, L.trayY1); hs.lineTo(z1, L.trayY1); hs.lineTo(z1, 566); hs.quadraticCurveTo(z1, L.feederTop, z1 - 18, L.feederTop); hs.lineTo(z0, L.feederTop); hs.lineTo(z0, L.trayY1);
       add(fd, 'feeder_housing', extrudeX(hs, -hw, hw, 2, 10), P(C.smoked, { opacity: 0.75 }));
-      add(fd, 'feeder_base', rbox(2 * hw - 4, 10, z1 - z0 - 4, 2), C.feederGrey, V(0, L.trayY1 + 5, (z0 + z1) / 2));
+      add(fd, 'feeder_base', rbox(2 * hw - 4, 9.6, z1 - z0 - 4, 2), C.feederGrey, V(0, L.trayY1 + 5.2, (z0 + z1) / 2));   // bottom 0.4 above the housing's
       var hm = part('hubMotor', fd);              // 3520 assist motor (35 x 20 mm)
       add(hm, 'hubMotor', cylX(17.5, 20, 24), { color: 0x2a2c30, rough: 0.45, metal: 0.3 }, V(-6, 543, 114));
       add(hm, 'hubMotor_wheel', cylX(5.5, 6, 16), C.steel, V(9, 552, 106));
@@ -501,7 +503,7 @@
       var fp = { color: 0x2a2c2e, rough: 0.45 };
       add(spool, 'spool_flangeL', latheX(flange, 56), fp, V(-half + t / 2, 0, 0));
       add(spool, 'spool_flangeR', latheX(flange, 56), fp, V(half - t / 2, 0, 0));
-      add(spool, 'spool_core', latheX([[L.boreR, -inner], [L.boreR + 3, -inner], [L.boreR + 3, inner], [L.boreR, inner], [L.boreR, -inner]], 40), fp);
+      add(spool, 'spool_core', latheX([[L.boreR, -inner], [L.boreR + 2.6, -inner], [L.boreR + 2.6, inner], [L.boreR, inner], [L.boreR, -inner]], 40), fp);   // 0.4 inside the filament bore
       add(spool, 'spool_filament', latheX([[L.boreR + 3, -inner], [fr - 1.2, -inner], [fr, -inner + 1.2], [fr, inner - 1.2], [fr - 1.2, inner], [L.boreR + 3, inner], [L.boreR + 3, -inner]], 56),
         { color: 0xd9822b, rough: 0.45, map: TEX.filament });
       anchors.spool = V(0, L.spoolY, L.spoolZ);
@@ -529,17 +531,19 @@
     (function () {
       var body = new THREE.Group(); body.name = 'lid_body'; body.position.copy(L.hinge).multiplyScalar(-1); lid.add(body);
       var hw = L.hw, hd = L.hd, r = L.cornerR, n = 6, y0 = L.lidY1, th = 2.4;
-      add(body, 'lid_frame', extrudeY(withHoles(shapeOf(rrPts(hw - 0.5, hd - 0.5, r - 0.5, 0, 0, n)), [rrPts(hw - 4, hd - 4, r - 4, 0, 0, n)]), L.lidY0 + 1, y0, 0.6), C.lidFrame);
+      // frame opening 0.4 smaller than the dome; dome and caps stand 0.4 down inside the frame and the arch stops 0.35
+      // short of each cap, so no dome face lies in the plane of a frame or cap face (z-fighting)
+      add(body, 'lid_frame', extrudeY(withHoles(shapeOf(rrPts(hw - 0.5, hd - 0.5, r - 0.5, 0, 0, n)), [rrPts(hw - 4.4, hd - 4.4, r - 4.4, 0, 0, n)]), L.lidY0 + 1, y0, 0.6), C.lidFrame);
       function outline(t) {
         var a = L.domeA - t, b = (L.lidTop - y0) - t, pts = [];
         arcPts(pts, 0, 0, 1, 0, PI, 32);
         return pts.map(function (q) { return V2(a * q.x, y0 + b * q.y); });
       }
-      var o = outline(0), i = outline(th), zf = L.domeA, zr = -L.domeA;
-      var arch = [V2(zf, y0)].concat(o).concat([V2(zr, y0), V2(zr + th, y0)]).concat(i.slice().reverse()).concat([V2(zf - th, y0)]);
+      var o = outline(0), i = outline(th), zf = L.domeA, zr = -L.domeA, ys = y0 - 0.4;
+      var arch = [V2(zf, ys)].concat(o).concat([V2(zr, ys), V2(zr + th, ys)]).concat(i.slice().reverse()).concat([V2(zf - th, ys)]);
       var xh = hw - 3;
-      add(body, 'lid_dome', extrudeX(shapeOf(arch), -xh, xh, 0, 32), C.dome);
-      var cap = [V2(zf, y0)].concat(o).concat([V2(zr, y0)]);
+      add(body, 'lid_dome', extrudeX(shapeOf(arch), -xh + 0.35, xh - 0.35, 0, 32), C.dome);
+      var cap = [V2(zf, ys)].concat(o).concat([V2(zr, ys)]);
       add(body, 'lid_endCapL', extrudeX(shapeOf(cap), -xh - 2.4, -xh, 0, 32), C.domeEdge);
       add(body, 'lid_endCapR', extrudeX(shapeOf(cap), xh, xh + 2.4, 0, 32), C.domeEdge);
       add(body, 'lid_hinge', cylX(3, 40, 12), C.black, L.hinge.clone());
@@ -558,7 +562,7 @@
     /* ============================================== 6-pin cable + power cord */
     var cableEnd = opts.bufferPlugTop ? opts.bufferPlugTop.clone() : V(39, 357, -217.6);
     var c6 = part('cable6pin'), c6mesh;
-    add(c6, 'cable6pin_plug', rbox(12, 8, 7, 1), C.cable, V(L.busPortX, L.portY, L.rearZ - 4.4));
+    add(c6, 'cable6pin_plug', rbox(12, 8, 7, 1), C.cable, V(L.busPortX, L.portY, L.rearZ - 4.0));   // seated 0.4 deeper: front clear of the pins' face
     c6mesh = add(c6, 'cable6pin_cable', new THREE.BufferGeometry(), C.cable);
     function routeCable6pin(end) {
       if (end) cableEnd.copy(end);
